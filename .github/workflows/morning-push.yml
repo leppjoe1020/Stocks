@@ -1,0 +1,24 @@
+name: morning-push
+on:
+  push:                     # Claude 每天早上推送 morning.json 即觸發
+    branches: [main]
+    paths: [morning.json]
+  workflow_dispatch:        # 手動補推
+permissions:
+  contents: read
+concurrency:
+  group: morning-push
+  cancel-in-progress: false
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: LINE 晨報廣播
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+        run: python push_morning.py

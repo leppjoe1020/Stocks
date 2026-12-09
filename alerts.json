@@ -1,0 +1,35 @@
+{
+  "_說明": "LINE 警示推播條件。數字改這裡即可，不用改程式。漲跌幅單位為 %。",
+  "evening": {
+    "index_move_pct": 2.0,
+    "index_move_red_pct": 3.0,
+    "index_bias_levels": [-10, -15, -20, 10, 15],
+    "stock_drop_pct": -5.0,
+    "stock_drop_red_pct": -7.0,
+    "stock_jump_pct": 7.0,
+    "stock_ret5_drop_pct": -10.0,
+    "stock_volume_ratio": 2.0,
+    "watch_ma_cross": ["ma20", "ma60"],
+    "max_lines": 8
+  },
+  "morning": {
+    "us_index_drop_pct": -2.0,
+    "us_index_jump_pct": 2.0,
+    "sox_move_pct": 3.0,
+    "tsm_adr_move_pct": 3.0,
+    "brent_move_pct": 5.0,
+    "twd_weak_level": 33.3,
+    "max_lines": 6
+  },
+  "quota": {
+    "_說明": "輕用量每月 200 則，廣播每位好友算 1 則。剩餘額度低於 reserve_for_evening 時，晨報不推，把額度留給晚間戰情室。",
+    "reserve_for_evening": 40,
+    "morning_enabled": true
+  },
+  "names": {
+    "2330": "台積電", "6770": "力積電", "2303": "聯電", "2344": "華邦電", "1711": "永光",
+    "6155": "鈞寶", "1503": "士電", "1802": "台玻", "3037": "欣興",
+    "00403A": "主動統一升級50", "0050": "元大台灣50", "0056": "元大高股息",
+    "006208": "富邦台50", "009816": "凱基台灣TOP50", "00981A": "主動統一台股增長"
+  }
+}
