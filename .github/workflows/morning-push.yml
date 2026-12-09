@@ -3,7 +3,13 @@ on:
   push:                     # Claude 每天早上推送 morning.json 即觸發
     branches: [main]
     paths: [morning.json]
-  workflow_dispatch:        # 手動補推
+  workflow_dispatch:        # 手動執行：預設只做連線檢查，不發訊息
+    inputs:
+      mode:
+        description: "check＝只檢查連線與額度；send＝補推今天的晨報"
+        type: choice
+        options: [check, send]
+        default: check
 permissions:
   contents: read
 concurrency:
@@ -18,7 +24,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: LINE 連線檢查
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'check'
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+        run: python check_line.py
       - name: LINE 晨報廣播
+        if: github.event_name == 'push' || inputs.mode == 'send'
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
         run: python push_morning.py
