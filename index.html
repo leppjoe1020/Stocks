@@ -66,14 +66,7 @@ td input{width:84px}td input.nm{width:110px}td input.cd{width:72px}
  <h1>掌聲股利戰情室</h1>
  <p class="lede">先看大盤多空，再看我們家三個人的持股健不健康。</p>
  <div class="mk" id="mk"></div>
- <details><summary>編輯今日大盤數字</summary>
-  <div class="ed">
-   <label>更新日期<input id="upd" type="date"></label>
-   <label>加權收盤<input id="idx" type="number" step="0.01"></label>
-   <label>MA60<input id="ma" type="number" step="0.01"></label>
-   <label>MA60 方向<select id="dir"><option value="down">下彎</option><option value="up">上彎</option></select></label>
-  </div>
- </details>
+ <p id="mkdate" style="margin:16px 0 0;color:var(--foam);font-size:14px"></p>
 </div></header>
 
 <main class="band"><div class="in">
@@ -85,7 +78,7 @@ td input{width:84px}td input.nm{width:110px}td input.cd{width:72px}
   <thead><tr><th>代號</th><th>名稱</th><th>類型</th><th>股數</th><th>成本</th><th>現價</th><th>未實現損益</th><th>占比</th><th>基本面調整</th><th>評分</th><th>建議</th><th></th></tr></thead>
   <tbody id="rows"></tbody></table></div>
  <div class="btns" id="ctl"></div>
- <p class="note">評分是規則式的參考：以 5 分為底，依報酬率（每 10% 加減 1 分，上限 ±2）、ETF 加 1.5、空頭下個股減 1、單檔占比超過 35% 的個股減 1，再加上你自己的基本面調整（−2 到 +2）。不是投資建議。按「編輯持股」修改，按「儲存」後暫存在這個瀏覽器，下次打開不用重打；換裝置需重新輸入。</p>
+ <p class="note">評分是規則式的參考：以 5 分為底，依報酬率（每 10% 加減 1 分，上限 ±2）、ETF 加 1.5、空頭下個股減 1、單檔占比超過 35% 的個股減 1，再加上你自己的基本面調整（−2 到 +2）。不是投資建議。按「編輯持股」修改，按「儲存」後暫存在這個瀏覽器；設定跨裝置同步後，也會存到你的私有 repo，各裝置打開都是同一份。</p>
  <h2 style="margin-top:48px">每日觀察名單</h2>
  <p id="wlnote" style="margin:0 0 14px;color:var(--muted)"></p>
  <div class="wrap"><table style="min-width:760px"><thead><tr><th>代號</th><th>名稱</th><th>現價</th><th>當日漲跌</th><th>EPS（近四季）</th><th>本益比</th><th>強弱分</th><th>評語</th></tr></thead><tbody id="wl"></tbody></table></div>
@@ -121,13 +114,10 @@ function renderMk(){
  const m=market();
  document.getElementById("mk").innerHTML=
   `<div class="k"><span>大盤環境</span><div class="verdict ${m.bull?"bull":m.bear?"":"mid"}">${m.label}</div></div>
-   <div class="k"><b>${f(S.idx,2)}</b><span>加權指數</span></div>
+   <div class="k"><b>${f(S.idx,2)}</b><span>加權指數${S.chg!=null?`，今日 ${sg(S.chg,2)}%`:""}</span></div>
    <div class="k"><b>${f(S.ma,2)}</b><span>MA60，${S.dir==="down"?"下彎":"上彎"}</span></div>
    <div class="k"><b>${sg(m.bias,2)}%</b><span>乖離（加權 vs MA60）</span></div>`;
- document.getElementById("upd").value=S.upd;
- document.getElementById("idx").value=S.idx;
- document.getElementById("ma").value=S.ma;
- document.getElementById("dir").value=S.dir;
+ document.getElementById("mkdate").textContent=W?`資料日期 ${W.asOf}，每個交易日 20:30 自動更新`:"尚未連線自動更新，以上為範例數字";
 }
 function analyse(h,total,bear){
  const pl=h.cost!=null&&h.px!=null?(h.px/h.cost-1)*100:null;
@@ -194,20 +184,19 @@ document.getElementById("rows").addEventListener("click",e=>{
 });
 
 
-["upd","idx","ma","dir"].forEach(id=>document.getElementById(id).addEventListener("change",e=>{
- S[id]=id==="upd"||id==="dir"?e.target.value:(num(e.target.value)??S[id]);save();render();
-}));
+
 const ctl=document.getElementById("ctl");
 function renderCtl(){
  ctl.innerHTML=editing
   ?`<button class="btn" data-a="add" type="button">新增持股</button><button class="btn" data-a="save" type="button" style="background:var(--sea);color:#fff;border-color:var(--sea)">儲存</button><button class="btn" data-a="cancel" type="button">取消</button><button class="btn" data-a="reset" type="button">${ctl.dataset.r?"再按一次確認還原":"還原預設"}</button>`
-  :`<button class="btn" data-a="edit" type="button">編輯持股</button><span style="align-self:center;color:var(--muted);font-size:14px">${S.saved?`上次儲存 ${esc(S.saved)}`:"尚未儲存，目前為預設資料"}</span>`;
+  :`<button class="btn" data-a="edit" type="button">編輯持股</button><button class="btn" data-a="sync" type="button">${getTok()?"重設同步金鑰":"設定跨裝置同步"}</button><span style="align-self:center;color:var(--muted);font-size:14px">${esc(syncMsg||(S.saved?`上次儲存 ${S.saved}`:"尚未儲存，目前為預設資料"))}</span>`;
 }
 ctl.addEventListener("click",e=>{
  const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;
  if(a==="edit"){D=JSON.parse(JSON.stringify({p:S.p}));editing=true}
  else if(a==="add")D.p[S.tab].h.push({c:"",n:"新持股",t:"stock",q:1000,cost:null,px:null,a:0});
- else if(a==="save"){S.p=D.p;S.saved=new Date().toLocaleString("zh-TW",{hour12:false});editing=false;D=null;save()}
+ else if(a==="save"){S.p=D.p;S.saved=new Date().toLocaleString("zh-TW",{hour12:false});editing=false;D=null;save();push()}
+ else if(a==="sync"){const t=prompt("貼上 GitHub 同步金鑰（Fine-grained token）。留空代表清除。");if(t!==null){try{t.trim()?localStorage.setItem(TK,t.trim()):localStorage.removeItem(TK)}catch(e){}pull()}}
  else if(a==="cancel"){editing=false;D=null}
  else if(a==="reset"){if(ctl.dataset.r){ctl.dataset.r="";D.p=DEF().p}else ctl.dataset.r="1"}
  if(a!=="reset")ctl.dataset.r="";
@@ -234,9 +223,33 @@ function renderWL(){
   return `<tr><td class="num">${c}</td><td>${n}</td><td class="num">${f(d&&d.price,2)}</td><td class="num ${sc(d&&d.chg)}">${d&&d.chg!=null?sg(d.chg,2)+"%":"—"}</td><td class="num">${f(d&&d.eps,2)}</td><td class="num">${f(d&&d.pe,1)}</td><td>${s==null?"—":`<span class="score" style="background:${col(s)}">${f(s,1)}</span>`}</td><td class="tip">${s==null?"等待資料":s>=7?"強勢，站穩均線":s>=4.5?"中性整理":"偏弱，留意支撐"}</td></tr>`}).join("");
  document.getElementById("wlnote").textContent=W?`資料日期 ${W.asOf}，由排程自動更新。`:"尚未連線自動更新資料。部署到 GitHub Pages 並啟用排程後，每個交易日 20:30 自動刷新。";
 }
-try{fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{W=j;if(j.market){S.idx=j.market.idx;S.ma=j.market.ma60;S.dir=j.market.dir;S.upd=j.asOf}renderWL();renderMk()}).catch(()=>{})}catch(e){}
+const TK="zs-gh-token",REPO="leppjoe1020/Stocks-data",FILE="holdings.json";
+let syncMsg="",sha=null;
+const getTok=()=>{try{return localStorage.getItem(TK)}catch(e){return null}};
+const api=(m,b)=>fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`,{method:m,headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+getTok()},body:b?JSON.stringify(b):undefined});
+async function pull(){
+ if(!getTok()){syncMsg="";renderBoard();return}
+ try{
+  const r=await api("GET");
+  if(r.status===404){syncMsg="雲端尚無資料，儲存後會建立";sha=null}
+  else if(!r.ok)throw 0;
+  else{const j=await r.json();sha=j.sha;const d=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))));if(d.p){S.p=d.p;S.saved=d.saved||S.saved;syncMsg="已載入雲端資料"}}
+ }catch(e){syncMsg="同步失敗，請檢查金鑰"}
+ save();renderBoard();
+}
+async function push(){
+ if(!getTok())return;
+ try{
+  const r=await api("PUT",{message:"update holdings",sha:sha||undefined,content:btoa(unescape(encodeURIComponent(JSON.stringify({p:S.p,saved:S.saved}))))});
+  if(!r.ok)throw 0;
+  sha=(await r.json()).content.sha;syncMsg="已同步到雲端";
+ }catch(e){syncMsg="同步失敗：雲端可能有較新資料，請重新整理後再編輯"}
+ renderBoard();
+}
+try{fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{W=j;if(j.market){S.idx=j.market.idx;S.ma=j.market.ma60;S.dir=j.market.dir;S.upd=j.asOf;S.chg=j.market.chg}renderWL();renderMk()}).catch(()=>{})}catch(e){}
 render();
 renderWL();
+pull();
 </script>
 </body>
 </html>
