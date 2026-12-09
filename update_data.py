@@ -1,112 +1,411 @@
-"""每日更新 data.json：加權指數 + 9 檔觀察名單（現價 / EPS / 本益比 / 均線）。
+"""掌聲股利戰情室：每日更新 data.json。
+
+資料來源（主來源失敗會自動換備援，全部失敗就沿用上一筆有效資料並標記）：
+- 加權指數：證交所 FMTQIK（官方，主）＋ Yahoo ^TWII（備援／交叉比對）
+- 個股／ETF 日線：Yahoo（主，含均線所需歷史）＋ 證交所 STOCK_DAY（上市官方，交叉比對與備援歷史）
+  ＋ 櫃買中心每日收盤（上櫃官方，交叉比對與備援現價）
+- EPS／本益比：Yahoo（拿不到就沿用上一筆）
+
+所有警告與錯誤都寫進 data.json 的 log 欄位，網頁上看得到。
 用法：pip install yfinance pandas && python update_data.py
 """
-import json, os, sys, base64, urllib.request, datetime as dt
-import yfinance as yf
+import base64
+import datetime as dt
+import json
+import math
+import os
+import sys
+import time
+import urllib.request
+from zoneinfo import ZoneInfo
 
-STOCKS = {"2330": "2330.TW", "6770": "6770.TW", "2303": "2303.TW", "2344": "2344.TW",
-          "1711": "1711.TW", "6155": "6155.TWO", "1503": "1503.TW", "1802": "1802.TW", "3037": "3037.TW",
-          "0050": "0050.TW", "006208": "006208.TW"}
-# 讀不到私有持股檔時的備用清單（航員持股代碼）
-EXTRA = ["0056", "009816", "00403A", "00981A"]
+TW = ZoneInfo("Asia/Taipei")
+NOW = dt.datetime.now(TW)
+TODAY = NOW.date()
+CLOSE_TIME = dt.time(14, 30)  # 收盤資料（含盤後定價）大致底定的時間
+
+# 觀察名單（網頁的「每日觀察名單」）
+WATCH = ["2330", "6770", "2303", "2344", "1711", "6155", "1503", "1802", "3037"]
+# 讀不到私有持股檔時的備用持股代碼
+BACKUP_HOLDINGS = ["0050", "006208", "0056", "009816", "00403A", "00981A"]
+
+MAX_DAY_MOVE = 10.5   # 台股漲跌幅上限 10%，超過視為資料異常
+MAX_SOURCE_DIFF = 1.0  # 兩個來源收盤價差超過 1% 視為不一致
+MAX_INDEX_DIFF = 0.5
+TWSE_GAP = 1.2         # 證交所有頻率限制，兩次請求間隔秒數
+
+LOG = []
 
 
-SRC = "backup"  # 持股代碼來源：repo＝讀到私有持股檔，backup＝備用清單
+def log(level, msg):
+    """level: info / warn / error"""
+    LOG.append({"lv": level, "msg": msg})
+    print(f"[{level}] {msg}", flush=True)
 
 
+# ---------- 共用工具 ----------
+def retry(fn, what, tries=3, wait=2.0, quiet=False):
+    """失敗或回傳空值就重試，退避等待；全部失敗回傳 None。"""
+    last = None
+    for i in range(tries):
+        try:
+            r = fn()
+            if r:
+                return r
+            last = "回傳空值"
+        except Exception as e:  # noqa: BLE001
+            last = repr(e)[:160]
+        if i < tries - 1:
+            time.sleep(wait * (i + 1))
+    if not quiet:
+        log("warn", f"{what}：重試 {tries} 次仍失敗（{last}）")
+    return None
+
+
+def http_json(url, timeout=25):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (zhangsheng-dashboard)"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def num(s):
+    """'1,234.50' / '+1.80' / '--' / NaN → float 或 None"""
+    if s is None:
+        return None
+    try:
+        x = float(str(s).replace(",", "").replace("+", "").strip())
+    except ValueError:
+        return None
+    return x if math.isfinite(x) else None
+
+
+def ok_price(x):
+    return x is not None and math.isfinite(x) and x > 0
+
+
+def rd(x, n=2):
+    return None if x is None or not math.isfinite(x) else round(x, n)
+
+
+def roc_date(s):
+    """'115/12/09' 或 '1151209' → date"""
+    s = str(s).strip().replace("/", "")
+    y, m, d = int(s[:-4]) + 1911, int(s[-4:-2]), int(s[-2:])
+    return dt.date(y, m, d)
+
+
+def month_starts(n):
+    y, m = TODAY.year, TODAY.month
+    out = []
+    for _ in range(n):
+        out.append(f"{y}{m:02d}01")
+        m -= 1
+        if m == 0:
+            y, m = y - 1, 12
+    return out[::-1]
+
+
+def drop_unclosed(series, what):
+    """盤中執行時，Yahoo 會回傳今天尚未收盤的 K 棒，要丟掉以免誤當收盤價。"""
+    if series and series[-1][0] == TODAY and NOW.time() < CLOSE_TIME:
+        log("info", f"{what}：目前尚未收盤，忽略今日盤中價")
+        return series[:-1]
+    return series
+
+
+# ---------- 資料源 ----------
+def twse_index_series():
+    rows = {}
+    for ym in month_starts(4):
+        url = f"https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date={ym}&response=json"
+        j = retry(lambda u=url: http_json(u), f"證交所加權指數 {ym[:6]}")
+        time.sleep(TWSE_GAP)
+        if not j or j.get("stat") != "OK":
+            continue
+        fi = j.get("fields", [])
+        k = fi.index("發行量加權股價指數") if "發行量加權股價指數" in fi else 4
+        for row in j.get("data", []):
+            c = num(row[k])
+            if ok_price(c):
+                rows[roc_date(row[0])] = (c, None)
+    return sorted((d, c, v) for d, (c, v) in rows.items())
+
+
+def twse_stock_series(code, months=1):
+    """上市個股日線（官方）。months=1 只拿本月，用來交叉比對；備援時拿 4 個月算均線。"""
+    rows = {}
+    starts = month_starts(months)
+    if months == 1 and TODAY.day <= 3:  # 月初本月可能還沒資料，多拿上個月
+        starts = month_starts(2)
+    for ym in starts:
+        url = f"https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date={ym}&stockNo={code}&response=json"
+        j = retry(lambda u=url: http_json(u), f"證交所 {code} {ym[:6]}", tries=2, quiet=True)
+        time.sleep(TWSE_GAP)
+        if not j or j.get("stat") != "OK":
+            continue
+        fi = j.get("fields", [])
+        kc = fi.index("收盤價") if "收盤價" in fi else 6
+        kv = fi.index("成交股數") if "成交股數" in fi else 1
+        for row in j.get("data", []):
+            c = num(row[kc])
+            if ok_price(c):
+                rows[roc_date(row[0])] = (c, num(row[kv]))
+    return sorted((d, c, v) for d, (c, v) in rows.items())
+
+
+def tpex_today():
+    j = retry(lambda: http_json("https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes"),
+              "櫃買中心每日收盤")
+    out = {}
+    for x in j or []:
+        c = num(x.get("Close"))
+        if ok_price(c):
+            out[x.get("SecuritiesCompanyCode", "").strip()] = (roc_date(x["Date"]), c)
+    return out
+
+
+_yf = None
+
+
+def yahoo_series(sym, period="9mo", need_volume=True):
+    global _yf
+    if _yf is None:
+        import yfinance
+        _yf = yfinance
+    h = _yf.Ticker(sym).history(period=period, auto_adjust=False)
+    if h is None or h.empty:
+        return []
+    out = []
+    for idx, r in h.iterrows():
+        c, v = num(r.get("Close")), num(r.get("Volume"))
+        if not ok_price(c):
+            continue
+        if need_volume and not (v and v > 0):
+            continue
+        out.append((idx.date(), c, v))
+    return out
+
+
+def yahoo_eps(sym):
+    info = _yf.Ticker(sym).info or {}
+    return num(info.get("trailingEps"))
+
+
+# ---------- 持股代碼 ----------
 def holding_codes():
-    global SRC
-    """從私有 repo 讀 holdings.json，取出三位航員所有持股代碼。需要 secret HOLDINGS_TOKEN。"""
     tok = os.environ.get("HOLDINGS_TOKEN")
     if not tok:
-        return EXTRA
-    try:
+        log("info", "未設定 HOLDINGS_TOKEN，持股代碼使用備用清單")
+        return BACKUP_HOLDINGS, "backup"
+
+    def get():
         req = urllib.request.Request(
             "https://api.github.com/repos/leppjoe1020/Stocks-data/contents/holdings.json",
             headers={"Accept": "application/vnd.github+json", "Authorization": "Bearer " + tok})
-        j = json.load(urllib.request.urlopen(req, timeout=20))
+        with urllib.request.urlopen(req, timeout=20) as r:
+            j = json.load(r)
         d = json.loads(base64.b64decode(j["content"]).decode("utf-8"))
-        SRC = "repo"
-        return sorted({h["c"] for p in d.get("p", []) for h in p.get("h", []) if h.get("c")})
-    except Exception as e:
-        print("讀取持股失敗，改用備用清單", e)
-        return EXTRA
+        return sorted({h["c"].strip() for p in d.get("p", []) for h in p.get("h", []) if h.get("c")})
+
+    codes = retry(get, "讀取私有持股檔")
+    return (codes, "repo") if codes else (BACKUP_HOLDINGS, "backup")
 
 
-def last_price(code):
-    """只抓最新收盤價（新上市 ETF 歷史短也可以），先試上市 .TW 再試上櫃 .TWO。"""
-    for sym in (code + ".TW", code + ".TWO"):
-        try:
-            h = yf.Ticker(sym).history(period="1mo", auto_adjust=False).dropna(subset=["Close"])
-            if len(h):
-                c = h["Close"]
-                return {"price": rd(c.iloc[-1]),
-                        "chg": rd((c.iloc[-1] / c.iloc[-2] - 1) * 100) if len(c) > 1 else None}
-        except Exception:
-            pass
-    return None
-
-def rd(x, n=2):
-    try:
-        x = float(x)
-        return None if x != x else round(x, n)
-    except Exception:
-        return None
-
-def history(sym):
-    h = yf.Ticker(sym).history(period="9mo", auto_adjust=False)
-    h = h.dropna(subset=["Close"])
-    return h[h["Volume"] > 0] if sym != "^TWII" else h
-
-def snap(sym):
-    h = history(sym)
-    if len(h) < 25:
-        return None, None
-    c, v = h["Close"], h["Volume"]
-    out = {"price": rd(c.iloc[-1]), "chg": rd((c.iloc[-1] / c.iloc[-2] - 1) * 100),
-           "ret5": rd((c.iloc[-1] / c.iloc[-6] - 1) * 100),
-           "volr": rd(v.iloc[-1] / v.tail(20).mean()),
-           "ma5": rd(c.tail(5).mean()), "ma20": rd(c.tail(20).mean()),
-           "ma60": rd(c.tail(60).mean()) if len(c) >= 60 else None}
+# ---------- 計算 ----------
+def metrics(series):
+    c = [x[1] for x in series]
+    v = [x[2] for x in series if x[2]]
+    out = {"price": rd(c[-1]), "date": series[-1][0].isoformat(),
+           "chg": rd((c[-1] / c[-2] - 1) * 100) if len(c) > 1 else None,
+           "ret5": rd((c[-1] / c[-6] - 1) * 100) if len(c) > 5 else None,
+           "ma5": rd(sum(c[-5:]) / 5) if len(c) >= 5 else None,
+           "ma20": rd(sum(c[-20:]) / 20) if len(c) >= 20 else None,
+           "ma60": rd(sum(c[-60:]) / 60) if len(c) >= 60 else None}
+    if len(v) >= 20 and series[-1][2]:
+        out["volr"] = rd(series[-1][2] / (sum(v[-20:]) / 20))
     if len(c) >= 65:
-        out["ma60_prev"] = rd(c.iloc[-65:-5].tail(60).mean())
-    return out, str(h.index[-1].date())
+        out["ma60_prev"] = rd(sum(c[-65:-5]) / 60)
+    return out
+
+
+def merge_official(series, off, what, tol=MAX_SOURCE_DIFF):
+    """用官方最新收盤交叉比對 Yahoo 序列：Yahoo 落後就補上，價差過大以官方為準。"""
+    if not off:
+        return series
+    od, oc = off
+    if not series or od > series[-1][0]:
+        if series:
+            log("info", f"{what}：Yahoo 尚未更新到 {od}，以官方收盤 {oc:g} 補上")
+        return series + [(od, oc, None)]
+    for i in range(len(series) - 1, max(-1, len(series) - 4), -1):
+        if series[i][0] == od:
+            yc = series[i][1]
+            if abs(yc / oc - 1) * 100 > tol:
+                log("warn", f"{what}：{od} 收盤 Yahoo {yc:g} 與官方 {oc:g} 差異過大，改用官方")
+                series = series[:i] + [(od, oc, series[i][2])] + series[i + 1:]
+            break
+    return series
+
+
+def sane(series, what, is_index=False, confirmed=False):
+    """合理性檢查：最後一天漲跌幅超過上限、或均線乖離離譜，視為異常。
+    confirmed=True 代表官方收盤也是這個價（例如減資、分割），只警告不擋。"""
+    c = [x[1] for x in series]
+    if len(c) >= 2:
+        mv = (c[-1] / c[-2] - 1) * 100
+        if abs(mv) > MAX_DAY_MOVE and len(c) > 5:
+            if confirmed:
+                log("warn", f"{what}：單日漲跌 {mv:+.1f}% 超過一般漲跌幅，但官方收盤相同，保留（可能是減資、分割或除權息）")
+            else:
+                log("error", f"{what}：單日漲跌 {mv:+.1f}% 超過合理範圍，判定資料異常")
+                return False
+    if len(c) >= 60:
+        bias = (c[-1] / (sum(c[-60:]) / 60) - 1) * 100
+        if abs(bias) > (40 if is_index else 80):
+            log("warn", f"{what}：與 MA60 乖離 {bias:+.1f}%，數值偏離很大，請留意")
+    return True
+
+
+def fetch_market(prev):
+    off = twse_index_series()
+    yho = retry(lambda: yahoo_series("^TWII", need_volume=False), "Yahoo 加權指數", quiet=bool(off))
+    yho = drop_unclosed(yho or [], "加權指數")
+    src = []
+    if len(off) >= 65:
+        series, src = off, ["證交所"]
+        if yho:
+            src.append("Yahoo(比對)")
+            if yho[-1][0] > off[-1][0]:
+                log("info", f"加權指數：證交所尚未公布 {yho[-1][0]}，暫用 Yahoo 收盤")
+                series = off + [yho[-1]]
+            else:
+                merge_official(yho, (off[-1][0], off[-1][1]), "加權指數(比對)", MAX_INDEX_DIFF)
+    elif len(yho) >= 65:
+        log("warn", "加權指數：證交所資料不足，改用 Yahoo")
+        series, src = merge_official(yho, (off[-1][0], off[-1][1]) if off else None, "加權指數", MAX_INDEX_DIFF), ["Yahoo"]
+    else:
+        series = []
+    if not series or not sane(series, "加權指數", True):
+        log("error", "加權指數：所有來源失敗，沿用上一筆資料")
+        m = dict(prev.get("market") or {})
+        if m:
+            m["stale"] = True
+        return m
+    mt = metrics(series)
+    return {"idx": mt["price"], "chg": mt["chg"], "ma60": mt["ma60"], "date": mt["date"],
+            "dir": "down" if mt.get("ma60_prev") and mt["ma60"] < mt["ma60_prev"] else "up",
+            "bias": rd((mt["price"] / mt["ma60"] - 1) * 100), "src": src}
+
+
+def fetch_code(code, prev_item, tpex, want_eps):
+    what = code
+    series, src, mkt = [], [], (prev_item or {}).get("mkt")
+    order = [".TWO", ".TW"] if mkt == "TPEx" or code in tpex else [".TW", ".TWO"]
+    for suf in order:
+        s = retry(lambda sym=code + suf: yahoo_series(sym), f"Yahoo {code}{suf}", tries=2, quiet=True)
+        if s:
+            series, mkt = s, ("TWSE" if suf == ".TW" else "TPEx")
+            src.append("Yahoo")
+            break
+    series = drop_unclosed(series, what)
+
+    # 官方交叉比對／備援
+    offl = None
+    if mkt == "TPEx" or (not mkt and code in tpex):
+        mkt = "TPEx"
+        if code in tpex:
+            offl = tpex[code]
+            series = merge_official(series, offl, what)
+            src.append("櫃買")
+    else:
+        off = twse_stock_series(code, months=1 if series else 4)
+        if off:
+            mkt = "TWSE"
+            offl = (off[-1][0], off[-1][1])
+            if series:
+                series = merge_official(series, offl, what)
+                src.append("證交所")
+            else:
+                log("warn", f"{what}：Yahoo 失敗，改用證交所歷史資料")
+                series, src = off, ["證交所"]
+    if not series:
+        log("error", f"{what}：所有來源都抓不到，沿用上一筆資料")
+        return stale(prev_item)
+    confirmed = bool(offl and src and src[0] == "Yahoo" and series[-1][0] == offl[0] and series[-1][1] == offl[1])
+    if not sane(series, what, confirmed=confirmed):
+        return stale(prev_item)
+
+    d = metrics(series)
+    d.pop("ma60_prev", None)
+    if len(series) < 20 and prev_item:  # 只有官方單日價（例如上櫃備援）：均線沿用上一筆
+        for k in ("ma5", "ma20", "ma60", "ret5", "volr"):
+            if d.get(k) is None and prev_item.get(k) is not None:
+                d[k] = prev_item[k]
+        d["maStale"] = True
+    d["mkt"], d["src"] = mkt, src
+    if want_eps:
+        sym = code + (".TW" if mkt == "TWSE" else ".TWO")
+        eps = retry(lambda: yahoo_eps(sym), f"Yahoo {code} EPS", tries=2, quiet=True) if _yf else None
+        if eps is None and prev_item:
+            eps = prev_item.get("eps")
+        d["eps"] = rd(eps)
+        d["pe"] = rd(d["price"] / eps, 1) if eps and eps > 0 else None
+    return d
+
+
+def stale(prev_item):
+    if not prev_item:
+        return None
+    p = dict(prev_item)
+    p["stale"] = True
+    return p
+
 
 def main():
-    idx, asof = snap("^TWII")
-    if not idx or idx["ma60"] is None:
-        sys.exit("加權指數抓取失敗，保留舊檔")
-    stocks = {}
-    for code, sym in STOCKS.items():
-        try:
-            d, _ = snap(sym)
-            if not d:
-                continue
-            info = yf.Ticker(sym).info or {}
-            eps = rd(info.get("trailingEps"))
-            pe = rd(info.get("trailingPE"), 1) or (rd(d["price"] / eps, 1) if eps and eps > 0 else None)
-            d.update(eps=eps, pe=pe)
-            d.pop("ma60_prev", None)
-            stocks[code] = d
-        except Exception as e:
-            print("skip", code, e)
-    for code in holding_codes():  # 持股中不在觀察名單的，只補現價
-        if code in stocks:
-            continue
-        d = last_price(code)
+    try:
+        prev = json.load(open("data.json", encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        prev = {}
+    prev_stocks = prev.get("stocks", {})
+
+    market = fetch_market(prev)
+    tpex = tpex_today()
+    hold, hsrc = holding_codes()
+    codes = list(dict.fromkeys(WATCH + list(hold)))
+    stocks, fresh = {}, 0
+    for code in codes:
+        d = fetch_code(code, prev_stocks.get(code), tpex, want_eps=code in WATCH)
         if d:
             stocks[code] = d
-        else:
-            print("skip", code)
-    if len(stocks) < 5:  # 空跑保護：整批失敗就不覆寫
-        sys.exit("有效個股不足，保留舊檔")
-    out = {"asOf": asof, "generated": dt.datetime.now().isoformat(timespec="minutes"), "holdingsSource": SRC,
-           "market": {"idx": idx["price"], "ma60": idx["ma60"], "chg": idx["chg"],
-                      "dir": "down" if idx.get("ma60_prev") and idx["ma60"] < idx["ma60_prev"] else "up"},
-           "stocks": stocks}
+            fresh += 0 if d.get("stale") else 1
+
+    if market.get("stale") and fresh == 0:
+        sys.exit("大盤與個股全部抓取失敗，保留原本的 data.json")
+    if not market:
+        sys.exit("沒有任何大盤資料，保留原本的 data.json")
+
+    as_of = dt.date.fromisoformat(market["date"]) if market.get("date") else None
+    if as_of == TODAY and NOW.time() >= CLOSE_TIME:
+        status, text = "close", "今日收盤資料"
+    elif as_of == TODAY:
+        status, text = "intraday", "盤中，非收盤價"
+    else:
+        status, text = "prev", "非今日資料（休市或官方尚未公布）"
+    old = [c for c, d in stocks.items() if d.get("stale") or (as_of and d.get("date") and d["date"] < str(as_of))]
+    if old:
+        log("warn", f"以下代碼不是最新收盤：{', '.join(old)}")
+
+    out = {"asOf": str(as_of) if as_of else prev.get("asOf"),
+           "generated": NOW.isoformat(timespec="minutes"),
+           "status": status, "statusText": text,
+           "holdingsSource": hsrc,
+           "market": market, "stocks": stocks,
+           "summary": {"codes": len(codes), "fresh": fresh, "stale": len(old)},
+           "log": LOG[-40:]}
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
-    print("ok", asof, len(stocks), "stocks")
+    print("ok", out["asOf"], status, f"{fresh}/{len(codes)} fresh")
+
 
 if __name__ == "__main__":
     main()

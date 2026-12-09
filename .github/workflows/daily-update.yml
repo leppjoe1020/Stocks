@@ -8,25 +8,31 @@ on:
     paths: [run-now.txt]
 permissions:
   contents: write
+concurrency:                # 同時只跑一個，避免兩次更新互相覆蓋
+  group: daily-update
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install yfinance pandas
-      - run: python tools/probe.py || true
-        if: github.event_name == 'push'
       - run: python update_data.py
         env:
           HOLDINGS_TOKEN: ${{ secrets.HOLDINGS_TOKEN }}
-      - run: |
+      - name: 提交 data.json
+        run: |
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
-          git add data.json; [ -f probe.json ] && git add probe.json
-          git diff --cached --quiet || (git commit -m "daily update" && git push)
+          git add data.json
+          if ! git diff --cached --quiet; then
+            git commit -m "daily update"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          fi
       - name: LINE 廣播
         if: github.event_name != 'push'
         env:
