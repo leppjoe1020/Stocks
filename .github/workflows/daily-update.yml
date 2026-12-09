@@ -17,13 +17,15 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install yfinance pandas
+      - run: python tools/probe.py || true
+        if: github.event_name == 'push'
       - run: python update_data.py
         env:
           HOLDINGS_TOKEN: ${{ secrets.HOLDINGS_TOKEN }}
       - run: |
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
-          git add data.json
+          git add data.json; [ -f probe.json ] && git add probe.json
           git diff --cached --quiet || (git commit -m "daily update" && git push)
       - name: LINE 廣播
         if: github.event_name != 'push'
