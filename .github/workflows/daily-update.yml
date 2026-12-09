@@ -15,6 +15,8 @@ jobs:
           python-version: "3.12"
       - run: pip install yfinance pandas
       - run: python update_data.py
+        env:
+          HOLDINGS_TOKEN: ${{ secrets.HOLDINGS_TOKEN }}
       - run: |
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
