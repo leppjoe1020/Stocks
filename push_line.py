@@ -6,7 +6,8 @@ import json, os, sys, urllib.request, datetime as dt
 data = json.load(open("data.json", encoding="utf-8"))
 today = (dt.datetime.utcnow() + dt.timedelta(hours=8)).date().isoformat()
 if data["asOf"] != today:  # 休市日不推，省額度（輕用量每月只有 200 則）
-    sys.exit(f"今天 {today} 沒有新資料（資料日 {data['asOf']}），略過推播")
+    print(f"今天 {today} 沒有新資料（資料日 {data['asOf']}），略過推播")
+    sys.exit(0)  # 正常略過，不要讓 Actions 標成失敗
 
 m = data["market"]
 bias = (m["idx"] / m["ma60"] - 1) * 100

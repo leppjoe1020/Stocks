@@ -5,7 +5,8 @@ import json, sys, datetime as dt
 import yfinance as yf
 
 STOCKS = {"2330": "2330.TW", "6770": "6770.TW", "2303": "2303.TW", "2344": "2344.TW",
-          "1711": "1711.TW", "6155": "6155.TWO", "1503": "1503.TW", "1802": "1802.TW", "3037": "3037.TW"}
+          "1711": "1711.TW", "6155": "6155.TWO", "1503": "1503.TW", "1802": "1802.TW", "3037": "3037.TW",
+          "0050": "0050.TW", "006208": "006208.TW"}  # 後兩檔為持股 ETF，供健檢自動帶入現價
 
 def rd(x, n=2):
     try:
@@ -54,7 +55,7 @@ def main():
     if len(stocks) < 5:  # 空跑保護：整批失敗就不覆寫
         sys.exit("有效個股不足，保留舊檔")
     out = {"asOf": asof, "generated": dt.datetime.now().isoformat(timespec="minutes"),
-           "market": {"idx": idx["price"], "ma60": idx["ma60"],
+           "market": {"idx": idx["price"], "ma60": idx["ma60"], "chg": idx["chg"],
                       "dir": "down" if idx.get("ma60_prev") and idx["ma60"] < idx["ma60_prev"] else "up"},
            "stocks": stocks}
     with open("data.json", "w", encoding="utf-8") as f:

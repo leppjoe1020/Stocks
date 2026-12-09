@@ -1,7 +1,7 @@
 name: daily-update
 on:
   schedule:
-    - cron: "30 12 * * 1-5"   # 台灣時間 20:30，週一到週五
+    - cron: "0 12 * * 1-5"    # 台灣時間 20:00，週一到週五（GitHub 排程可能晚幾分鐘到半小時）
   workflow_dispatch:
 permissions:
   contents: write
