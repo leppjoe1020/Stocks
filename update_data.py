@@ -11,7 +11,11 @@ STOCKS = {"2330": "2330.TW", "6770": "6770.TW", "2303": "2303.TW", "2344": "2344
 EXTRA = ["0056", "009816", "00403A", "00981A"]
 
 
+SRC = "backup"  # 持股代碼來源：repo＝讀到私有持股檔，backup＝備用清單
+
+
 def holding_codes():
+    global SRC
     """從私有 repo 讀 holdings.json，取出三位航員所有持股代碼。需要 secret HOLDINGS_TOKEN。"""
     tok = os.environ.get("HOLDINGS_TOKEN")
     if not tok:
@@ -22,6 +26,7 @@ def holding_codes():
             headers={"Accept": "application/vnd.github+json", "Authorization": "Bearer " + tok})
         j = json.load(urllib.request.urlopen(req, timeout=20))
         d = json.loads(base64.b64decode(j["content"]).decode("utf-8"))
+        SRC = "repo"
         return sorted({h["c"] for p in d.get("p", []) for h in p.get("h", []) if h.get("c")})
     except Exception as e:
         print("讀取持股失敗，改用備用清單", e)
@@ -95,7 +100,7 @@ def main():
             print("skip", code)
     if len(stocks) < 5:  # 空跑保護：整批失敗就不覆寫
         sys.exit("有效個股不足，保留舊檔")
-    out = {"asOf": asof, "generated": dt.datetime.now().isoformat(timespec="minutes"),
+    out = {"asOf": asof, "generated": dt.datetime.now().isoformat(timespec="minutes"), "holdingsSource": SRC,
            "market": {"idx": idx["price"], "ma60": idx["ma60"], "chg": idx["chg"],
                       "dir": "down" if idx.get("ma60_prev") and idx["ma60"] < idx["ma60_prev"] else "up"},
            "stocks": stocks}
