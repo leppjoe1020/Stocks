@@ -1,7 +1,11 @@
 name: daily-update
 on:
   schedule:
-    - cron: "0 12 * * 1-5"    # 台灣時間 20:00，週一到週五（GitHub 排程可能晚幾分鐘到半小時）
+    # GitHub 的排程常延遲、偶爾整個略過（整點最嚴重），所以排三次；
+    # 同一個收盤日只會推一次 LINE（見「提交 data.json」步驟的 new_day 判斷）
+    - cron: "7 12 * * 1-5"    # 台灣時間 20:07
+    - cron: "27 12 * * 1-5"   # 台灣時間 20:27（備援）
+    - cron: "52 12 * * 1-5"   # 台灣時間 20:52（備援）
   workflow_dispatch:
   push:                     # Claude 推送 run-now.txt 即可觸發（不推 LINE）
     branches: [main]
@@ -27,7 +31,12 @@ jobs:
         env:
           HOLDINGS_TOKEN: ${{ secrets.HOLDINGS_TOKEN }}
       - name: 提交 data.json
+        id: commit
         run: |
+          prev_asof=$(git show HEAD:data.json | python -c "import json,sys;print(json.load(sys.stdin).get('asOf',''))" || true)
+          new_asof=$(python -c "import json;print(json.load(open('data.json')).get('asOf',''))")
+          echo "資料日：$prev_asof → $new_asof"
+          if [ "$new_asof" != "$prev_asof" ]; then echo "new_day=1" >> "$GITHUB_OUTPUT"; fi
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
           git add data.json
@@ -36,7 +45,8 @@ jobs:
             for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
           fi
       - name: LINE 廣播
-        if: github.event_name != 'push'
+        # 排程：只有收盤日變新時才推（備援排程不會重複推）；手動執行一律推
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.commit.outputs.new_day == '1')
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
           PAGE_URL: ${{ secrets.PAGE_URL }}
