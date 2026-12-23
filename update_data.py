@@ -228,23 +228,40 @@ def metrics(series):
     return out
 
 
-def merge_official(series, off, what, tol=MAX_SOURCE_DIFF):
-    """用官方最新收盤交叉比對 Yahoo 序列：Yahoo 落後就補上，價差過大以官方為準。"""
+def merge_official(series, off, what, tol=MAX_SOURCE_DIFF, days=10):
+    """用官方日線補齊 Yahoo 序列。off 是官方序列 [(日期, 收盤, 成交量)…]（只有一天也可以）。
+
+    - 近 10 個官方交易日中 Yahoo 缺的每一天都補（只補最後一天的話，漲跌幅、5 日報酬與均線會算錯：
+      2026-12-22 曾把 0050 的 −2.9% 顯示成 +0.5%）。
+    - 官方有成交量就一起帶入，量比不會因為 Yahoo 還沒更新而消失。
+    - 同一天價差過大以官方為準。"""
+    off = [x if len(x) == 3 else (*x, None) for x in off or []][-days:]
     if not off:
         return series
-    od, oc = off
-    if not series or od > series[-1][0]:
-        if series:
-            log("info", f"{what}：Yahoo 尚未更新到 {od}，以官方收盤 {oc:g} 補上")
-        return series + [(od, oc, None)]
-    for i in range(len(series) - 1, max(-1, len(series) - 4), -1):
-        if series[i][0] == od:
-            yc = series[i][1]
-            if abs(yc / oc - 1) * 100 > tol:
-                log("warn", f"{what}：{od} 收盤 Yahoo {yc:g} 與官方 {oc:g} 差異過大，改用官方")
-                series = series[:i] + [(od, oc, series[i][2])] + series[i + 1:]
-            break
-    return series
+    if not series:
+        return off
+    have = {x[0]: i for i, x in enumerate(series)}
+    out = list(series)
+    # 分割、減資當天前後，官方原始價與 Yahoo 還原價不同基準：只從最後一個「不一致的同日」之後開始補
+    start = series[0][0]
+    for od, oc, _ in off[:-1]:
+        if od in have and abs(series[have[od]][1] / oc - 1) * 100 > tol:
+            start = od
+    filled = []
+    for od, oc, ov in off:
+        if od in have:
+            i = have[od]
+            d, c, v = out[i]
+            if od > start and abs(c / oc - 1) * 100 > tol:
+                log("warn", f"{what}：{od} 收盤 Yahoo {c:g} 與官方 {oc:g} 差異過大，改用官方")
+                c = oc
+            out[i] = (d, c, v or ov)
+        elif od > start:
+            out.append((od, oc, ov))
+            filled.append(od)
+    if filled:
+        log("info", f"{what}：Yahoo 缺 {len(filled)} 天（{filled[0]}～{filled[-1]}），以官方收盤補上")
+    return sorted(out, key=lambda x: x[0])
 
 
 def sane(series, what, is_index=False, confirmed=False):
@@ -279,10 +296,10 @@ def fetch_market(prev):
                 log("info", f"加權指數：證交所尚未公布 {yho[-1][0]}，暫用 Yahoo 收盤")
                 series = off + [yho[-1]]
             else:
-                merge_official(yho, (off[-1][0], off[-1][1]), "加權指數(比對)", MAX_INDEX_DIFF)
+                merge_official(yho, off[-1:], "加權指數(比對)", MAX_INDEX_DIFF)
     elif len(yho) >= 65:
         log("warn", "加權指數：證交所資料不足，改用 Yahoo")
-        series, src = merge_official(yho, (off[-1][0], off[-1][1]) if off else None, "加權指數", MAX_INDEX_DIFF), ["Yahoo"]
+        series, src = merge_official(yho, off, "加權指數", MAX_INDEX_DIFF), ["Yahoo"]
     else:
         series = []
     if not series or not sane(series, "加權指數", True):
@@ -315,7 +332,7 @@ def fetch_code(code, prev_item, tpex, want_eps):
         mkt = "TPEx"
         if code in tpex:
             offl = tpex[code]
-            series = merge_official(series, offl, what)
+            series = merge_official(series, [offl], what)
             src.append("櫃買")
     else:
         off = twse_stock_series(code, months=1 if series else 4)
@@ -323,7 +340,7 @@ def fetch_code(code, prev_item, tpex, want_eps):
             mkt = "TWSE"
             offl = (off[-1][0], off[-1][1])
             if series:
-                series = merge_official(series, offl, what)
+                series = merge_official(series, off, what)
                 src.append("證交所")
             else:
                 log("warn", f"{what}：Yahoo 失敗，改用證交所歷史資料")
