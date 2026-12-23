@@ -1,0 +1,5 @@
+saved idx_2012 250
+retry 0 d/zh/afterTrading/MI_INDEX?date=20121102&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+saved px_2012 206399
+saved pb_2012 9541
+days 250 miss 0
