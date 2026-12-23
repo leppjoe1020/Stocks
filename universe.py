@@ -22,6 +22,7 @@ T, O = "https://www.twse.com.tw/rwd/zh/", "https://www.tpex.org.tw/www/zh-tw/"
 KEEP = re.compile(r"^([1-9]\d{3}|00\d{2,4}[A-Z]?)$")  # 普通股 4 碼、ETF 00 開頭
 CACHE, DAYS, GAP = ".market-cache/hist.json.gz", 61, 2.0
 NOW = dt.datetime.now(ZoneInfo("Asia/Taipei"))
+T0, BUDGET = time.time(), 18 * 60
 _last = [0.0]
 
 
@@ -126,18 +127,23 @@ def main():
     idx = calendar()
     if len(idx) < DAYS:
         sys.exit("交易日曆不足，保留舊檔")
-    for d in sorted(idx)[-DAYS:]:
-        if d not in hist:
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+
+    def keep():
+        with gzip.open(CACHE, "wt", encoding="utf-8") as f:
+            json.dump(hist, f, ensure_ascii=False, separators=(",", ":"))
+
+    for d in sorted(idx, reverse=True)[:DAYS]:  # 由新到舊；每抓一天就存，時間到先停，下次從快取接著抓
+        if d not in hist and time.time() - T0 < BUDGET:
             x = day(d)
             print(d, len(x) if x else "尚無資料", flush=True)
             if x:
                 hist[d] = x
+                keep()
     hist = {d: hist[d] for d in sorted(hist)[-DAYS:]}
     if len(hist) < 45:
         sys.exit(f"歷史只有 {len(hist)} 天，保留舊檔")
-    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
-    with gzip.open(CACHE, "wt", encoding="utf-8") as f:
-        json.dump(hist, f, ensure_ascii=False, separators=(",", ":"))
+    keep()
     out = build(hist, idx)
     if len(out["rows"]) < 1500:
         sys.exit(f"只有 {len(out['rows'])} 檔，疑似來源異常，保留舊檔")
