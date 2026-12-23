@@ -1,0 +1,18 @@
+retry 0 www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20100101&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+saved idx_2010 251
+retry 0 d/zh/afterTrading/MI_INDEX?date=20100331&type=ALLBUT0999&response=json URLError(gaierror(-3, 'Temporary failure in name resolution'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20100423&type=ALLBUT0999&response=json URLError(gaierror(-3, 'Temporary failure in name resolution'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20100517&type=ALLBUT0999&response=json URLError(gaierror(-3, 'Temporary failure in name resolution'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20100607&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20100630&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20100902&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 1 d/zh/afterTrading/MI_INDEX?date=20100902&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 2 d/zh/afterTrading/MI_INDEX?date=20100902&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 3 d/zh/afterTrading/MI_INDEX?date=20100902&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20101015&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20101105&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20101129&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20101220&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+saved px_2010 192223
+saved pb_2010 8887
+days 251 miss 0
