@@ -1,0 +1,12 @@
+retry 0 www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20250101&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20250411&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20250611&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20250619&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20250630&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 1 m.tw/rwd/zh/fund/T86?date=20250630&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20250808&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20250918&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 1 m.tw/rwd/zh/fund/T86?date=20250918&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20251210&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20251230&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+saved t86_2025 295180
