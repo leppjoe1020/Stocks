@@ -143,11 +143,7 @@ footer{color:var(--muted);font-size:13px;padding:0 0 40px}
 <script>
 const KEY="zs-war-room-v1";
 const DEF=()=>({tab:0,itab:0,p:[
- {n:"我",h:[
-  {c:"6770",n:"力積電",t:"stock",q:7000,cost:56.07,px:null,a:0},
-  {c:"1711",n:"永光",t:"stock",q:3000,cost:37.15,px:null,a:0},
-  {c:"0050",n:"元大台灣50",t:"etf",q:3000,cost:null,px:null,a:0},
-  {c:"006208",n:"富邦台50",t:"etf",q:5000,cost:null,px:null,a:0}]},
+ {n:"我",h:[]},
  {n:"哥哥",h:[]},{n:"媽媽",h:[]}]});
 let S,editing=false,D=null,W=null,I=null;const cur=()=>editing?D:S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
@@ -174,7 +170,7 @@ const AIC=c=>I&&W&&I.date===W.asOf&&I.comments&&I.comments[c];
 
 /* ---------- 資料新鮮度 ---------- */
 function freshness(){
- if(!W)return{cls:"bad",label:"讀不到資料",meta:"目前顯示的是範例數字"};
+ if(!W)return{cls:"bad",label:"讀不到資料",meta:"請稍後重新整理"};
  const now=twNow(),today=ymd(now),wd=now.getDay(),after=now.getHours()*60+now.getMinutes()>=21*60;
  const ageDays=(new Date(today)-new Date(W.asOf))/864e5;
  let cls="ok",label="今日收盤資料";
@@ -368,8 +364,8 @@ let syncMsg="",sha=null;
 const getTok=()=>{try{return localStorage.getItem(TK)}catch(e){return null}};
 function renderCtl(){
  ctl.innerHTML=editing
-  ?`<button class="btn" data-a="add" type="button">新增持股</button><button class="btn pri" data-a="save" type="button">儲存</button><button class="btn" data-a="cancel" type="button">取消</button><button class="btn" data-a="reset" type="button">${ctl.dataset.r?"再按一次確認還原":"還原預設"}</button>`
-  :`<button class="btn" data-a="edit" type="button">編輯持股</button><button class="btn" data-a="sync" type="button">${getTok()?"重設同步金鑰":"設定跨裝置同步"}</button><span style="color:var(--muted);font-size:14px">${esc(syncMsg||(S.saved?`上次儲存 ${S.saved}`:"尚未儲存，目前為預設資料"))}</span>`;
+  ?`<button class="btn" data-a="add" type="button">新增持股</button><button class="btn pri" data-a="save" type="button">儲存</button><button class="btn" data-a="cancel" type="button">取消</button><button class="btn" data-a="reset" type="button">${ctl.dataset.r?"再按一次確認清空":"清空"}</button>`
+  :`<button class="btn" data-a="edit" type="button">編輯持股</button><button class="btn" data-a="sync" type="button">${getTok()?"重設同步金鑰":"設定跨裝置同步"}</button><span style="color:var(--muted);font-size:14px">${esc(syncMsg||(S.saved?`上次儲存 ${S.saved}`:"這台裝置還沒有持股資料，請設定跨裝置同步或編輯持股"))}</span>`;
 }
 ctl.addEventListener("click",e=>{
  const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;
