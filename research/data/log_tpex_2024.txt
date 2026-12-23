@@ -1,0 +1,38 @@
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F01%2F02&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F01%2F03&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F01%2F08&type=EW&response=json IncompleteRead(16173 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F01%2F09&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F01%2F12&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 1 w/www/zh-tw/afterTrading/otc?date=2024%2F01%2F12&type=EW&response=json URLError(TimeoutError('timed out'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F01%2F19&type=EW&response=json TimeoutError('The read operation timed out')
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F02%2F15&type=EW&response=json TimeoutError('The read operation timed out')
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F02%2F23&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F03%2F13&type=EW&response=json IncompleteRead(43879 bytes read)
+retry 1 w/www/zh-tw/afterTrading/otc?date=2024%2F03%2F13&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F03%2F27&type=EW&response=json IncompleteRead(4765 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F03%2F28&type=EW&response=json TimeoutError('The read operation timed out')
+retry 1 w/www/zh-tw/afterTrading/otc?date=2024%2F03%2F28&type=EW&response=json IncompleteRead(2382 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F04%2F16&type=EW&response=json IncompleteRead(13459 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F04%2F17&type=EW&response=json TimeoutError('The read operation timed out')
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F04%2F22&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F05%2F20&type=EW&response=json IncompleteRead(21585 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F07%2F22&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F07%2F29&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 1 w/www/zh-tw/afterTrading/otc?date=2024%2F07%2F29&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F07%2F30&type=EW&response=json URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))
+retry 1 w/www/zh-tw/afterTrading/otc?date=2024%2F07%2F30&type=EW&response=json TimeoutError('The read operation timed out')
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F08%2F07&type=EW&response=json IncompleteRead(10650 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F08%2F29&type=EW&response=json IncompleteRead(21488 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F09%2F03&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F09%2F25&type=EW&response=json IncompleteRead(10585 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F11%2F01&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F11%2F05&type=EW&response=json IncompleteRead(18864 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F11%2F11&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F11%2F14&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F12%2F03&type=EW&response=json IncompleteRead(4867 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F12%2F11&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F12%2F12&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2024%2F12%2F17&type=EW&response=json <HTTPError 525: '<none>'>
+saved otc_2024 198856
+saved otcpb_2024 9845
+saved otcex_2024 1060
