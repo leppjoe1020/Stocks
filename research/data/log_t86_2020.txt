@@ -1,0 +1,11 @@
+retry 0 m.tw/rwd/zh/fund/T86?date=20200506&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 1 m.tw/rwd/zh/fund/T86?date=20200506&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 2 m.tw/rwd/zh/fund/T86?date=20200506&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20200723&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20200821&selectType=ALLBUT0999&response=json URLError(gaierror(-3, 'Temporary failure in name resolution'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20200928&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20201012&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20201102&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20201207&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20201215&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+saved t86_2020 250029
