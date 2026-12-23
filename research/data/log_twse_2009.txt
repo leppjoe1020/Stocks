@@ -1,0 +1,9 @@
+saved idx_2009 251
+retry 0 d/zh/afterTrading/MI_INDEX?date=20090606&type=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20090717&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20090811&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20091016&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+saved px_2009 186567
+retry 0 wd/zh/afterTrading/BWIBBU_d?date=20090701&selectType=ALL&response=json URLError(gaierror(-2, 'Name or service not known'))
+saved pb_2009 8681
+days 251 miss 0
