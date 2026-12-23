@@ -1,0 +1,6 @@
+saved idx_2006 248
+retry 0 d/zh/afterTrading/MI_INDEX?date=20061225&type=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+saved px_2006 171878
+retry 0 wd/zh/afterTrading/BWIBBU_d?date=20061201&selectType=ALL&response=json URLError(gaierror(-2, 'Name or service not known'))
+saved pb_2006 8091
+days 248 miss 0
