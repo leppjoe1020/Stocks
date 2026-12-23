@@ -1,0 +1,2 @@
+retry 0 m.tw/rwd/zh/fund/T86?date=20221228&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+saved t86_2022 263658
