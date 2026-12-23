@@ -46,6 +46,9 @@ if prev and prev.get("market", {}).get("bias") is not None:
 for code, s in data.get("stocks", {}).items():
     name = f"{NAMES.get(code, '')}{code}"
     c = s.get("chg")
+    if c is not None and abs(c) > 11:  # 超過漲跌停：分割、減資或除權，不當成暴漲暴跌
+        yellow.append(f"{name} 價格基準改變（分割／減資），漲跌幅不適用")
+        continue
     if c is not None:
         if c <= E["stock_drop_red_pct"]:
             red.append(f"{name} 重挫 {fmt_pct(c)}")

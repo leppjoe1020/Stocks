@@ -39,6 +39,7 @@ MAX_INDEX_DIFF = 0.5
 TWSE_GAP = 1.2         # 證交所有頻率限制，兩次請求間隔秒數
 
 LOG = []
+MKT_DAYS = []  # 最近 61 個大盤交易日，個股報酬依此對齊
 
 
 def log(level, msg):
@@ -313,7 +314,8 @@ def fetch_market(prev):
             m["stale"] = True
         return m
     mt = metrics(series)
-    return {"idx": mt["price"], "chg": mt["chg"], "ma60": mt["ma60"], "date": mt["date"],
+    MKT_DAYS[:] = [x[0] for x in series[-61:]]
+    return {"r": aligned_returns(series, MKT_DAYS), "idx": mt["price"], "chg": mt["chg"], "ma60": mt["ma60"], "date": mt["date"],
             "dir": "down" if mt.get("ma60_prev") and mt["ma60"] < mt["ma60_prev"] else "up",
             "bias": rd((mt["price"] / mt["ma60"] - 1) * 100), "src": src}
 
@@ -364,6 +366,8 @@ def fetch_code(code, prev_item, tpex, want_eps):
                 d[k] = prev_item[k]
         d["maStale"] = True
     d["mkt"], d["src"] = mkt, src
+    if len(MKT_DAYS) > 40 and len(series) > 40:
+        d["r"] = aligned_returns(series, MKT_DAYS)
     d["vol60"] = rd(score_model.vol60([x[1] for x in series]), 4) if len(series) > 40 else None
     if len(series) >= 5 and all(x[2] for x in series[-5:]):
         d["_v5"], d["_days"] = sum(x[2] for x in series[-5:]), [x[0] for x in series[-5:]]
@@ -375,6 +379,26 @@ def fetch_code(code, prev_item, tpex, want_eps):
         d["eps"] = rd(eps)
         d["pe"] = rd(d["price"] / eps, 1) if eps and eps > 0 else None
     return d
+
+
+def aligned_returns(series, days):
+    """依大盤交易日 days 對齊的日報酬；缺日或疑似分割、減資（單日超過 11%）的日子給 None。網頁用它算 beta 與組合風險。"""
+    c = {x[0]: x[1] for x in series}
+    out = []
+    for a, b in zip(days, days[1:]):
+        r = c[b] / c[a] - 1 if a in c and b in c else None
+        out.append(rd(r, 5) if r is not None and abs(r) <= 0.11 else None)
+    return out
+
+
+def save_bench():
+    """0050 近三年收盤（分割已還原、不含息），網頁用來比較「買那天如果改買 0050」。失敗就保留舊檔。"""
+    s = retry(lambda: yahoo_series("0050.TW", period="3y"), "0050 比較基準", tries=2)
+    s = drop_unclosed(s or [], "0050 比較基準")
+    if len(s) < 300:
+        return log("warn", "0050 比較基準：資料不足，沿用舊檔")
+    with open("bench.json", "w", encoding="utf-8") as f:
+        json.dump({"code": "0050", "d": [str(x[0]) for x in s], "p": [rd(x[1]) for x in s]}, f, separators=(",", ":"))
 
 
 def stale(prev_item):
@@ -532,8 +556,14 @@ def main():
            "market": market, "stocks": stocks, "rev": rev,
            "summary": {"codes": len(codes), "fresh": fresh, "stale": len(old)},
            "log": LOG[-40:]}
+    try:
+        save_bench()
+    except Exception as e:  # noqa: BLE001
+        print("bench 失敗", repr(e)[:160])
+    txt = json.dumps(out, ensure_ascii=False, indent=1)
+    txt = re.sub(r'("r": )\[([^\]]*)\]', lambda m: m[1] + "[" + re.sub(r"\s+", "", m[2]) + "]", txt)  # 報酬序列壓成一行
     with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+        f.write(txt)
     print("ok", out["asOf"], status, f"{fresh}/{len(codes)} fresh")
 
 
