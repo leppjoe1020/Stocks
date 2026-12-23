@@ -1,7 +1,7 @@
 """全市場清單：上市＋上櫃的普通股與 ETF，給網頁「搜尋標的」與試算用。
 輸出 universe.json，每檔一行：[代號, 名稱, 市場 T上市/O上櫃, 收盤, 漲跌%, beta, 個別波動(日,%), 差的情況%, 風險, 近20日均成交額(百萬)]
 - 來源：證交所每日收盤行情、櫃買中心每日收盤行情（官方）。漲跌以官方「漲跌價差」計，除權息日不會被算成下跌。
-- 近 61 個交易日的歷史放在 .market-cache/（GitHub Actions 快取）；快取不見會自動重抓，約 5 分鐘。
+- 近 61 個交易日的歷史放在 .market-cache/（GitHub Actions 快取）；快取不見也沒關係：每天只需抓到當天，beta 等沿用上一份，歷史分次補齊。
 用法：python universe.py
 """
 import datetime as dt
@@ -22,7 +22,7 @@ T, O = "https://www.twse.com.tw/rwd/zh/", "https://www.tpex.org.tw/www/zh-tw/"
 KEEP = re.compile(r"^([1-9]\d{3}|00\d{2,4}[A-Z]?)$")  # 普通股 4 碼、ETF 00 開頭
 CACHE, DAYS, GAP = ".market-cache/hist.json.gz", 61, 2.0
 NOW = dt.datetime.now(ZoneInfo("Asia/Taipei"))
-T0, BUDGET = time.time(), 18 * 60
+T0, BUDGET = time.time(), 10 * 60
 _last = [0.0]
 
 
@@ -100,7 +100,9 @@ def rd(x, n):
     return None if x is None or not math.isfinite(x) else round(x, n)
 
 
-def build(hist, idx):
+def build(hist, idx, prev=None):
+    """prev：上一份 universe.json 的 {代號: 列}。歷史天數不足時，beta、波動、成交額沿用上一份，只更新價格。"""
+    prev = prev or {}
     ds = sorted(hist)[-DAYS:]
     last = ds[-1]
     mret = {b: idx[b] / idx[a] - 1 for a, b in zip(sorted(idx), sorted(idx)[1:])}
@@ -114,8 +116,11 @@ def build(hist, idx):
             idio = math.sqrt(max(0, cov(a, a) - beta ** 2 * cov(m, m))) * 100
             rk = score_model.risk(math.sqrt(cov(a, a) * 245))
             w10, lv = rk["w10"], rk["lv"]
+        elif c in prev:
+            beta, idio, w10, lv = prev[c][5:9]
         val = [hist[d][c][4] if c in hist[d] else 0 for d in ds[-20:]]
-        rows.append([c, name, mk, px, rd(ret * 100, 2) if ret is not None else None, rd(beta, 2), rd(idio, 2), w10, lv, rd(sum(val) / len(val) / 1e6, 1)])
+        avg = rd(sum(val) / len(val) / 1e6, 1) if len(val) == 20 or c not in prev else prev[c][9]
+        rows.append([c, name, mk, px, rd(ret * 100, 2) if ret is not None else None, rd(beta, 2), rd(idio, 2), w10, lv, avg])
     return {"asOf": last, "generated": NOW.isoformat(timespec="minutes"), "rows": rows}
 
 
@@ -141,10 +146,17 @@ def main():
                 hist[d] = x
                 keep()
     hist = {d: hist[d] for d in sorted(hist)[-DAYS:]}
-    if len(hist) < 45:
-        sys.exit(f"歷史只有 {len(hist)} 天，保留舊檔")
+    if not hist:
+        sys.exit("今天一天都沒抓到，保留舊檔")
+    try:
+        prev = json.load(open("universe.json", encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        prev = {}
+    if max(hist) < prev.get("asOf", ""):
+        sys.exit("抓到的資料比現有的舊，保留舊檔")
+    print(f"歷史 {len(hist)}/{DAYS} 天" + ("，不足的部分沿用上一份" if len(hist) < 45 else ""))
     keep()
-    out = build(hist, idx)
+    out = build(hist, idx, {x[0]: x for x in prev.get("rows", [])})
     if len(out["rows"]) < 1500:
         sys.exit(f"只有 {len(out['rows'])} 檔，疑似來源異常，保留舊檔")
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
