@@ -1,0 +1,5 @@
+retry 0 www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20070101&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+saved idx_2007 247
+saved px_2007 169950
+saved pb_2007 8132
+days 247 miss 0
