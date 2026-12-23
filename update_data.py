@@ -455,8 +455,12 @@ def add_scores(stocks, prev, day):
             for c in need if got is not None else []:
                 cache.setdefault(c, {})[ym] = got.get(c, [None, None])
     cache = {c: {m: v for m, v in cache[c].items() if m in months} for c in listed if c in cache}
-    dy = twse_dividend_yield(day) if listed else {}
     days = sorted({d for c in listed for d in stocks[c].get("_days", [])})[-5:]
+    dy = {}
+    for d in ([day] + [x for x in reversed(days) if x < day])[:3] if listed else []:
+        dy = twse_dividend_yield(d)  # 當天傍晚前可能還沒公布，往前找最近一天
+        if dy:
+            break
     net = twse_trust_net(days) if len(days) == 5 else {}
     for c, d in stocks.items():
         v5 = d.pop("_v5", None)
