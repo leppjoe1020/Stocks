@@ -1,0 +1,5 @@
+saved idx_2017 246
+retry 0 d/zh/afterTrading/MI_INDEX?date=20170112&type=ALLBUT0999&response=json URLError(gaierror(-3, 'Temporary failure in name resolution'))
+saved px_2017 242992
+saved pb_2017 10753
+days 246 miss 0
