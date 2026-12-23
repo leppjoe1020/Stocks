@@ -52,7 +52,7 @@ h2{font:900 clamp(24px,3vw,32px)/1.15 var(--fd);margin:0}
 .tab[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
 .box{padding:14px 18px}
-.box span{color:var(--muted);font-size:13px;display:block}
+.box>span{color:var(--muted);font-size:13px;display:block}
 .box b{font:800 26px/1.3 var(--fn);font-variant-numeric:tabular-nums}
 .up{color:var(--up)}.dn{color:var(--down)}
 .wrap{overflow-x:auto}
@@ -96,7 +96,7 @@ input,select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);b
 .h .nm{font-weight:700;font-size:18px;line-height:1.35}.h .nm small{font:600 14px var(--fn);color:var(--muted);margin-left:6px}
 .h .px{text-align:right;white-space:nowrap}.h .px b{font:800 22px/1.2 var(--fn);font-variant-numeric:tabular-nums}.h .px small{display:block;font-size:14px}
 .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 16px;margin-top:12px}
-.kv div{font-size:15px;line-height:1.45}.kv span{display:block;font-size:12.5px;color:var(--muted)}.kv b{font-family:var(--fn);font-weight:700;font-variant-numeric:tabular-nums}.kv small{color:var(--muted);font-size:12.5px;display:block}
+.kv div{font-size:15px;line-height:1.45}.kv div>span:first-child{display:block;font-size:12.5px;color:var(--muted)}.kv b{font-family:var(--fn);font-weight:700;font-variant-numeric:tabular-nums}.kv small{color:var(--muted);font-size:12.5px;display:block}
 .dots{display:inline-block;width:64px;height:7px;border-radius:4px;background:var(--panel);overflow:hidden;vertical-align:2px;margin-left:8px}.dots i{display:block;height:100%;background:var(--c1)}
 .h .say{margin:12px 0 0;font-size:14.5px}.h .ai{margin:6px 0 0;font-size:14px;color:var(--muted)}
 details.more{margin-top:8px}details.more summary{cursor:pointer;color:var(--muted);font-size:14px;min-height:36px;display:flex;align-items:center}
@@ -107,8 +107,8 @@ details.more{margin-top:8px}details.more summary{cursor:pointer;color:var(--mute
 .w summary .l{font-weight:700}.w summary .l small{display:block;font:600 13px var(--fn);color:var(--muted)}.w .r{text-align:right}.w .in2{padding:0 18px 14px;font-size:14.5px}.w .in2 p{margin:0 0 6px}
 .w summary small{color:var(--muted);font-size:12.5px}
 .hide .amt{filter:blur(7px);user-select:none}
-.ev{margin:16px 0 0;padding:12px 16px;font-size:14.5px}
-@media(max-width:820px){.two{grid-template-columns:1fr}.kv,.ed{grid-template-columns:1fr 1fr}h1{margin:14px 0 4px}.w summary{grid-template-columns:minmax(0,1.3fr) 1fr 1.1fr;padding:12px 14px}.w summary .c4{display:none}.h,.pad{padding:16px 14px}.box{padding:12px 14px}.box b{font-size:21px}.mk>div{padding:12px 14px}.fresh .not{display:none}}
+.ev{margin:0 0 12px;padding:12px 16px;font-size:14.5px}
+@media(max-width:820px){.two{grid-template-columns:1fr}.mk{margin-top:16px;gap:10px}.mk>div:first-child{grid-column:auto!important}.verdict{font-size:38px}.mk b{font-size:22px}.lede,.brand small{display:none}header{padding:18px 0 22px}h1{font-size:30px}.kv,.ed{grid-template-columns:1fr 1fr}h1{margin:14px 0 4px}.w summary{grid-template-columns:minmax(0,1.3fr) 1fr 1.1fr;padding:12px 14px}.w summary .c4{display:none}.h,.pad{padding:16px 14px}.box{padding:12px 14px}.box b{font-size:21px}.mk>div{padding:12px 14px}.fresh .not{display:none}}
 
 /* 今日情報 */
 .intel{padding:6px 0}
@@ -322,11 +322,11 @@ function renderRows(p,A){
    <div class="kv">${k("市值",`<b>${money(r.mv)}</b>`,`占 ${pc(r.w)}`)}
     ${k("未實現損益",r.pnl!=null?`<b class="${sc(r.pnl)}">${moneyS(Math.round(r.pnl))}</b>`:"<b>—</b>",r.pl!=null?`${sg(r.pl*100,1)}%`:"沒填成本")}
     ${k("標的狀態",r.etf?"跟著市場":r.state!=null?`${word(r.state)} <b>${f(r.state,1)}</b><span class="dots"><i style="width:${r.state*10}%"></i></span>`:"資料不足",r.etf?"ETF 不評分":"")}
-    ${k("部位風險",rk?`<span class="rk rk${rk.lv}">${rk.lv}</span>`:"資料不足",rk?`差的情況 ${f(rk.w10)}%`:"")}
+    ${k("差的情況（60 日內）",rk?`<b>${f(rk.w10)}%</b>`:"資料不足",rk?`波動風險 ${rk.lv}`:"")}
     ${k("和 0050 比",r.vs?`<b class="${sc(r.vs.diff)}">${sg(r.vs.diff*100,1)} 個百分點</b>`:"—",r.vs?`同期間 0050 ${sg(r.vs.bench*100,1)}%`:h.c==="0050"?"就是 0050":"填買進日就會算")}
     ${k("連動倍數",`<b>${f(r.beta,2)}</b>`,"大盤為 1")}
-    ${k("檢視價",`<b>${f(h.lo,h.lo%1?2:0)}</b>`,Core.has(h.lo)&&r.px?`距離 ${sg((h.lo/r.px-1)*100,1)}%`:"")}
-    ${k("目標價",`<b>${f(h.hi,h.hi%1?2:0)}</b>`,Core.has(h.hi)&&r.px?`距離 ${sg((h.hi/r.px-1)*100,1)}%`:"")}</div>
+    ${k("檢視價",`<b>${f(h.lo,h.lo%1?2:0)}</b>`,Core.has(h.lo)&&r.px?r.px<=h.lo?"已到價":`距離 ${sg((h.lo/r.px-1)*100,1)}%`:"")}
+    ${k("目標價",`<b>${f(h.hi,h.hi%1?2:0)}</b>`,Core.has(h.hi)&&r.px?r.px>=h.hi?"已到價":`距離 ${sg((h.hi/r.px-1)*100,1)}%`:"")}</div>
    <p class="say">${esc(say(r))}${h.why?`<br><span class="na">買進理由：${esc(h.why)}</span>`:""}</p>${ai?`<p class="ai"><span class="tag ai" style="margin:0 6px 0 0">AI</span>${esc(ai)}</p>`:""}</article>`}).join("");
 }
 function renderEdit(p){
