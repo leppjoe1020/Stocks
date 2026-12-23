@@ -1,0 +1,8 @@
+saved idx_2020 245
+retry 0 d/zh/afterTrading/MI_INDEX?date=20200904&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20201022&type=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20201103&type=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+saved px_2020 262706
+retry 0 wd/zh/afterTrading/BWIBBU_d?date=20201102&selectType=ALL&response=json URLError(gaierror(-2, 'Name or service not known'))
+saved pb_2020 11306
+days 245 miss 0
