@@ -404,7 +404,7 @@ def twse_trust_net(days):
                   f"證交所投信 {d}", tries=2)
         time.sleep(TWSE_GAP)
         if not j or j.get("stat") != "OK":
-            log("info", "投信買賣超資料不齊，本次該項以中性計")
+            log("info", "投信買賣超資料不齊，沿用上一次的值")
             return {}
         k = j["fields"].index("投信買賣超股數")
         for r in j["data"]:
@@ -473,7 +473,9 @@ def add_scores(stocks, prev, day):
         if c in listed:
             f = {"dy": dy.get(c), **score_model.revenue_features({m: v for m, v in cache.get(c, {}).items()})}
             if net and v5:
-                f["it5"] = net.get(c, 0) / v5
+                f["it5"] = d["it5"] = rd(net.get(c, 0) / v5, 5)
+            else:  # 投信資料還沒公布：沿用上一次的值，避免分數無故跳動
+                f["it5"] = d["it5"] = (prev.get("stocks", {}).get(c) or {}).get("it5")
             s, parts = score_model.state(f)
             if s is not None:
                 d["state"], d["stateParts"] = s, parts
