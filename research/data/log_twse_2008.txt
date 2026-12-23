@@ -1,0 +1,15 @@
+saved idx_2008 249
+retry 0 d/zh/afterTrading/MI_INDEX?date=20080114&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 1 d/zh/afterTrading/MI_INDEX?date=20080114&type=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20080212&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20080305&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 1 d/zh/afterTrading/MI_INDEX?date=20080305&type=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20080417&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20080509&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20080805&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 1 d/zh/afterTrading/MI_INDEX?date=20080805&type=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 d/zh/afterTrading/MI_INDEX?date=20081014&type=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 1 d/zh/afterTrading/MI_INDEX?date=20081014&type=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+saved px_2008 179800
+saved pb_2008 8474
+days 249 miss 0
