@@ -1,0 +1,22 @@
+name: scorecourt-livetest (temporary, branch only, no LINE)
+on:
+  push:
+    branches: [scorecourt-data]
+    paths: [research/fetch/go4.txt]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: scorecourt-v2, path: v2}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q yfinance pandas
+      - run: cd v2 && python update_data.py && cp data.json ../research/livetest.json && time python update_data.py
+      - run: |
+          rm -rf v2; git config user.name "scorecourt-bot"; git config user.email "daily-bot@users.noreply.github.com"
+          git add -A research && git commit -qm "livetest" && for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
