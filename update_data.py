@@ -5,6 +5,7 @@
 - 個股／ETF 日線：Yahoo（主，含均線所需歷史）＋ 證交所 STOCK_DAY（上市官方，交叉比對與備援歷史）
   ＋ 櫃買中心每日收盤（上櫃官方，交叉比對與備援現價）
 - EPS／本益比：Yahoo（拿不到就沿用上一筆）
+- 標的狀態用的殖利率、投信買賣超：證交所；月營收：公開資訊觀測站（每月只抓一次，快取在 data.json 的 rev）
 
 所有警告與錯誤都寫進 data.json 的 log 欄位，網頁上看得到。
 用法：pip install yfinance pandas && python update_data.py
@@ -14,10 +15,13 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.request
 from zoneinfo import ZoneInfo
+
+import score_model
 
 TW = ZoneInfo("Asia/Taipei")
 NOW = dt.datetime.now(TW)
@@ -360,6 +364,9 @@ def fetch_code(code, prev_item, tpex, want_eps):
                 d[k] = prev_item[k]
         d["maStale"] = True
     d["mkt"], d["src"] = mkt, src
+    d["vol60"] = rd(score_model.vol60([x[1] for x in series]), 4) if len(series) > 40 else None
+    if len(series) >= 5 and all(x[2] for x in series[-5:]):
+        d["_v5"], d["_days"] = sum(x[2] for x in series[-5:]), [x[0] for x in series[-5:]]
     if want_eps:
         sym = code + (".TW" if mkt == "TWSE" else ".TWO")
         eps = retry(lambda: yahoo_eps(sym), f"Yahoo {code} EPS", tries=2, quiet=True) if _yf else None
@@ -376,6 +383,97 @@ def stale(prev_item):
     p = dict(prev_item)
     p["stale"] = True
     return p
+
+
+# ---------- 標的狀態與部位風險（score_model.py） ----------
+def twse_dividend_yield(day):
+    j = retry(lambda: http_json(f"https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU_d?date={day:%Y%m%d}&selectType=ALL&response=json"),
+              "證交所殖利率", tries=2)
+    time.sleep(TWSE_GAP)
+    if not j or j.get("stat") != "OK":
+        return {}
+    c, y = j["fields"].index("證券代號"), j["fields"].index("殖利率(%)")
+    return {r[c].strip(): num(r[y]) for r in j["data"]}
+
+
+def twse_trust_net(days):
+    """投信買賣超股數，逐日加總；任何一天抓不到就回傳空（寧可中性也不要算錯）。"""
+    tot = {}
+    for d in days:
+        j = retry(lambda u=d: http_json(f"https://www.twse.com.tw/rwd/zh/fund/T86?date={u:%Y%m%d}&selectType=ALLBUT0999&response=json"),
+                  f"證交所投信 {d}", tries=2)
+        time.sleep(TWSE_GAP)
+        if not j or j.get("stat") != "OK":
+            log("info", "投信買賣超資料不齊，本次該項以中性計")
+            return {}
+        k = j["fields"].index("投信買賣超股數")
+        for r in j["data"]:
+            tot[r[0].strip()] = tot.get(r[0].strip(), 0) + (num(r[k]) or 0)
+    return tot
+
+
+def revenue_months(day, n=12):
+    """day 當天已公布的最近 n 個營收月份（次月 12 日起視為已公布）。"""
+    y, m = day.year, day.month
+    back = 1 if day.day >= 12 else 2
+    out = []
+    for i in range(back, back + n):
+        k = y * 12 + (m - 1) - i
+        out.append(f"{k // 12}{k % 12 + 1:02d}")
+    return out[::-1]
+
+
+def mops_revenue(ym, codes):
+    out, got = {}, 0
+    for suf in ("_0", "_1"):
+        url = f"https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_{int(ym[:4]) - 1911}_{int(ym[4:])}{suf}.html"
+
+        def get(u=url):
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (zhangsheng-dashboard)"})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read().decode("big5", "replace")
+        s = retry(get, f"月營收 {ym}{suf}", tries=2)
+        time.sleep(3)
+        got += bool(s)
+        for c, row in re.findall(r"<tr[^>]*>\s*<td[^>]*>\s*(\d{4})\s*</td>(.*?)</tr>", s or "", re.S | re.I):
+            if c in codes:
+                td = [num(re.sub(r"<[^>]*>|&nbsp;", "", x)) for x in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)]
+                if len(td) >= 4:
+                    out[c] = [td[1], td[3]]
+    return out if got == 2 else None
+
+
+def add_scores(stocks, prev, day):
+    """就地加上 risk 與 state；回傳營收快取。評分失敗不影響其他資料。"""
+    cache = {k: dict(v) for k, v in (prev.get("rev") or {}).items()}
+    listed = [c for c, d in stocks.items() if re.fullmatch(r"[1-9]\d{3}", c) and d.get("mkt") == "TWSE"]
+    months = revenue_months(day)
+    for ym in months:
+        need = [c for c in listed if ym not in cache.get(c, {})]
+        if need:
+            got = mops_revenue(ym, set(need))
+            for c in need if got is not None else []:
+                cache.setdefault(c, {})[ym] = got.get(c, [None, None])
+    cache = {c: {m: v for m, v in cache[c].items() if m in months} for c in listed if c in cache}
+    dy = twse_dividend_yield(day) if listed else {}
+    days = sorted({d for c in listed for d in stocks[c].get("_days", [])})[-5:]
+    net = twse_trust_net(days) if len(days) == 5 else {}
+    for c, d in stocks.items():
+        v5 = d.pop("_v5", None)
+        d.pop("_days", None)
+        if d.get("stale"):
+            continue
+        if d.get("vol60") is not None:
+            d["risk"] = score_model.risk(d["vol60"])
+        d.pop("state", None)
+        if c in listed:
+            f = {"dy": dy.get(c), **score_model.revenue_features({m: v for m, v in cache.get(c, {}).items()})}
+            if net and v5:
+                f["it5"] = net.get(c, 0) / v5
+            s, parts = score_model.state(f)
+            if s is not None:
+                d["state"], d["stateParts"] = s, parts
+    return cache
 
 
 def main():
@@ -412,11 +510,20 @@ def main():
     if old:
         log("warn", f"以下代碼不是最新收盤：{', '.join(old)}")
 
+    try:
+        rev = add_scores(stocks, prev, as_of or TODAY)
+    except Exception as e:  # noqa: BLE001
+        log("warn", f"標的狀態計算失敗，本次不顯示分數（{repr(e)[:120]}）")
+        rev = prev.get("rev") or {}
+        for d in stocks.values():
+            for k in ("_v5", "_days"):
+                d.pop(k, None)
+
     out = {"asOf": str(as_of) if as_of else prev.get("asOf"),
            "generated": NOW.isoformat(timespec="minutes"),
            "status": status, "statusText": text,
            "holdingsSource": hsrc,
-           "market": market, "stocks": stocks,
+           "market": market, "stocks": stocks, "rev": rev,
            "summary": {"codes": len(codes), "fresh": fresh, "stale": len(old)},
            "log": LOG[-40:]}
     with open("data.json", "w", encoding="utf-8") as f:

@@ -70,6 +70,8 @@ input,select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);b
 .tip{min-width:230px;color:var(--ink);font-size:13.5px;line-height:1.55}
 .tip .aitxt{display:block;color:var(--muted);margin-top:5px}
 .nw{white-space:nowrap}
+.sc2{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.sc2 small,.sub2,.na{color:var(--muted);font-size:13px}.sub2{display:block;line-height:1.4;margin-top:3px}
+.rk{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:999px;border:1.5px solid currentColor}.rk低{color:var(--ok)}.rk中{color:var(--warn)}.rk高{color:var(--bad)}
 .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:2px;background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
 .tag.ai{background:color-mix(in srgb,var(--down) 16%,transparent);color:var(--down)}
 .btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
@@ -114,20 +116,20 @@ footer{color:var(--muted);font-size:13px;padding:0 0 40px}
 
 <main><div class="in">
  <section>
-  <div class="hd"><div><h2>航員股池健檢</h2><p class="sub">現價自動帶入當日收盤；自動算未實現損益、給 0–10 分與建議。</p></div>
+  <div class="hd"><div><h2>航員股池健檢</h2><p class="sub">現價自動帶入當日收盤；標的狀態、部位風險、我的成本分開看，不再混成一個分數。</p></div>
    <div class="tabs" id="tabs" role="group" aria-label="切換成員"></div></div>
   <div class="sum" id="sum"></div>
   <div class="card wrap"><table style="min-width:980px">
-   <thead><tr><th>代號</th><th>名稱</th><th>類型</th><th>股數</th><th>成本</th><th>現價</th><th>未實現損益</th><th>占比</th><th>基本面調整</th><th>評分</th><th>評語與建議</th><th></th></tr></thead>
+   <thead><tr><th>代號</th><th>名稱</th><th>類型</th><th>股數</th><th>成本</th><th>現價</th><th>未實現損益</th><th>占比</th><th>標的狀態</th><th>部位風險</th><th>我的成本</th><th>評語與建議</th><th></th></tr></thead>
    <tbody id="rows"></tbody></table></div>
   <div class="btns" id="ctl"></div>
-  <p class="note">評分是規則式參考：以 5 分為底，依報酬率（每 10% 加減 1 分，上限 ±2）、ETF 加 1.5、空頭下個股減 1、股價在季線下的個股再減 0.5、單檔占比超過 35% 的個股減 1，再加上你自己的基本面調整（−2 到 +2）。按「編輯持股」修改，「儲存」後存在這個瀏覽器；設定跨裝置同步後也會存到私有 repo。</p>
+  <p class="note"><b>標的狀態</b>是和全上市股票比的排名：7 分代表勝過約七成股票。2018–2026 樣本外檢驗，前段股票之後 20 個交易日平均比後段多約 1.1 個百分點；但前段股票仍有約六成在 60 日內輸給 0050，所以它是排序，不是買進訊號。<b>部位風險</b>看近 60 日波動，「差的情況」是歷史上波動相近的股票，60 個交易日內跌最深的那一成（ETF 借用個股的歷史，偏保守）。各檔的壞情況不一定同時發生。<b>我的成本</b>只影響損益，不影響前兩項。按「編輯持股」修改，「儲存」後存在這個瀏覽器；設定跨裝置同步後也會存到私有 repo。</p>
  </section>
 
  <section>
   <div class="hd"><div><h2>每日觀察名單</h2><p class="sub" id="wlnote"></p></div></div>
-  <div class="card wrap"><table style="min-width:900px"><thead><tr><th>代號</th><th>名稱</th><th>收盤價</th><th>當日漲跌</th><th>EPS（近四季）</th><th>本益比</th><th>強弱分</th><th>評語</th></tr></thead><tbody id="wl"></tbody></table></div>
-  <p class="note">強弱分以 3 分為底：站上 MA5 +1、MA20 +1.5、MA60 +1.5、均線多頭排列 +1、近 5 日漲跌（每 5% 加減 1，上限 ±1）、放量上漲 +0.5；EPS 為負 −1、本益比超過 40 −0.5。</p>
+  <div class="card wrap"><table style="min-width:980px"><thead><tr><th>代號</th><th>名稱</th><th>收盤價</th><th>當日漲跌</th><th>EPS（近四季）</th><th>本益比</th><th>標的狀態</th><th>風險</th><th>評語</th></tr></thead><tbody id="wl"></tbody></table></div>
+  <p class="note">標的狀態由四項等權組成：殖利率、最新月營收年增率、營收加速度（近 3 月減近 12 月年增率）、投信近 5 日買超占成交量，都換算成全上市股票裡的名次。7 分以上前段、3 分以下後段。均線位置只寫在評語裡，不再計分。</p>
  </section>
 
  <section>
@@ -143,11 +145,7 @@ footer{color:var(--muted);font-size:13px;padding:0 0 40px}
 <script>
 const KEY="zs-war-room-v1";
 const DEF=()=>({tab:0,itab:0,p:[
- {n:"我",h:[
-  {c:"6770",n:"力積電",t:"stock",q:7000,cost:56.07,px:null,a:0},
-  {c:"1711",n:"永光",t:"stock",q:3000,cost:37.15,px:null,a:0},
-  {c:"0050",n:"元大台灣50",t:"etf",q:3000,cost:null,px:null,a:0},
-  {c:"006208",n:"富邦台50",t:"etf",q:5000,cost:null,px:null,a:0}]},
+ {n:"我",h:[]},
  {n:"哥哥",h:[]},{n:"媽媽",h:[]}]});
 let S,editing=false,D=null,W=null,I=null;const cur=()=>editing?D:S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
@@ -224,47 +222,41 @@ function renderMk(){
 }
 
 /* ---------- 持股健檢 ---------- */
+// 三件事分開看：標的狀態（股票本身）、部位風險（佔比×歷史回檔）、我的成本（只算損益，不影響前兩項）
 function analyse(h,total,bear){
  const px=P(h),d=ST(h.c);
- const pl=h.cost!=null&&px!=null?(px/h.cost-1)*100:null;
+ const pl=h.cost&&px!=null?(px/h.cost-1)*100:null;
  const mv=h.q*(px??h.cost??0),w=total?mv/total*100:0,etf=h.t==="etf";
  const belowQ=d&&d.ma60!=null&&px!=null&&px<d.ma60;
- let s=5;
- if(pl!=null)s+=cl(pl/10,-2,2);
- if(etf)s+=1.5;
- if(bear&&!etf)s-=1;
- if(belowQ&&!etf)s-=.5;
- if(w>35&&!etf)s-=1;
- s+=+h.a||0;
- s=Math.round(cl(s,0,10)*10)/10;
+ const r=d&&d.risk||null,drag=r?w*r.w10/100:null,back=pl!=null&&pl<0?(h.cost/px-1)*100:null;
  const t=[];
  if(px==null)t.push("查無收盤價，請手動輸入現價");
  if(h.cost==null)t.push("請輸入成本");
- if(pl!=null&&pl<=-15&&!etf)t.push(`帳面虧損 ${f(Math.abs(pl),1)}%，${belowQ?"且仍在季線下，":""}先回頭檢視當初買進理由是否還成立；理由消失就停損，不要用攤平拉低成本`);
- else if(pl!=null&&pl<0&&!etf&&belowQ)t.push(`小幅虧損、股價在季線（${f(d.ma60,2)}）下，站回季線前不加碼`);
- if(pl!=null&&pl>=15&&!etf)t.push(d&&d.ma20!=null?`獲利 ${f(pl,1)}%，可用 MA20（${f(d.ma20,2)}）當移動停利線`:`獲利 ${f(pl,1)}%，可設移動停利`);
- if(etf&&bear)t.push(pl!=null&&pl>=15?`獲利 ${f(pl,1)}%；空頭中市值型 ETF 維持定期定額，逢低分批，不必急著停利`:"空頭中維持定期定額，逢低分批布局");
- else if(etf&&pl!=null&&pl>=15)t.push(`獲利 ${f(pl,1)}%，長期持有為主`);
  if(w>35&&!etf)t.push(`單檔占比 ${f(w)}% 偏高，集中度風險大，考慮分散`);
- else if(w>50&&etf)t.push(`占比 ${f(w)}%，以市值型 ETF 為核心部位合理`);
- if(!t.length)t.push(belowQ?"趨勢偏弱，續抱但不加碼，觀察能否站回季線":"續抱觀察");
- return{pl,w,s,px,tip:t.slice(0,2).join("；"),ai:AIC(h.c)};
+ if(pl!=null&&pl<=-15&&!etf)t.push(`要漲 ${f(back)}% 才回本。過去 20 年，個股套牢 20% 後一年內回到成本的約 45%；先回頭檢視當初買進理由，不要只為拉低成本而加碼`);
+ else if(belowQ&&!etf)t.push(`股價在季線（${f(d.ma60,2)}）下`);
+ if(etf)t.push(bear?"空頭中維持定期定額；歷史上等大跌才買，多半沒有比每月固定買更好":"長期持有、定期定額為主");
+ if(!t.length)t.push("續抱觀察");
+ return{pl,w,r,drag,back,px,mv,etf,s:d&&!etf&&d.state!=null?d.state:null,tip:t.slice(0,2).join("；"),ai:AIC(h.c)};
 }
-const col=s=>s>=7?"#0b7c70":s>=4.5?"#c98a12":"#c4321a";
+const col=s=>s>=7?"#0b7c70":s>=3?"#8a6410":"#c4321a";
+const word=s=>s>=7?"前段":s>=3?"中段":"後段";
+const stateCell=(s,etf)=>etf?'<span class="na">跟著大盤，不評分</span>':s==null?'<span class="na">資料不足</span>':`<span class="sc2"><span class="score" style="background:${col(s)}">${f(s,1)}</span><small>${word(s)}</small></span>`;
+const riskCell=(r,w)=>r?`<span class="rk rk${r.lv}">${r.lv}</span><small class="sub2">差的情況約 ${f(r.w10)}%${w!=null?`<br>拖累總資產 ${f(w*r.w10/100,1)}%`:""}</small>`:'<span class="na">資料不足</span>';
 function renderBoard(){
  renderCtl();
  const p=cur().p[S.tab],m=market();
  $("tabs").innerHTML=S.p.map((x,i)=>`<button type="button" class="tab" data-t="${i}" aria-pressed="${i===S.tab}">${esc(x.n)}</button>`).join("");
  const total=p.h.reduce((a,h)=>a+h.q*(P(h)??h.cost??0),0);
  const A=p.h.map(h=>analyse(h,total,m.bear));
- let cost=0,mv=0,miss=0,ss=0;
- p.h.forEach((h,i)=>{ss+=A[i].s;if(h.cost!=null&&A[i].px!=null){cost+=h.q*h.cost;mv+=h.q*A[i].px}else miss++});
- const pl=mv-cost,pr=cost?pl/cost*100:null,avg=p.h.length?ss/p.h.length:null;
+ let cost=0,mv=0,miss=0,bad=0;
+ p.h.forEach((h,i)=>{bad+=A[i].r?A[i].mv*A[i].r.w10/100:0;if(h.cost!=null&&A[i].px!=null){cost+=h.q*h.cost;mv+=h.q*A[i].px}else miss++});
+ const pl=mv-cost,pr=cost?pl/cost*100:null;
  $("sum").innerHTML=
   `<div class="card box"><span>投入成本</span><b>${f(cost)}</b></div>
    <div class="card box"><span>目前市值</span><b>${f(mv)}</b></div>
    <div class="card box"><span>未實現損益</span><b class="${sc(pl)}">${sg(pl)}${pr!=null?` <small style="font-size:17px">(${sg(pr,2)}%)</small>`:""}</b></div>
-   <div class="card box"><span>平均健檢分${miss?`・${miss} 檔缺資料未計損益`:""}</span><b>${avg!=null?f(avg,1):"—"}</b></div>`;
+   <div class="card box"><span>60 個交易日內的壞情況${miss?`・${miss} 檔缺資料未計損益`:""}</span><b>${bad?f(bad):"—"}${bad&&total?` <small style="font-size:17px">(${f(bad/total*100)}%)</small>`:""}</b></div>`;
  const inp=(i,k,v,cls="",type="number")=>editing?`<input class="${cls}" data-i="${i}" data-k="${k}" type="${type}" step="any" value="${esc(v??"")}" aria-label="${k}">`:`<span class="${type==="number"?"num":k==="c"?"code":""}">${type==="number"?f(v,v!=null&&v%1?2:0):esc(v)}</span>`;
  $("rows").innerHTML=p.h.length?p.h.map((h,i)=>{
   const a=A[i],d=ST(h.c),pnl=h.cost!=null&&a.px!=null?h.q*(a.px-h.cost):null;
@@ -276,11 +268,12 @@ function renderBoard(){
    <td class="nw">${inp(i,"px",editing?h.px:a.px)}${!editing&&!auto&&a.px!=null?'<span class="tag" title="查無自動收盤價，使用手動輸入">手動</span>':""}${old?'<span class="tag">舊</span>':""}</td>
    <td class="num ${sc(pnl)}">${pnl==null?"—":`${sg(pnl)}（${sg(a.pl,1)}%）`}</td>
    <td class="num">${f(a.w)}%</td>
-   <td>${editing?`<select data-i="${i}" data-k="a" aria-label="基本面調整">${[-2,-1,0,1,2].map(v=>`<option value="${v}"${(+h.a||0)===v?" selected":""}>${v>0?"+":""}${v}</option>`).join("")}</select>`:`<span class="num">${sg(+h.a||0)}</span>`}</td>
-   <td><span class="score" style="background:${col(a.s)}">${f(a.s,1)}</span></td>
+   <td>${stateCell(a.s,a.etf)}</td>
+   <td class="nw">${riskCell(a.r,a.w)}</td>
+   <td class="nw">${a.pl==null?'<span class="na">—</span>':a.back!=null?`<span class="num">再漲 ${f(a.back)}%</span><small class="sub2">才回本</small>`:`<span class="num">已回本</span><small class="sub2">緩衝 ${f(a.pl/(100+a.pl)*100)}%</small>`}</td>
    <td class="tip">${esc(a.tip)}${a.ai?`<span class="aitxt"><span class="tag ai" style="margin:0 6px 0 0">AI</span>${esc(a.ai)}</span>`:""}</td>
    <td>${editing?`<button class="btn" type="button" data-del="${i}" aria-label="刪除 ${esc(h.n)}">刪</button>`:""}</td></tr>`}).join("")
-  :`<tr><td colspan="12" class="empty">${esc(p.n)}還沒有持股。按「編輯持股」→「新增持股」開始輸入。</td></tr>`;
+  :`<tr><td colspan="13" class="empty">${esc(p.n)}還沒有持股。按「編輯持股」→「新增持股」開始輸入。</td></tr>`;
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;S.tab=+b.dataset.t;save();renderBoard()});
 $("rows").addEventListener("change",e=>{
@@ -294,19 +287,6 @@ $("rows").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if
 
 /* ---------- 觀察名單 ---------- */
 const WL=[["2330","台積電"],["6770","力積電"],["2303","聯電"],["2344","華邦電"],["1711","永光"],["6155","鈞寶"],["1503","士電"],["1802","台玻"],["3037","欣興"]];
-function wscore(d){
- if(!d||d.price==null||d.ma20==null)return null;
- let s=3;
- if(d.ma5!=null&&d.price>d.ma5)s+=1;
- if(d.price>d.ma20)s+=1.5;
- if(d.ma60!=null&&d.price>d.ma60)s+=1.5;
- if(d.ma60!=null&&d.ma5>d.ma20&&d.ma20>d.ma60)s+=1;
- if(d.ret5!=null)s+=cl(d.ret5/5,-1,1);
- if(d.volr!=null&&d.volr>1.2&&d.ret5>0)s+=.5;
- if(d.eps!=null&&d.eps<=0)s-=1;
- if(d.pe!=null&&d.pe>40)s-=.5;
- return Math.round(cl(s,0,10)*10)/10;
-}
 // 規則式專業評語：趨勢位置＋均線排列＋量能＋評價
 function wcomment(d){
  if(!d||d.price==null)return"今日無資料";
@@ -327,9 +307,9 @@ function wcomment(d){
 }
 function renderWL(){
  $("wl").innerHTML=WL.map(([c,n])=>{
-  const d=ST(c),s=wscore(d),ai=AIC(c),old=d&&(d.stale||(W&&d.date<W.asOf));
+  const d=ST(c),ai=AIC(c),old=d&&(d.stale||(W&&d.date<W.asOf));
   return `<tr><td class="code">${c}</td><td class="nw">${n}</td><td class="num">${f(d&&d.price,2)}${old?'<span class="tag">舊</span>':""}</td><td class="num ${sc(d&&d.chg)}">${d&&d.chg!=null?sg(d.chg,2)+"%":"—"}</td><td class="num">${f(d&&d.eps,2)}</td><td class="num">${d&&d.pe!=null?f(d.pe,1):"—"}</td>
-   <td>${s==null?"—":`<span class="score" style="background:${col(s)}">${f(s,1)}</span>`}</td>
+   <td>${stateCell(d&&d.state!=null?d.state:null)}</td><td class="nw">${riskCell(d&&d.risk)}</td>
    <td class="tip">${esc(wcomment(d))}${ai?`<span class="aitxt"><span class="tag ai" style="margin:0 6px 0 0">AI</span>${esc(ai)}</span>`:""}</td></tr>`}).join("");
  $("wlnote").textContent=W?`${dlabel(W.asOf)}收盤資料，每個交易日 20:00 自動更新。`:"尚未讀到自動更新資料。";
 }
@@ -368,8 +348,8 @@ let syncMsg="",sha=null;
 const getTok=()=>{try{return localStorage.getItem(TK)}catch(e){return null}};
 function renderCtl(){
  ctl.innerHTML=editing
-  ?`<button class="btn" data-a="add" type="button">新增持股</button><button class="btn pri" data-a="save" type="button">儲存</button><button class="btn" data-a="cancel" type="button">取消</button><button class="btn" data-a="reset" type="button">${ctl.dataset.r?"再按一次確認還原":"還原預設"}</button>`
-  :`<button class="btn" data-a="edit" type="button">編輯持股</button><button class="btn" data-a="sync" type="button">${getTok()?"重設同步金鑰":"設定跨裝置同步"}</button><span style="color:var(--muted);font-size:14px">${esc(syncMsg||(S.saved?`上次儲存 ${S.saved}`:"尚未儲存，目前為預設資料"))}</span>`;
+  ?`<button class="btn" data-a="add" type="button">新增持股</button><button class="btn pri" data-a="save" type="button">儲存</button><button class="btn" data-a="cancel" type="button">取消</button><button class="btn" data-a="reset" type="button">${ctl.dataset.r?"再按一次確認清空":"清空"}</button>`
+  :`<button class="btn" data-a="edit" type="button">編輯持股</button><button class="btn" data-a="sync" type="button">${getTok()?"重設同步金鑰":"設定跨裝置同步"}</button><span style="color:var(--muted);font-size:14px">${esc(syncMsg||(S.saved?`上次儲存 ${S.saved}`:"這台裝置還沒有持股資料"))}</span>`;
 }
 ctl.addEventListener("click",e=>{
  const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;

@@ -65,7 +65,7 @@ for q in LAG:
     A[q] = dict(ic=icset(s), b3=bucket_table(s, E3, L3, P, fw, dsel, bm=bm), spread={h: spread(s, 4.5, 7, P, fw, h, dsel)[0] for h in H}, share={l: float(((s[k] >= a) & (s[k] < b)).mean()) for (a, b), l in zip(E3, L3)})
     A[q]["pl_only_ic"] = icset(np.clip(pl / 10, -2, 2))
 base = np.where(P.univ, 5 - bear[:, None] * 1.0 - below * .5, np.nan)
-res["analyse"] = A; res["analyse_noPL"] = icset(np.where(P.univ, -below * .5, np.nan))
+res["analyse"] = A; res["analyse_noPL"] = icset(np.where(P.univ, -below.astype(float), np.nan))
 g = np.random.default_rng(3); tt = np.where(dsel)[0]; tt = tt[tt > 260][::5]; dif, dc = [], []
 for t in tt:
     u = np.where(P.univ[t])[0]; a, b = g.integers(5, 250, len(u)), g.integers(5, 250, len(u)); sc = []

@@ -31,3 +31,9 @@
 }
 ```
 查不到的市場欄位整個省略，不要填 0。
+
+## 評分（2026-12 改版）
+- `score_model.py`＋`score_table.json`：標的狀態（0–10，全上市股票裡的排名）與部位風險。`update_data.py` 每天算好寫進 `data.json`。
+- 檢驗規則 `research/PROTOCOL.md`、程式 `research/code/`、結果 `research/results/`、抓資料程式 `research/fetch/`。
+- 對照表用最近一年的分布，建議每年初重算一次（`research/code/extras.py`）。
+- 合併後推送 `run-now.txt` 讓 `data.json` 帶入新欄位（不會推 LINE）；在那之前網頁會顯示「資料不足」。
