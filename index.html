@@ -330,7 +330,7 @@ function renderMk(){
  $("mkchart").innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="加權指數近 60 個交易日走勢，目前 ${f(m.idx)}，季線 ${f(m.ma60)}">
   <path d="M${pts}L${X(e)},${h-22}L2,${h-22}Z" fill="#fff" opacity=".13"/><line x1="2" x2="${w-2}" y1="${Y(q)}" y2="${Y(q)}" stroke="#ffd27a" stroke-width="1.6" stroke-dasharray="5 5"/>
   <path d="M${pts}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><circle cx="${X(e)}" cy="${Y(m.idx)}" r="5" fill="#fff"/>
-  <text x="${w-2}" y="${Y(q)-8}" text-anchor="end" style="fill:#ffd27a">今天的季線 ${f(m.ma60)}</text><text x="2" y="${h-3}">60 個交易日前</text><text x="${w-2}" y="${h-3}" text-anchor="end">今天，離季線 ${sg(m.bias,1)}%</text></svg>`;
+  <text x="${w-2}" y="${Y(q)-8}" text-anchor="end" style="fill:#ffd27a">最新季線 ${f(m.ma60)}</text><text x="2" y="${h-3}">60 個交易日前</text><text x="${w-2}" y="${h-3}" text-anchor="end">最新，離季線 ${sg(m.bias,1)}%</text></svg>`;
 }
 
 /* ---------- 今天、持股（計算都在 core.js） ---------- */
@@ -352,7 +352,7 @@ function renderBoard(){
  const al=[...top.map((r,i)=>[r.h.n,r.w,COLS[i]]),...(rest?[["其他",rest,COLS[6]]]:[]),...(A.cash>0?[["現金",A.cashW,"var(--line)"]]:[])];
  $("asset").innerHTML=!any?`<div class="empty">${esc(p.n)}還沒有持股。<br><button class="btn pri" type="button" data-edit style="margin-top:14px">輸入持股</button></div>`:
  `<small>${A.cash?"總資產，含現金":"持股市值"}</small><div class="big">${money(A.total)}</div>
-  <div class="chg"><span>今天 <b class="${sc(A.day)}">${moneyS(Math.round(A.day))}</b></span><span>未實現損益 <b class="${sc(A.pnl)}">${A.cost?moneyS(Math.round(A.pnl)):"—"}${A.pnlPct!=null?`（${sg(A.pnlPct*100,1)}%）`:""}</b></span></div>
+  <div class="chg"><span>${W&&W.asOf===ymd(twNow())?"今天":"最近一日"} <b class="${sc(A.day)}">${moneyS(Math.round(A.day))}</b></span><span>未實現損益 <b class="${sc(A.pnl)}">${A.cost?moneyS(Math.round(A.pnl)):"—"}${A.pnlPct!=null?`（${sg(A.pnlPct*100,1)}%）`:""}</b></span></div>
   <div class="alloc" aria-hidden="true">${al.map(x=>`<i style="flex:${x[1]};background:${x[2]}"></i>`).join("")}</div>
   <div class="lg">${al.map(x=>`<span><i style="background:${x[2]}"></i>${esc(x[0])}<b>${pc(x[1],0)}</b></span>`).join("")}</div>
   <p class="note">把 ETF 裡的一起算，台積電占 <b style="color:var(--ink)">${pc(A.tsmc,0)}</b>${A.tsMiss.length?`（${A.tsMiss.map(esc).join("、")} 未計入）`:""}。${A.noCost?`有 ${A.noCost} 檔沒填成本。`:""}</p>`;
