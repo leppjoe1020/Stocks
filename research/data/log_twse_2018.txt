@@ -1,0 +1,4 @@
+saved idx_2018 247
+saved px_2018 254700
+saved pb_2018 10970
+days 247 miss 0
