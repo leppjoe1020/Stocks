@@ -1,0 +1,36 @@
+retry 0 www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20250101&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20251001&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F03%2F21&type=EW&response=json IncompleteRead(40587 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F03%2F24&type=EW&response=json TimeoutError('The read operation timed out')
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F04%2F16&type=EW&response=json IncompleteRead(2391 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F05%2F15&type=EW&response=json IncompleteRead(13294 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F05%2F16&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F06%2F09&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F06%2F25&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 1 w/www/zh-tw/afterTrading/otc?date=2025%2F06%2F25&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F07%2F11&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F07%2F21&type=EW&response=json TimeoutError('The read operation timed out')
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F07%2F22&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F08%2F29&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F09%2F12&type=EW&response=json TimeoutError('The read operation timed out')
+retry 1 w/www/zh-tw/afterTrading/otc?date=2025%2F09%2F12&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 2 w/www/zh-tw/afterTrading/otc?date=2025%2F09%2F12&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 3 w/www/zh-tw/afterTrading/otc?date=2025%2F09%2F12&type=EW&response=json TimeoutError('The read operation timed out')
+retry 4 w/www/zh-tw/afterTrading/otc?date=2025%2F09%2F12&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+MISS 2025-09-12
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F09%2F15&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F10%2F21&type=EW&response=json <HTTPError 525: '<none>'>
+retry 0 .tw/www/zh-tw/afterTrading/peQryDate?date=2025%2F11%2F03&response=json <HTTPError 525: '<none>'>
+retry 1 .tw/www/zh-tw/afterTrading/peQryDate?date=2025%2F11%2F03&response=json <HTTPError 525: '<none>'>
+retry 2 .tw/www/zh-tw/afterTrading/peQryDate?date=2025%2F11%2F03&response=json URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F11%2F06&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F11%2F11&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F11%2F25&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 1 w/www/zh-tw/afterTrading/otc?date=2025%2F11%2F25&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F12%2F01&type=EW&response=json IncompleteRead(2386 bytes read)
+retry 1 w/www/zh-tw/afterTrading/otc?date=2025%2F12%2F01&type=EW&response=json IncompleteRead(13320 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F12%2F19&type=EW&response=json IncompleteRead(7623 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2025%2F12%2F24&type=EW&response=json <HTTPError 525: '<none>'>
+saved otc_2025 205937
+saved otcpb_2025 10193
+saved otcex_2025 1250
