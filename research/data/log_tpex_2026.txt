@@ -1,0 +1,20 @@
+retry 0 w/www/zh-tw/afterTrading/otc?date=2026%2F03%2F30&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 0 .tw/www/zh-tw/afterTrading/peQryDate?date=2026%2F04%2F01&response=json URLError(TimeoutError('_ssl.c:994: The handshake operation timed out'))
+retry 1 .tw/www/zh-tw/afterTrading/peQryDate?date=2026%2F04%2F01&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 2 .tw/www/zh-tw/afterTrading/peQryDate?date=2026%2F04%2F01&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2026%2F06%2F01&type=EW&response=json IncompleteRead(33043 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2026%2F06%2F16&type=EW&response=json IncompleteRead(13231 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2026%2F07%2F31&type=EW&response=json IncompleteRead(13185 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2026%2F08%2F11&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2026%2F08%2F14&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2026%2F08%2F17&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2026%2F08%2F18&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2026%2F08%2F25&type=EW&response=json <HTTPError 520: '<none>'>
+retry 0 w/www/zh-tw/afterTrading/otc?date=2026%2F10%2F21&type=EW&response=json IncompleteRead(27098 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2026%2F10%2F30&type=EW&response=json IncompleteRead(32813 bytes read)
+retry 0 w/www/zh-tw/afterTrading/otc?date=2026%2F11%2F02&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 0 w/www/zh-tw/afterTrading/otc?date=2026%2F11%2F10&type=EW&response=json URLError(ConnectionResetError(104, 'Connection reset by peer'))
+retry 1 w/www/zh-tw/afterTrading/otc?date=2026%2F11%2F10&type=EW&response=json TimeoutError('The read operation timed out')
+saved otc_2026 208191
+saved otcpb_2026 10615
+saved otcex_2026 1356
