@@ -1,0 +1,5 @@
+retry 0 m.tw/rwd/zh/fund/T86?date=20180226&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20180330&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20180515&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20180829&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+saved t86_2018 227514
