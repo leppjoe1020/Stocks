@@ -1,0 +1,36 @@
+name: universe
+# 全市場清單（搜尋、試算用）。獨立於 daily-update：這裡失敗不影響戰情室更新與 LINE。
+on:
+  workflow_run:
+    workflows: [daily-update]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: universe
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache/restore@v4
+        with:
+          path: .market-cache
+          key: market-${{ github.run_id }}
+          restore-keys: market-
+      - run: python universe.py
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .market-cache
+          key: market-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: |
+          git config user.name "daily-bot"; git config user.email "daily-bot@users.noreply.github.com"
+          git add universe.json; git diff --cached --quiet && exit 0
+          git commit -qm "universe update"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

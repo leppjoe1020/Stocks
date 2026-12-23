@@ -1,0 +1,13 @@
+{
+ "days": 10,
+ "n": 90,
+ "exact": 1.0,
+ "within_half": 1.0,
+ "price_ok": 1.0,
+ "ma60_maxdiff": 0.00205,
+ "all_runs": {
+  "n": 337,
+  "exact": 0.87834,
+  "within_half": 0.97033
+ }
+}

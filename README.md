@@ -31,3 +31,17 @@
 }
 ```
 查不到的市場欄位整個省略，不要填 0。
+
+## 評分（2026-12 改版）
+- `score_model.py`＋`score_table.json`：標的狀態（0–10，全上市股票裡的排名）與部位風險。`update_data.py` 每天算好寫進 `data.json`。
+- 檢驗規則 `research/PROTOCOL.md`、程式 `research/code/`、結果 `research/results/`、抓資料程式 `research/fetch/`。
+- 對照表用最近一年的分布，建議每年初重算一次（`research/code/extras.py`）。
+- 合併後推送 `run-now.txt` 讓 `data.json` 帶入新欄位（不會推 LINE）；在那之前網頁會顯示「資料不足」。
+
+## v3（2026-12）
+- `core.js`：所有計算（組合風險、壓力測試、台積電含量、規則提醒、試算、分割換算），純函式。測試：`node test/core.test.js`。
+- `data.json` 多了 `market.r` 與各檔 `r`（近 60 日報酬，依大盤交易日對齊）；`bench.json` 是 0050 近三年收盤。
+- `events.json`：分割等事件。006208 的正式比例與日期公告後，改 `ratio`、`from` 並把 `est` 改成 false。
+- `lookthrough.json`：ETF 裡台積電的權重，每季更新一次。
+- 現金、上限、檢視價、目標價、買進理由都存在私有 `holdings.json`，公開 repo 不會有。
+- `universe.py`／`universe.json`：全部上市、上櫃股票與 ETF（搜尋、試算用），由 `universe.yml` 在 daily-update 之後更新；失敗不影響戰情室與 LINE。
