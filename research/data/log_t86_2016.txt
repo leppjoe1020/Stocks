@@ -1,0 +1,2 @@
+retry 0 m.tw/rwd/zh/fund/T86?date=20160714&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+saved t86_2016 203175
