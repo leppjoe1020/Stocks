@@ -1,0 +1,7 @@
+retry 0 www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20260101&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20260616&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20260618&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 1 m.tw/rwd/zh/fund/T86?date=20260618&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20260910&selectType=ALLBUT0999&response=json URLError(gaierror(-5, 'No address associated with hostname'))
+retry 0 m.tw/rwd/zh/fund/T86?date=20261002&selectType=ALLBUT0999&response=json URLError(gaierror(-2, 'Name or service not known'))
+saved t86_2026 304779
