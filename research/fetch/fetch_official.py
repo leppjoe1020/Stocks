@@ -110,18 +110,19 @@ def t86():
     save(rows, ["d", "c", "fi", "it"], f"t86_{YEAR}")
 
 def tpex():
+    """櫃買每日收盤（type=EW：不含權證的輕量版）＋每年除權息表＋每月本益比快照。"""
     cal = calendar(); rows = []; pe = []; names = {}
     ds = sorted(cal); firsts = {min(d for d in ds if d.month == m) for m in {d.month for d in ds}}
-    if YEAR == 2017: ds = [d for d in ds if d >= dt.date(2017, 7, 1)]
+    if YEAR == 2017: ds = [d for d in ds if d >= dt.date(2017, 1, 1)]
     for d in ds:
         q = urllib.parse.quote(f"{d:%Y/%m/%d}", safe="")
-        j = get(f"{O}afterTrading/dailyQuotes?date={q}&response=json")
-        t = (j or {}).get("tables") or []
-        if not t or not t[0].get("data"): log("MISS", d); continue
-        for tb in t[:2]:
-            f = [x.replace(" ", "") for x in tb.get("fields", [])]
+        j = get(f"{O}afterTrading/otc?date={q}&type=EW&response=json")
+        t = [x for x in (j or {}).get("tables") or [] if x.get("data")]
+        if not t: log("MISS", d); continue
+        for tb in t:
+            f = [re.sub(r"\s|<[^>]*>", "", x) for x in tb.get("fields", [])]
             if "收盤" not in f: continue
-            K = [f.index(x) for x in ("代號", "開盤", "最高", "最低", "收盤", "漲跌", "成交股數", "成交金額(元)", "次日參考價")]
+            K = [f.index(x) for x in ("代號", "開盤", "最高", "最低", "收盤", "漲跌", "成交股數", "成交金額(元)")]
             for r in tb["data"]:
                 c = r[K[0]].strip()
                 if re.match(r"^\d{4}$", c):
@@ -131,8 +132,13 @@ def tpex():
             j = get(f"{O}afterTrading/peQryDate?date={q}&response=json")
             for r in ((j or {}).get("tables") or [{}])[0].get("data", []):
                 pe.append((int(f"{d:%Y%m%d}"), r[0].strip(), num(r[2]), num(r[5]), num(r[6])))
-    save(rows, ["d", "c", "o", "h", "l", "p", "chg", "vol", "value", "ref_next"], f"otc_{YEAR}")
-    save(pe, ["d", "c", "pe", "dy", "pb"], f"otcpb_{YEAR}")
+    ex = []
+    j = get(f"{O}bulletin/exDailyQ?startDate={YEAR}%2F01%2F01&endDate={YEAR}%2F12%2F31&response=json")
+    for tb in (j or {}).get("tables", []):
+        f = tb["fields"]; K = [f.index(x) for x in ("除權息日期", "代號", "除權息前收盤價", "減除股利參考價", "權/息")]
+        ex += [(int(f"{roc(r[K[0]]):%Y%m%d}"), r[K[1]].strip(), num(r[K[2]]), num(r[K[3]]), r[K[4]]) for r in tb["data"]]
+    save(rows, ["d", "c", "o", "h", "l", "p", "chg", "vol", "value"], f"otc_{YEAR}")
+    save(pe, ["d", "c", "pe", "dy", "pb"], f"otcpb_{YEAR}"); save(ex, ["d", "c", "before", "ref_div", "kind"], f"otcex_{YEAR}")
     json.dump(names, open(f"{OUT}/otcnames_{YEAR}.json", "w"), ensure_ascii=False)
 
 def misc():
