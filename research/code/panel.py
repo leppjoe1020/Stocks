@@ -31,7 +31,7 @@ def load(start, end, market="twse"):
     dates = np.sort(px.d.unique()); codes = np.sort(px.c.unique())
     di = pd.Index(dates).get_indexer(px.d); ci = pd.Index(codes).get_indexer(px.c)
     M = {}
-    for k in [c for c in ["o", "h", "l", "p", "vol", "value", "pe", "chg", "ref_next"] if c in px]:
+    for k in [c for c in ["o", "h", "l", "p", "vol", "value", "pe", "chg"] if c in px]:
         a = np.full((len(dates), len(codes)), np.nan, "float32"); a[di, ci] = px[k].to_numpy("float32"); M[k] = a
     if market == "twse":
         s = np.zeros((len(dates), len(codes)), "int8"); s[di, ci] = px.sg.map({"+": 1, "-": -1, "X": 9}).fillna(0).to_numpy("int8"); M["sg"] = s
@@ -66,11 +66,14 @@ def event_factors(dates, codes, M, market="twse"):
             if i is None or t >= T or not (b > 0 and r > 0): continue
             ft[t, i] *= r / b; fp[t, i] *= r / b
     else:
-        # 櫃買：官方「次日參考價」與收盤不同即為除權息／減資等事件
-        rn = np.vstack([np.full(N, np.nan), M["ref_next"][:-1]]); pl = np.vstack([np.full(N, np.nan), M["p"][:-1]])
-        f = rn / pl
-        hit = np.isfinite(f) & (np.abs(f - 1) > 0.002) & (f > 0.05)
-        ft[hit] = f[hit]; fp[hit & (f < 0.9)] = f[hit & (f < 0.9)]
+        # 櫃買：除權息表的「減除股利參考價」；減資等其他事件由下方殘餘檢查處理
+        ci = {c: i for i, c in enumerate(codes)}
+        ex = _years("otcex", dates[0] // 10000, dates[-1] // 10000)
+        for d, c, b, r in ex[["d", "c", "before", "ref_div"]].itertuples(index=False):
+            i = ci.get(c); t = np.searchsorted(dates, d)
+            if i is None or t >= T or not (b > 0 and r > 0): continue
+            ft[t, i] *= r / b
+            if r / b < .9: fp[t, i] *= r / b
     # 殘餘檢查：還原後單日漲跌仍超過漲跌幅限制 → 沒有官方參考價的事件（多為 2011 年前減資）或新上市前五日
     r = M["p"] / (prev * ft) - 1
     lim = np.where(dates < 20150601, 0.0715, 0.1015)[:, None]
