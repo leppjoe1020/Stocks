@@ -223,7 +223,7 @@ const AIC=c=>I&&W&&I.date===W.asOf&&I.comments&&I.comments[c];
 
 /* ---------- 資料新鮮度 ---------- */
 function freshness(){
- if(!W)return{cls:"bad",label:"讀不到資料",meta:"目前顯示的是範例數字"};
+ if(!W)return{cls:"bad",label:"讀不到資料",meta:"請稍後重新整理"};
  const now=twNow(),today=ymd(now),wd=now.getDay(),after=now.getHours()*60+now.getMinutes()>=21*60;
  const ageDays=(new Date(today)-new Date(W.asOf))/864e5;
  let cls="ok",label="今日收盤資料";
