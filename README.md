@@ -44,3 +44,4 @@
 - `events.json`：分割等事件。006208 的正式比例與日期公告後，改 `ratio`、`from` 並把 `est` 改成 false。
 - `lookthrough.json`：ETF 裡台積電的權重，每季更新一次。
 - 現金、上限、檢視價、目標價、買進理由都存在私有 `holdings.json`，公開 repo 不會有。
+- `universe.py`／`universe.json`：全部上市、上櫃股票與 ETF（搜尋、試算用），由 `universe.yml` 在 daily-update 之後更新；失敗不影響戰情室與 LINE。
