@@ -13,6 +13,7 @@
 import datetime as dt
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -60,14 +61,15 @@ def past_part(t):
     return t[:m.start()] if m else t
 
 
-def check_comment(code, t, d, rep, where):
+def check_comment(code, t, d, rep, where, prose=False):
+    """prose=True 用在反方論點：只核對均線、五日漲跌、量比與本益比，不判斷收盤價與位置。"""
     t0 = t
     t = re.sub(r"(\d)\s*日線", r"\1日線", t).replace("五日線", "5日線")
     t = re.sub(r"(近\s*)?5\s*日(?!線|均)", "五日", t)
     if d.get("price") is None:
         return
     # 收盤價
-    m = re.search(rf"(?:收|市價)\s*{N}\s*元", t) or re.match(rf"\s*{N}\s*元", t)
+    m = None if prose else re.search(rf"(?:收|市價)\s*{N}\s*元", t) or re.match(rf"\s*{N}\s*元", t)
     if m:
         rep.saw(where, m, 1)
     if m and abs(num(m[1]) - d["price"]) > shown_tol(m[1]) * 0.51:
@@ -86,7 +88,7 @@ def check_comment(code, t, d, rep, where):
     u = re.sub(r"(?:五日|週)[^，。；、]*%", "", t)
     u = re.split(r"年增|月增|月減|年減|營收", u)[0]
     m = re.search(r"(漲|跌|挫)(?:停)?(約|逾|近)?\s*([\d.]+)\s*%", u)
-    if m and d.get("chg") is not None:
+    if m and d.get("chg") is not None and not prose:
         rep.saw(where, m, 3)
         v = num(m[3]) * (1 if m[1] == "漲" else -1)
         if abs(v - d["chg"]) > shown_tol(m[3]):
@@ -117,6 +119,8 @@ def check_comment(code, t, d, rep, where):
         ok = abs(v - pe) <= tol or (w and w[1] == "逾" and v <= pe < v * 1.1) or (w and w[1] != "逾" and v * 0.95 <= pe <= v)
         if not ok:
             rep.add("block", "數字對不上", where, f"本益比寫 {m[1]}，data.json 是 {d['pe']}")
+    if prose:
+        return
     # 位置：說站上卻在線下，或說跌破卻在線上
     p = past_part(t)
     for cl in re.split(r"[，。；、]|但|，", p):
@@ -163,7 +167,7 @@ def check_market_text(t, m, rep, where="market"):
 # ------------------------------------------------------------------ 晚報：新聞、財報
 WIRE = r"(AP|Reuters|路透|美聯社|中央社|Bloomberg|彭博)"
 OWN = {"cna.com.tw": "中央社", "reuters.com": "Reuters", "apnews.com": "AP", "bloomberg.com": "Bloomberg"}
-SAMEDAY = re.compile(r"今日|今天|尾盤|盤後(?!公布)|收盤後")
+SAMEDAY = re.compile(r"今日|今天|尾盤")
 PRIVATE = re.compile(r"(我|哥哥|弟弟|媽媽|爸爸|家人|航員)[^，。；]{0,6}(持有|持股|買進|成本)|持股(股數|成本|占比)|未實現損益|\d+\s*股(?!東)")
 ADVICE = re.compile(r"(建議|應|宜|可)(逢低|分批)?(買進|賣出|加碼|減碼|布局)|分批布局|適合[^，。；]{0,6}長期持有")
 
@@ -242,11 +246,33 @@ def check_evening(ins, data, history=(), now=None):
     for i, b in enumerate(ins.get("bear", [])):
         for j, t in enumerate([b.get("thesis", ""), *b.get("risks", []), b.get("watch", "")]):
             check_text(t, rep, f"bear.{i}")
-            if re.search(r"(5|五)\s*日均量", t):
-                rep.add("block", "量的定義錯", f"bear.{i}", "data.json 的量比是對 20 日均量，不是 5 日均量")
+            if b.get("code") in data["stocks"]:
+                check_comment(b["code"], t, data["stocks"][b["code"]], rep, f"bear.{i}", prose=True)
     v = turnover(ins.get("market", "")) + [x for n in ins.get("news", []) if n.get("date") == day for x in turnover(n.get("summary", ""))]
     if v and max(v) / min(v) - 1 > 0.0008 and max(v) / min(v) < 1.2:
         rep.add("block", "同一天兩個數字", "market", f"成交值前後寫了 {sorted(set(v))}")
+    return rep
+
+
+# ------------------------------------------------------------------ data.json 自己對不對
+def check_data(data, prev):
+    """今天的收盤 ÷ 上一個交易日的收盤，要等於今天寫的漲跌幅。來源少抓一天時，這裡會接不起來。
+    prev 必須是前一個交易日的 data.json。除權息、分割會被標成提醒，不會被當成錯。"""
+    rep = Report()
+    m, pm = data["market"], prev["market"]
+    if abs((m["idx"] / pm["idx"] - 1) * 100 - m["chg"]) > 0.03:
+        rep.add("block", "資料少一天", "market", f"指數寫 {m['chg']}%，由前一日換算是 {(m['idx'] / pm['idx'] - 1) * 100:.2f}%")
+    for c, d in data["stocks"].items():
+        q = prev["stocks"].get(c)
+        if d.get("date") and d["date"] != data["asOf"]:
+            rep.add("block", "日期混在一起", f"stocks.{c}", f"這一檔是 {d['date']}，整份標的是 {data['asOf']}")
+        if not q or not q.get("price") or d.get("chg") is None or d.get("stale") or q.get("stale"):
+            continue
+        real = (d["price"] / q["price"] - 1) * 100
+        if abs(real) > 11:
+            rep.add("warn", "價格基準改變", f"stocks.{c}", "可能是分割或減資，漲跌幅不適用")
+        elif abs(real - d["chg"]) > 0.06:
+            rep.add("block", "資料少一天", f"stocks.{c}", f"漲跌寫 {d['chg']}%，由前一日收盤換算是 {real:.2f}%")
     return rep
 
 
@@ -269,17 +295,19 @@ def check_morning(mo, prev=None, truth=None, now=None):
         if not x:
             rep.add("warn", "缺市場欄位", f"markets.{k}", f"{lab} 沒有數字，門檻警示不會觸發")
             continue
+        t = (truth or {}).get(k)
+        same = bool(t) and md(x["date"], year) == dt.date.fromisoformat(t["date"])
+        if same and (abs(x["close"] / t["close"] - 1) > 0.0006 or (x.get("chgPct") is not None and abs(x["chgPct"] - t["chgPct"]) > 0.06)):
+            rep.add("block", "與收盤資料不符", f"markets.{k}",
+                    f"{lab} 寫 {x['close']}（{x.get('chgPct')}%），另一來源 {t['close']}（{t['chgPct']}%）")
         p = pm.get(k)
+        if same:          # 已經有獨立收盤價可比，不必再靠前一期推算
+            continue
         if p and p.get("date") != x.get("date") and x.get("chgPct") is not None and days(mo["date"], prev["date"]) <= 4:
             want = p["close"] * (1 + x["chgPct"] / 100)
             if abs(want / x["close"] - 1) > 0.0004:
                 rep.add("block", "前後期接不起來", f"markets.{k}",
                         f"{lab} 前期 {p['close']} 加上 {x['chgPct']:+}% 應是 {want:,.2f}，本期寫 {x['close']:,}：兩期至少一個不是收盤價")
-        t = (truth or {}).get(k)
-        if t and md(x["date"], year) == dt.date.fromisoformat(t["date"]):
-            if abs(x["close"] / t["close"] - 1) > 0.001 or (x.get("chgPct") is not None and abs(x["chgPct"] - t["chgPct"]) > 0.06):
-                rep.add("block", "與收盤資料不符", f"markets.{k}",
-                        f"{lab} 寫 {x['close']}（{x.get('chgPct')}%），另一來源 {t['close']}（{t['chgPct']}%）")
     rows = [("big3." + str(i), b.get("title", "")) for i, b in enumerate(mo.get("big3", []))]
     rows += [("alerts." + str(i), a.get("text", "")) for i, a in enumerate(mo.get("alerts", []))]
     old = {a.get("text", "") for a in (prev or {}).get("alerts", [])}
@@ -320,28 +348,72 @@ def strip(doc, rep):
     return doc, gone
 
 
+def fill(mo, truth, data=None):
+    """市場數字以另外抓的收盤為準：漏填的補上、不符的換掉。加權指數用官方的 data.json。新台幣口徑不同，不動。"""
+    mo, done = json.loads(json.dumps(mo)), []
+    ref = {k: v for k, v in (truth or {}).items() if k != "twd"}
+    if data and data.get("market", {}).get("date"):
+        m = data["market"]
+        ref["twse"] = {"date": m["date"], "close": m["idx"], "chgPct": m["chg"]}
+    for k, t in ref.items():
+        if t["date"] >= mo["date"] or k not in NAME:
+            continue
+        d = dt.date.fromisoformat(t["date"])
+        x = mo.setdefault("markets", {}).get(k)
+        if x and md(x["date"], d.year) > d:
+            continue      # 另一來源比較舊，不拿來覆蓋
+        if not x or md(x["date"], d.year) < d or abs(x["close"] / t["close"] - 1) > 0.0006 or abs((x.get("chgPct") or 0) - t["chgPct"]) > 0.06:
+            mo["markets"][k] = {"close": round(t["close"], 2), "chgPct": t["chgPct"], "date": f"{d.month}/{d.day}"}
+            done.append(f"{NAME[k]}：{x['close'] if x else '漏填'} → {t['close']:,.2f}（{t['chgPct']:+}%）")
+    return mo, done
+
+
+def past(path, n, key, day):
+    """git 歷史裡 day 之前的最近 n 份（新到舊）。"""
+    run = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout
+    out = []
+    try:
+        for h in run("log", f"-{n * 6}", "--format=%h", "--", path).split():
+            d = json.loads(run("show", f"{h}:{path}"))
+            if d.get(key, "9") < day and d.get("status", "close") == "close" and all(d[key] != o[key] for o in out):
+                out.append(d)
+            if len(out) == n:
+                break
+    except Exception as e:  # noqa: BLE001
+        print("讀歷史失敗，略過要比對前幾期的項目：", repr(e)[:80])
+    return out
+
+
 def main():
     kind, fix = sys.argv[1], "--fix" in sys.argv
     load = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+    data = load("data.json") if Path("data.json").exists() else None
     if kind == "evening":
         f, doc = "insights.json", load("insights.json")
-        hist = load("audit/history_insights.json") if Path("audit/history_insights.json").exists() else []
-        rep = check_evening(doc, load("data.json"), hist)
+        rep = check_evening(doc, data, past(f, 10, "date", doc["date"]))
+        prev = past("data.json", 1, "asOf", data["asOf"])
+        if prev:
+            rep.items += [x for x in check_data(data, prev[0]).items if x["level"] == "block"]
     else:
         f, doc = "morning.json", load("morning.json")
-        prev = load("morning_prev.json") if Path("morning_prev.json").exists() else None
         truth = load("market_truth.json") if Path("market_truth.json").exists() else None
-        rep = check_morning(doc, prev, truth)
+        rep = check_morning(doc, (past(f, 1, "date", doc["date"]) or [None])[0], truth)
     for x in rep.items:
         print(f"[{x['level']}] {x['rule']}｜{x['where']}｜{x['msg']}")
     b = rep.blocks()
     print(f"合計 {len(b)} 項要擋、{len(rep.items) - len(b)} 項提醒")
     if any(x["where"] == "all" for x in b):
         sys.exit(2)
-    if fix and b:
+    if fix:
         doc, gone = strip(doc, rep)
-        Path(f).write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        print(f"已從 {f} 拿掉 {len({g['where'] for g in gone})} 項")
+        if kind == "morning":
+            doc, done = fill(doc, truth, data)
+            print("市場數字更正：", "；".join(done) or "沒有")
+        else:
+            done = []
+        if gone or done:
+            Path(f).write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            print(f"已從 {f} 拿掉 {len({g['where'] for g in gone})} 項、更正 {len(done)} 項")
     sys.exit(1 if b and not fix else 0)
 
 

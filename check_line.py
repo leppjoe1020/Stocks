@@ -28,5 +28,5 @@ except Exception as e:
 
 cfg = load_cfg()
 print("晨報推播：", "開啟" if cfg["quota"].get("morning_enabled", True) else "關閉",
-      f"，保留額度 {cfg['quota']['reserve_for_evening']} 則")
+      "，週末", "開啟" if cfg["quota"].get("morning_weekend", True) else "關閉")
 print("連線檢查完成，未發送任何訊息。")

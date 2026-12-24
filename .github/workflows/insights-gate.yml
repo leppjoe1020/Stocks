@@ -1,0 +1,26 @@
+name: insights-gate
+# 晚報的最後一道關卡：Claude 推送 insights.json 後再查一次，不合格的項目直接拿掉。不碰 LINE、不用金鑰。
+on:
+  push:
+    branches: [main]
+    paths: [insights.json]
+permissions:
+  contents: write
+concurrency:
+  group: insights-gate
+  cancel-in-progress: false
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 120}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python gate.py evening --fix
+      - run: |
+          git config user.name "daily-bot"; git config user.email "daily-bot@users.noreply.github.com"
+          git add insights.json; git diff --cached --quiet && exit 0
+          git commit -qm "晚報關卡：拿掉沒通過檢查的項目"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

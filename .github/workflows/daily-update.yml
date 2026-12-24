@@ -1,13 +1,17 @@
 name: daily-update
 on:
   schedule:
-    # GitHub 的排程常延遲、偶爾整個略過（整點最嚴重），所以排三次；
-    # 同一個收盤日只會推一次 LINE（見「提交 data.json」步驟的 new_day 判斷）
+    # GitHub 的排程在 2026-12 的 11 個交易日一次都沒準時（晚 5.5–21.9 小時），只當最後的備援。
+    # 準時觸發靠外部時鐘（ops/clock.gs）或 Claude 排程呼叫 workflow_dispatch。
     - cron: "7 12 * * 1-5"    # 台灣時間 20:07
-    - cron: "27 12 * * 1-5"   # 台灣時間 20:27（備援）
-    - cron: "52 12 * * 1-5"   # 台灣時間 20:52（備援）
+    - cron: "52 12 * * 1-5"   # 台灣時間 20:52
   workflow_dispatch:
-  push:                     # Claude 推送 run-now.txt 即可觸發（不推 LINE）
+    inputs:
+      force:
+        description: "資料日沒變也重抓（例如剛改過持股）"
+        type: boolean
+        default: false
+  push:                     # 推送 run-now.txt 即可強制重抓（不推 LINE）
     branches: [main]
     paths: [run-now.txt]
 permissions:
@@ -22,21 +26,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 5        # 推播要比對前一次 data.json（跌破／站回均線）
+          fetch-depth: 60       # 要讀前一個交易日的 data.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install yfinance pandas
-      - run: python update_data.py
+      - id: update
+        run: python update_data.py
         env:
           HOLDINGS_TOKEN: ${{ secrets.HOLDINGS_TOKEN }}
+          EVENT: ${{ inputs.force && 'push' || github.event_name }}   # push＝強制重抓
       - name: 提交 data.json
-        id: commit
         run: |
-          prev_asof=$(git show HEAD:data.json | python -c "import json,sys;print(json.load(sys.stdin).get('asOf',''))" || true)
-          new_asof=$(python -c "import json;print(json.load(open('data.json')).get('asOf',''))")
-          echo "資料日：$prev_asof → $new_asof"
-          if [ "$new_asof" != "$prev_asof" ]; then echo "new_day=1" >> "$GITHUB_OUTPUT"; fi
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
           git add data.json
@@ -45,10 +46,22 @@ jobs:
             git commit -m "daily update"
             for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
           fi
-      - name: LINE 廣播
-        # 排程：只有收盤日變新時才推（備援排程不會重複推）；手動執行一律推
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.commit.outputs.new_day == '1')
+      - name: LINE 廣播（同一天只推一次；遲到或休市不推）
+        if: github.event_name != 'push'
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
           PAGE_URL: ${{ secrets.PAGE_URL }}
         run: python push_line.py
+      - name: 抓不到資料時明白說沒有
+        if: failure() && steps.update.outcome == 'failure' && github.event_name != 'push'
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          PAGE_URL: ${{ secrets.PAGE_URL }}
+        run: python push_line.py --none "證交所與 Yahoo 的收盤資料都抓不到"
+      - name: 記下已推播
+        if: always()
+        run: |
+          [ -f push_state.json ] || exit 0
+          git add push_state.json; git diff --cached --quiet && exit 0
+          git commit -qm "push state"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
