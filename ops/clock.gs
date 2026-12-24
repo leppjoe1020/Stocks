@@ -18,7 +18,7 @@ function install() {
   const daily = (fn, h, m) => ScriptApp.newTrigger(fn).timeBased().everyDays(1).atHour(h).nearMinute(m).inTimezone('Asia/Taipei').create();
   daily('evening', 20, 5);        // 主要觸發（Google 允許前後 15 分鐘誤差）
   daily('eveningBackup', 20, 45); // 還沒更新才再叫一次
-  daily('eveningWatch', 22, 10);  // 還是沒有就寄信
+  daily('eveningWatch', 22, 10);  // 還是沒有就再叫最後一次，並寄信
   daily('morningWatch', 6, 45);   // 晨報沒出來就說一聲
 }
 
@@ -42,6 +42,7 @@ function eveningBackup() { if (weekday() && json('data.json').asOf !== day()) di
 function eveningWatch() {
   if (!weekday()) return;
   const d = json('data.json').asOf, i = json('insights.json').date;
+  if (d !== day()) dispatch('daily-update.yml');   // 最後一次；還是抓不到，LINE 會說「今晚沒有更新」
   if (d !== day()) mail('今晚沒有收盤資料', '資料日還是 ' + d + '。今天如果休市可以忽略。');
   else if (i !== d) mail('今晚沒有新聞與評語', '收盤資料有更新，但評語還停在 ' + i + '，通常是 Claude 額度用完。');
 }

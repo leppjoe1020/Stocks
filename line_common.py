@@ -47,16 +47,20 @@ def evenings_left(today):
     return sum(dt.date(today.year, today.month, d).weekday() < 5 for d in range(today.day, last + 1))
 
 
-def morning_allowed(u, pushes, today):
+def morning_allowed(u, state, today):
     """晨報能不能發：發完以後，剩下的額度要夠本月每一次晚報。回傳（可不可以, 說明）。
-    pushes 是本月已經廣播幾次，用「已用則數 ÷ 次數」估計好友人數。"""
+    好友人數用「開始記錄以後的用量 ÷ 廣播次數」估計；還估不出來時，先沿用保留 40 則的舊規則。"""
     if u is None:
         return True, "查不到額度，照常推"
     limit, used = u
-    people = max(1, math.ceil(used / pushes)) if pushes else 1
-    left, need = limit - used, people * evenings_left(today)
-    ok = left - people >= need
-    return ok, f"剩 {left} 則，約 {people} 位好友，晚報還要留 {need} 則"
+    left, pushes = limit - used, state.get("pushes", 0)
+    if state.get("base") is None:
+        state["base"] = used          # 月初是 0；月中才啟用時，先前的用量不算進來
+    if not pushes:
+        return left >= 40, f"剩 {left} 則，還估不出好友人數"
+    people = max(1, math.ceil((used - state["base"]) / pushes))
+    need = people * evenings_left(today)
+    return left - people >= need, f"剩 {left} 則，約 {people} 位好友，晚報還要留 {need} 則"
 
 
 def broadcast(text):

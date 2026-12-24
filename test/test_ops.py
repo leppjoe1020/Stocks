@@ -134,15 +134,17 @@ class Morning(unittest.TestCase):
 
 
 class Quota(unittest.TestCase):
-    def run_month(self, n, weekend=True):
-        used = pushes = m = e = 0
-        for i in range(1, 32):
+    def run_month(self, n, weekend=True, start=1, used=0):
+        """start、used：月中才啟用，先前已經用掉的額度。"""
+        st, m, e = {"pushes": 0}, 0, 0
+        for i in range(start, 32):
             d = dt.date(2027, 1, i)
-            if (weekend or d.weekday() < 5) and (pushes == 0 or line_common.morning_allowed((200, used), pushes, d)[0]) and used + n <= 200:
-                used, pushes, m = used + n, pushes + 1, m + 1
+            if (weekend or d.weekday() < 5) and line_common.morning_allowed((200, used), st, d)[0] and used + n <= 200:
+                used, st["pushes"], m = used + n, st["pushes"] + 1, m + 1
             if d.weekday() < 5 and i != 1:
                 self.assertLessEqual(used + n, 200, f"{n} 位好友，{d} 晚報沒有額度")
-                used, pushes, e = used + n, pushes + 1, e + 1
+                line_common.morning_allowed((200, used), st, d)
+                used, st["pushes"], e = used + n, st["pushes"] + 1, e + 1
         return m, e
 
     def test_evening_never_cut(self):
@@ -150,6 +152,27 @@ class Quota(unittest.TestCase):
             self.assertEqual(self.run_month(n)[1], 20, n)
         self.assertEqual(self.run_month(3), (31, 20))
         self.assertEqual(self.run_month(4, weekend=False), (21, 20))
+
+    def test_enable_mid_month(self):
+        self.assertEqual(self.run_month(3, start=15, used=66), (17, 11))   # 月中啟用不能把舊用量當成好友人數
+
+    def test_none_waits_for_backup(self):
+        import contextlib
+        import io
+        out, keep = io.StringIO(), (sys.argv, push_line.dt.datetime, push_line.broadcast)
+
+        class Clock(dt.datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return cls(2026, 12, 28, 20, 7, tzinfo=tz)
+        try:
+            sys.argv, push_line.dt.datetime = ["x", "--none", "測試"], Clock
+            push_line.broadcast = lambda *_: self.fail("20:07 還有備援，不應該說沒有")
+            with contextlib.redirect_stdout(out):
+                push_line.main()
+        finally:
+            sys.argv, push_line.dt.datetime, push_line.broadcast = keep
+        self.assertIn("備援", out.getvalue())
 
 
 class Privacy(unittest.TestCase):

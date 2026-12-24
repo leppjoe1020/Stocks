@@ -85,7 +85,7 @@ def main():
     print(text)
     if dry:
         return
-    ok, info = morning_allowed(usage(), state.get("pushes"), now.date())
+    ok, info = morning_allowed(usage(), state, now.date())
     print("額度：", info)
     if not ok:
         return print("::warning::本月額度要留給晚報，晨報不推")

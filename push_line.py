@@ -2,7 +2,7 @@
 需要環境變數：LINE_CHANNEL_ACCESS_TOKEN、PAGE_URL。
 
   python push_line.py                 今天的收盤資料還沒推過才推
-  python push_line.py --none 原因      今晚沒有更新時，明白說沒有（同一天只說一次）
+  python push_line.py --none 原因      今晚沒有更新時，明白說沒有（21:30 以後才說，之前留給備援）
   加 --dry-run 只印出訊息，不推播、不改紀錄
 
 不推的情況：不是當天收盤資料、同一天推過了、現在是半夜或白天（避免遲到的排程吵醒家人）。
@@ -96,8 +96,8 @@ def main():
     state, url = load_state(now.date()), os.environ.get("PAGE_URL", "")
     if "--none" in sys.argv:
         day = f"{now:%Y-%m-%d}"
-        if state.get("evening") == day or not dt.time(14, 30) <= now.time() <= dt.time(23, 0):
-            return print("今天已經推過，或不在推播時段，不再說明")
+        if state.get("evening") == day or not dt.time(21, 30) <= now.time() <= dt.time(23, 0):
+            return print("今天已經推過，或還有備援、時間不對，先不說明")   # 21:30 前失敗，後面還有備援會再跑
         why = sys.argv[sys.argv.index("--none") + 1]
         text = f"掌聲股利戰情室｜{day}\n今晚沒有更新：{why}\n網頁仍是上一個交易日的收盤資料。\n{url}"
     else:
@@ -109,7 +109,7 @@ def main():
         note = ""
         if not dry:
             u = usage()
-            fine, info = morning_allowed(u, state.get("pushes"), now.date())
+            fine, info = morning_allowed(u, state, now.date())
             print("額度：", info)
             if not fine and evenings_left(now.date()) > 1:
                 note = "本月 LINE 額度只夠晚報，晨報先停推，下個月 1 日恢復；晨報網頁照常更新。"
