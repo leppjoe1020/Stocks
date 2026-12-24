@@ -208,6 +208,24 @@ def check_text(t, rep, where):
         rep.add("block", "利率單位", where, "Fed 以 1 碼（0.25）為單位；half-point 是 2 碼，不是半碼")
 
 
+def bare(t):
+    """文字裡的數字（去掉日期、代碼、期別這類不是主張的數字）。"""
+    t = re.sub(r"\d{4}-\d\d-\d\d|\d{1,2}/\d{1,2}|\d+\s*(月|日|年|季|點半|時)|Q\d|S&P\s*500|標普\s*500|台灣\s*50|0050|0056|006208|009816|00\d{3}A|前\s*\d+", " ", t)
+    return re.findall(r"\d[\d,]*(?:\.\d+)?", t)
+
+
+def check_facts(text, facts, rep, where):
+    """schema 2：每個數字都要在 facts 找得到，而且附原文片段（20 字以內）。沒有就不能寫。"""
+    pool = " ".join(str(f.get("n", "")) + " " + str(f.get("quote", "")) for f in facts or []).replace(",", "")
+    miss = [n for n in bare(text) if n.replace(",", "") not in pool]
+    if miss:
+        rep.add("block", "數字沒有原文片段", where, "找不到出處：" + "、".join(miss[:5]))
+    if any(not f.get("quote") for f in facts or []):
+        rep.add("block", "數字沒有原文片段", where, "facts 有一項沒有附原文")
+    if any(len(str(f.get("quote", ""))) > 20 for f in facts or []):
+        rep.add("block", "引文太長", where, "原文片段請在 20 字以內")
+
+
 def turnover(t):
     """本期談到的「當天成交值」（億元）。"""
     return [num(x) for x in re.findall(rf"成交(?:值|量)?(?:縮至|約|僅|放大至|金額|略增|、)*\s*{N}\s*億", t)]
@@ -238,9 +256,13 @@ def check_evening(ins, data, history=(), now=None):
             per.setdefault((e["code"], re.sub(r"\D", "", e["period"])[:2]), h["date"])
     for i, n in enumerate(ins.get("news", [])):
         check_news(n, day, rep, f"news.{i}", {k: v for k, v in seen.items() if k})
+        if ins.get("schema") == 2:
+            check_facts(n.get("title", "") + "。" + n.get("summary", ""), n.get("facts"), rep, f"news.{i}")
         check_text(n.get("title", "") + "。" + n.get("summary", "") + "。" + n.get("impact", ""), rep, f"news.{i}")
     for i, e in enumerate(ins.get("earnings", [])):
         k = (e["code"], re.sub(r"\D", "", e["period"])[:2])
+        if ins.get("schema") == 2:
+            check_facts("。".join(e.get("points", [])), e.get("facts"), rep, f"earnings.{i}")
         if k in per:
             rep.add("block", "重複內容", f"earnings.{i}", f"{e['name']} {e['period']} 在 {per[k]} 講過了")
     for i, b in enumerate(ins.get("bear", [])):
@@ -324,6 +346,15 @@ def check_morning(mo, prev=None, truth=None, now=None):
             rep.add("block", "機構預測要附日期", w, "券商報告常被反覆轉載，必須寫出報告日期")
         if t in old:
             rep.add("warn", "重複內容", w, "和前一期一字不差")
+    if mo.get("schema") == 2:       # 新版：頭條與警示都要有出處日期，推算要寫明
+        for w, x in [(f"big3.{i}", b) for i, b in enumerate(mo.get("big3", []))] + [(f"alerts.{i}", a) for i, a in enumerate(mo.get("alerts", []))]:
+            t = x.get("title") or x.get("text", "")
+            if not x.get("src") or not x.get("src_date"):
+                rep.add("block", "沒有出處", w, "缺 src 或 src_date")
+            elif days(mo["date"], x["src_date"]) > 2 or days(mo["date"], x["src_date"]) < 0:
+                rep.add("block", "舊聞當新聞", w, f"出處日期是 {x['src_date']}")
+            if x.get("basis") == "推算" and "推算" not in t:
+                rep.add("block", "推算當事實", w, "basis 是推算，標題或警示要寫出「推算」")
     return rep
 
 
@@ -393,7 +424,8 @@ def main():
         rep = check_evening(doc, data, past(f, 10, "date", doc["date"]))
         prev = past("data.json", 1, "asOf", data["asOf"])
         if prev:
-            rep.items += [x for x in check_data(data, prev[0]).items if x["level"] == "block"]
+            for x in check_data(data, prev[0]).blocks():      # 資料本身有問題的那一檔，評語也不能留
+                rep.items += [x] + ([{**x, "where": "comments." + x["where"].split(".")[1]}] if "." in x["where"] else [])
     else:
         f, doc = "morning.json", load("morning.json")
         truth = load("market_truth.json") if Path("market_truth.json").exists() else None

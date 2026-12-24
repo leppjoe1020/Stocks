@@ -1,4 +1,4 @@
-"""故障演練：用真實歷史重現 2026-12 發生過的狀況。執行：python -m unittest test.test_ops
+"""故障演練：用真實歷史重現 2026-12 發生過的狀況。執行：python test/test_ops.py
 需要完整的 git 歷史。不連網、不碰 LINE。"""
 import datetime as dt
 import json
@@ -158,6 +158,24 @@ class Privacy(unittest.TestCase):
             r = gate.Report()
             gate.check_text(t, r, "x")
             self.assertTrue(r.blocks(), t)
+
+
+class Schema2(unittest.TestCase):
+    """新版格式：沒有原文片段的數字不能發"""
+
+    def test_facts(self):
+        r = gate.Report()
+        good = [{"n": "354.4", "quote": "revenue $35.44 billion"[:20]}, {"n": "97%", "quote": "up 97% year over year"[:20]}]
+        gate.check_facts("博通上季營收 354.4 億美元、年增 97%", good, r, "news.0")
+        self.assertEqual(r.blocks(), [])
+        gate.check_facts("博通上季營收 354.4 億美元、年增 97%，毛利率 77%", good, r, "news.0")
+        self.assertIn("77", r.blocks()[0]["msg"])
+
+    def test_morning(self):
+        m = {"schema": 2, "date": "2026-12-18", "markets": {}, "big3": [{"title": "A", "src": "u", "src_date": "2026-12-17", "basis": "報導"}],
+             "alerts": [{"text": "高盛 11/2 報告上調預測", "src": "u", "src_date": "2026-11-02", "basis": "報導"}, {"text": "1/1 是期限", "src": "u", "src_date": "2026-12-18", "basis": "推算"}, {"text": "沒有出處"}]}
+        b = {(x["where"], x["rule"]) for x in gate.check_morning(m).blocks()}
+        self.assertEqual({w for w, _ in b}, {"alerts.0", "alerts.1", "alerts.2"})
 
 
 if __name__ == "__main__":
