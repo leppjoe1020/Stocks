@@ -1,0 +1,19 @@
+name: audit-truth (branch only, no LINE)
+# 稽核用：只在 pipeline-audit 分支跑，抓公開收盤價印在紀錄裡。不使用任何 secrets。
+on:
+  push:
+    branches: [pipeline-audit]
+    paths: [market_truth.py, .github/workflows/audit-truth.yml]
+permissions:
+  contents: read
+jobs:
+  truth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q yfinance pandas
+      - run: python market_truth.py --history
+      - run: python market_truth.py && cat market_truth.json
