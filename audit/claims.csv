@@ -1,0 +1,361 @@
+﻿編號,主張,判定,錯誤類型,嚴重度0-3,依據,查證網址
+12-09N1a,12/7 三大指數跌至 11 月下旬以來低點,對,,0,優分析原文相同,https://uanalyze.com.tw/articles/4494962845
+12-09N1b,特斯拉大跌逾一成（與 SpaceX 談不攏估值）,對,,0,原文 10.4%,https://uanalyze.com.tw/articles/4494962845
+12-09N1c,輝達再跌 5.7%,對,,0,原文相同,https://uanalyze.com.tw/articles/4494962845
+12-09N1d,費半挫近 4%,對,,0,原文相同,https://uanalyze.com.tw/articles/4494962845
+12-09N1e,來源標「優分析／Reuters」,錯,歸因錯,1,原文是優分析自家數據中心撰稿，Reuters 只是圖片來源,https://uanalyze.com.tw/articles/4494962845
+12-09N2a,輝達確認延後申報 10-Q、內控重大缺失,對,,0,原文相同,https://uanalyze.com.tw/articles/6203162667
+12-09N2b,OpenAI 第 4 季營收落後內部目標,對,,0,原文相同,https://uanalyze.com.tw/articles/6203162667
+12-09N2c,費半單日跌 6.4%,對,,0,原文相同,https://uanalyze.com.tw/articles/6203162667
+12-09N2d,甲骨文重挫,對,,0,原文 9.5%,https://uanalyze.com.tw/articles/6203162667
+12-09N3a,10 年期殖利率連日 5% 以上,對,,0,原文連兩日 5% 以上,https://uanalyze.com.tw/articles/4963462370
+12-09N3b,市場普遍預期 Fed 升息一碼,對,,0,原文相同,https://uanalyze.com.tw/articles/4963462370
+12-09N5a,華邦電 11 月營收 305 億、月增 4%、年增 253.7%,對,,0,305.20 億、4.0%、253.7%,https://finance.technews.tw/2026/12/04/wec-2344-202611-financial-report/
+12-09N5b,前 11 月累計年增約兩倍,對,,0,201.8%,https://finance.technews.tw/2026/12/04/wec-2344-202611-financial-report/
+12-09N6a,力成、京元電、矽格 11 月營收同創新高,對,,0,標題相同,https://ec.ltn.com.tw/article/breakingnews/5665640
+12-09N6b,京元電因 HBM 不足、法人下修第 4 季成長預估,對,,0,由 15–20% 下修到 5–10%,https://ec.ltn.com.tw/article/breakingnews/5665640
+12-09E3a,力積電 10 月營收 80.28 億、首破 80 億、年增 94%,對,,0,94.19%,https://ec.ltn.com.tw/article/paper/1778090
+12-09E3b,明年成熟製程計畫再漲價 10–20%,對,,0,原文相同,https://ec.ltn.com.tw/article/paper/1778090
+12-09N3c,"11 月非農意外減少 6,000 人、失業率 4.0%",來源不支持（內容為真）,來源不支持,1,引用的文章寫於就業報告公布前，沒有這項數字；內容本身正確（中央社 12/4）,https://cna.com.tw/news/aopl/202612040305.aspx
+12-10N2a,博通上季營收 354.4 億美元、年增 97%,對,,0,原文相同,https://www.thestreet.com/latest-news/broadcom-inc-avgo-q4-2026-earnings-call-stock-updates
+12-10N2b,加碼股利與 200 億美元庫藏股,對,,0,股利升 11%、授權 200 億,https://www.thestreet.com/latest-news/broadcom-inc-avgo-q4-2026-earnings-call-stock-updates
+12-10N2c,博通未重申 2027 財年 AI 營收目標,錯,數字錯,3,"相反：博通把 2027 財年 AI 目標由 1,150 億上調到 1,250 億美元，未重申的是 2028 年 2,300 億（The Next Web、TheStreet 等多家）",https://thenextweb.com/news/broadcom-ai-chip-target-125bn-lease-guarantees-50bn
+12-10N5a,"台積電 11 月營收 5,619 億、年增 63.5%、月減 4.3%、前 11 月 5 兆元年增 45.3%",對,,0,原文相同,https://udn.com/news/story/7240/9932101
+12-10N6a,台玻 11 月營收 56.8 億、年增約 58%、創新高,對,,0,56.83 億、57.6%,https://news.cnyes.com/news/id/6687914
+12-10N6b,台玻漲停「並獲外資買超」,來源不支持（真偽未明）,來源不支持,2,原文只寫到 12/9 為止外資連六賣約 5.7 萬張，沒有 12/10 買超,https://news.cnyes.com/news/id/6687914
+12-10N6c,高階供給缺口延續到 2027 年,對,,0,德宏看法,https://news.cnyes.com/news/id/6687914
+12-10N7a,力積電 11 月營收 83.1 億、年增逾一倍,對,,0,83.11 億、103.11%,https://ec.ltn.com.tw/article/breakingnews/5669006
+12-10N7b,明年成熟製程再漲價 1–2 成,對,,0,原文相同,https://ec.ltn.com.tw/article/breakingnews/5669006
+12-10N2d,AI 半導體營收年增 245%,對,,0,多家報導 245%（引用頁只有客製晶片 +270%）,https://cryptobriefing.com/broadcom-ai-semiconductor-revenue-surges-245
+12-10E1a,"台積電 11 月營收 5,619 億、月減 4.3%、年增 63.5%、史上次高",對,,0,原文相同,https://udn.com/news/story/7252/9932011
+12-10E1b,前 11 月 5.05 兆、年增 45.3%,對,,0,原文相同,https://udn.com/news/story/7252/9932011
+12-10E1c,"Q4 財測換算 1.66–1.73 兆、12 月約 5,143 億可達下緣",對,,0,"523–543 億×31.8；5,143.4 億",https://udn.com/news/story/7252/9932011
+12-10E2a,力積電 83.1 億、月增 3.5%、年增 103%、連三月新高、前 11 月年增 61%,對,,0,原文相同,https://money.udn.com/money/story/5710/9932629
+12-10E3a,欣興 197.5 億、月增 4%、年增 71%、連九月創高,對,,0,197.51 億、4.03%、71.14%,https://www.ctee.com.tw/news/20261209700644-430201
+12-10E3b,"庫藏股 3,000 張、568–971 元",對,,0,原文相同,https://www.ctee.com.tw/news/20261209700644-430201
+12-11N1a,"跌 5.31%、2,065 點、收 36,814、史上第六大跌點",對,,0,原文相同,https://newtalk.tw/news/view/2026-12-11/1076560
+12-11N1b,"逾 1,700 檔下跌、138 檔跌停",對,,0,"1,751 檔、138 檔",https://newtalk.tw/news/view/2026-12-11/1076560
+12-11N1c,"新台幣貶至約 33.1 元、外資本週賣超近 1,300 億",對,,0,"33.116、1,298.69 億",https://newtalk.tw/news/view/2026-12-11/1076560
+12-11N2a,"道瓊跌約 1,587 點、費半跌 4.69%、輝達跌逾 5%",對,,0,"道瓊依前收換算 1,586.6 點；輝達 5.46%",https://www.tradingkey.com/analysis/stocks/us-stocks/262344655-us-stock-dow-plunges-1500-points-nvidia-cpi-fed-rate-hike-tradingkey
+12-11N3a,CPI 年增 3.7%、月減 0.1%、核心月增 0.2%,對,,0,原文相同,https://www.tradingkey.com/analysis/stocks/us-stocks/262344655-us-stock-dow-plunges-1500-points-nvidia-cpi-fed-rate-hike-tradingkey
+12-11N3b,1 月再升息機率約八成,對,,0,原文 80%,https://www.tradingkey.com/analysis/stocks/us-stocks/262344655-us-stock-dow-plunges-1500-points-nvidia-cpi-fed-rate-hike-tradingkey
+12-11N4a,Nscale 暫停西維吉尼亞園區並取消一項收購,對,,0,取消收購 Anyscale,https://www.tradingkey.com/analysis/stocks/us-stocks/262344655-us-stock-dow-plunges-1500-points-nvidia-cpi-fed-rate-hike-tradingkey
+12-11N5a,"台積電收 2,010、跌 4.74%",對,,0,原文相同,https://money.udn.com/money/story/5607/9934329
+12-11N5b,聯發科、台達電、日月光跌逾 8%,對,,0,8.17%、8.61%、8.58%,https://money.udn.com/money/story/5607/9934329
+12-11N5c,"台積電盤中下探 2,000 元",來源不支持（真偽未明）,來源不支持,1,引用文章只說盤中跌點曾進歷史前十大，未給低點,https://money.udn.com/money/story/5607/9934329
+12-11N5d,防禦型電信、生技股相對抗跌,對,,0,原文相同,https://money.udn.com/money/story/5607/9934329
+12-11N7a,華邦電跌 7.34% 收 101 元、南亞科跌 6.77%、力積電與旺宏重挫,對,,0,原文相同,https://www.ftnn.com.tw/news/604399
+12-11N7b,記憶體族群普遍跌逾 7%,對,,0,列出 13 檔跌逾 7%,https://www.ftnn.com.tw/news/604399
+12-10N4a,"加權收 38,880 點、漲 246 點",對,,0,與證交所指數一致（246.83 點）,https://www.sinotrade.com.tw/richclub/MarketTrends/
+12-10N4b,外資續賣 83 億元、三大法人合計賣超約 75 億元,對,,0,82.98 億、74.92 億（永豐金）,https://www.sinotrade.com.tw/richclub/MarketTrends/
+12-11E1a,"華邦電 305.2 億、月增約 4%、年增約 254%、前 11 月 2,403 億年增逾兩倍",對,,0,3.95%、253.67%、201.76%,https://money.udn.com/money/story/5710/9931533
+12-11E1b,TrendForce：2027 DRAM 供給仍緊、漲幅逐季收斂；NAND 轉供過於求,對,,0,原文相同,https://money.udn.com/money/story/5710/9931533
+12-11E2a,"台積電 5,619 億、年增 63.5%、月減 4.3%、次高、前 11 月年增約 45%",對,,0,同 udn 9932011,https://udn.com/news/story/7252/9932011
+12-14N1a,"收 37,028、漲 0.58%、早盤最高 37,811",對,,0,原文相同,https://www.pocket.tw/school/articles/article-mxmx8afj/
+12-14N1b,櫃買跌 1.28%、下跌家數多於上漲,對,,0,354 漲 656 跌,https://www.pocket.tw/school/articles/article-mxmx8afj/
+12-14MKTa,"成交值約 6,154 億元略增",對,,0,"6,153.70 億；前一日 5,761.73 億",https://www.pocket.tw/school/articles/article-mxmx8afj/
+12-14N2a,"12/11 跌 2,065 點、5.31%、史上第六大、成交值今年第三低",對,,0,原文相同,https://money.udn.com/money/story/5607/9934838
+12-14N2b,投信認為基本面未反轉、偏風險溢價上升,對,,0,玉山投信,https://money.udn.com/money/story/5607/9934838
+12-14N2c,來源日期標 12/12,錯,日期錯,1,文章發布於 12/11 17:10,https://money.udn.com/money/story/5607/9934838
+12-14N3a,Fed 全票升息 1 碼至 4.00–4.25%、2027 年再升兩次,對,,0,12-0、至少兩次；區間見 Fed 聲明,https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html
+12-14N3b,消息公布後一度下跌、收盤小幅收復,對,,0,原文相同,https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html
+12-14N4a,博通漲近 9%、那斯達克漲 1.09%、油價大跌拖累能源股,對,,0,8.72%、1.09%,https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-nearly-9-as-nasdaq-bounces-but-dow-slips/
+12-14N5a,"Oracle 股價腰斬、資本支出超過營收、自由現金流為負、訂單積壓約 6,640 億美元",對,,0,原文相同,https://thebayareabrief.com/articles/oracle-earnings-preview-dec-14-fiscal-q2-2027-stock-down-half-capex-76-billion-openai-backlog-motley-fool
+12-14N5b,來源日期標 12/13,錯,日期錯,1,文章發布於 12/11,https://thebayareabrief.com/articles/oracle-earnings-preview-dec-14-fiscal-q2-2027-stock-down-half-capex-76-billion-openai-backlog-motley-fool
+12-14N6a,"台積電 11 月 5,619 億、年增 63.5%、月減 4.3%、10+11 月逾 1.14 兆、財測可達成",對,,0,"1 兆 1,487.97 億",https://www.cna.com.tw/news/afe/202612100136.aspx
+12-14E1a,1–11 月 5.05 兆、年增 45.3%、Q4 財測 523–543 億美元,對,,0,原文相同,https://www.cna.com.tw/news/afe/202612100136.aspx
+12-16E1a,同上＋出口管制新規可能遞延部分訂單,對,,0,BIS 新規 11/19 生效,https://www.cna.com.tw/news/afe/202612100136.aspx
+12-16N6a,"台積電 11 月營收 5,619 億、年增 63.5%、前 11 月年增 45.3%",對,,0,原文相同,https://www.cna.com.tw/news/afe/202612100136.aspx
+12-11N6a,三大法人賣超 708 億、外資約 502 億、連六賣,對,,0,707.89 億、501.87 億,https://tw.stock.yahoo.com/news/（Follow法人 12/11）
+12-11N6b,賣超前幾名多為市值型與主動式 ETF、台積電逾 7 千張,對,,0,"台積電 7,111 張",https://tw.stock.yahoo.com/news/（Follow法人 12/11）
+12-14N7a,新台幣 12/8 收 32.979 元、外資連三日賣超約 249 億,對,,0,249.46 億,https://cna.com.tw/news/afe/202612080270.aspx
+12-14N7b,標題「新台幣貶破 33 元附近」,來源不支持（內容為真）,來源不支持,1,引用的 12/8 報導收 32.979、未貶破 33；12/14 當天收 33.04，內容為真但拿 6 天前的文章當依據,https://cna.com.tw/news/afe/202612080270.aspx
+12-14E2a,力積電 83.11 億、月增 3.5%、年增 103.1%、前 11 月 685.44 億年增 61.4%,對,,0,原文相同,https://news.cnyes.com/news/id/6688514
+12-14E2b,連續三個月改寫單月新高,來源不支持（內容為真）,來源不支持,1,引用頁沒有這句；經濟日報有,https://money.udn.com/money/story/5710/9932629
+12-14E3a,士電 36.31 億、年增 22.6%、前 11 月 367.94 億年增 11.1%,對,,0,22.56%、11.14%,https://udn.com/news/story/7252/9932967
+12-14E3b,在手訂單逾 600 億、北美七到八成來自 AI 資料中心、新廠明年 9 月投產、2028 才明顯貢獻,對,,0,原文相同,https://udn.com/news/story/7252/9932967
+12-15N1a,"跌 926 點收 36,102、下跌 1,403 家",對,,0,原文相同,https://vocus.cc/article/6b210d7efd897800013da3e9
+12-15N1b,創新低個股逾 500 檔,錯,數字錯,1,原文是「創 20 日新低」521 家，拿掉 20 日後意思變成歷史或波段新低,https://vocus.cc/article/6b210d7efd897800013da3e9
+12-15N1c,投信賣超約 214 億成最大賣方、外資賣超約 90 億,對,,0,214.0、89.8,https://vocus.cc/article/6b210d7efd897800013da3e9
+12-15N7a,新台幣 33.118、外資台指期淨空單約 9.3 萬口,對,,0,"93,429 口（來源是個人部落格）",https://vocus.cc/article/6b210d7efd897800013da3e9
+12-15N2a,盤中 IC 載板平均跌逾 6%、CPO 近 6%、欣興景碩南電重挫,對,,0,−6.41%、−5.98%,https://news.cnyes.com/news/id/6694070
+12-15N3a,S&P 500 跌逾 1%、那斯達克跌 1.18%,對,,0,1.10%、1.18%,https://fool.com/coverage/stock-market-today/2026/12/14/
+12-15N3b,美光收跌約 2%,來源不支持（真偽未明）,來源不支持,1,引用頁只看到 −0.37%（報價列），未寫 2%,https://fool.com/coverage/stock-market-today/2026/12/14/
+12-15N4a,Oracle 營收 220.9 億美元、調整後 EPS 2.04，優於預期,對,,0,預估 213.2 億、1.89,https://finance.yahoo.com/markets/stocks/articles/oracle-corp-q2-2027-earnings-232153585.html
+12-15N4b,雲端基礎設施營收大幅成長,對,,0,年增 146%（Motley Fool）,https://fool.com/coverage/stock-market-today/2026/12/14/
+12-15E1a,"華邦電 305.2 億首破 300 億、月增 4%、年增 254%、前 11 月 2,403 億年增 202%",對,,0,原文相同,https://www.aiposthub.com/winbond-2344-nov-2026-revenue-30-52b-record-high-ai-datacenter-20261206/
+12-15E1b,董事長提 2029 年可能是下一波下行觀察點,對,,0,原文相同,https://www.aiposthub.com/winbond-2344-nov-2026-revenue-30-52b-record-high-ai-datacenter-20261206/
+12-15E2a,"欣興 197.5 億、月增 4%、年增 71%、連九月、累計 1,717 億年增 44%",對,,0,43.8%,https://www.aiposthub.com/unimicron-3037-nov-2026-revenue-197b-abf-buyback-20261209/
+12-18E3a,同上＋庫藏股、ASP 提升,對,,0,原文相同,https://www.aiposthub.com/unimicron-3037-nov-2026-revenue-197b-abf-buyback-20261209/
+12-10E3c,欣興 2027 年資本支出上調至 891 億,來源不支持（內容為真）,來源不支持,1,引用的工商時報沒有；自由財經有 891 億,https://ec.ltn.com.tw/article/breakingnews/5667261
+12-10E3d,AI 相關營收占比目標逾 6 成,來源不支持（真偽未明）,來源不支持,1,工商、自由財經兩篇都沒有,https://www.ctee.com.tw/news/20261209700644-430201
+12-16N1a,"漲 764 點收 36,866、盤中跌逾千點破 35,000",對,,0,"低點 34,847",https://money.udn.com/money/story/5607/9943650
+12-16N1b,台達電、聯發科、鴻海漲幅居前,對,,0,5.66%、4.62%、2.91%,https://money.udn.com/money/story/5607/9943650
+12-16N1c,「外資台指期空單回補帶動強彈」,錯,過度推論,2,引用文章沒有這句；新頭殼 12/18 稱外資淨空單已連 4 個交易日增加（含 12/16），方向相反,https://newtalk.tw/news/view/2026-12-18/1077732
+12-16MKTa,"成交約 8,646 億元",對,,0,"8,646.17 億",https://money.udn.com/money/story/5607/9943650
+12-16N2a,Fed 一致升息 1 碼至 4.00–4.25%、上調中性利率與成長預估,對,,0,3.2%→3.4%；2.3%→2.9%,https://thedailyrecord.com/2026/12/09/federal-reserve-raises-rates-quarter-point-2027-hikes/
+12-16N2b,官員預期 2027 年至少再升「半碼」以上,錯,數字錯,2,原文 half-point＝0.5 個百分點＝兩碼；半碼只有 0.125，差四倍,https://thedailyrecord.com/2026/12/09/federal-reserve-raises-rates-quarter-point-2027-hikes/
+12-16N2c,來源標「The Daily Record（AP）」,錯,歸因錯,1,文章是路透（Howard Schneider）,https://thedailyrecord.com/2026/12/09/federal-reserve-raises-rates-quarter-point-2027-hikes/
+12-17N7a,Fed 升息 1 碼、2027 仍有升息空間、通膨偏高,對,,0,原文相同,https://thedailyrecord.com/2026/12/09/federal-reserve-raises-rates-quarter-point-2027-hikes/
+12-17N7b,來源標「The Daily Record（AP）」,錯,歸因錯,1,同上，是路透,https://thedailyrecord.com/2026/12/09/federal-reserve-raises-rates-quarter-point-2027-hikes/
+12-16N3a,費半 12/14 跌約 3.1%、輝達市值跌破 3 兆美元、19 個月低點,對,,0,原文相同,https://en.sedaily.com/world/2026/12/15/chip-index-tumbles-3-percent-as-nvidia-market-cap-slips
+12-16N4a,核心 PPI 月增 0.4% 高於預期 0.2%、道瓊跌約 786 點、輝達再跌逾 3%,對,,0,786.04、−3.56%,https://www.kucoin.com/news/flash/us-stocks-drop-on-strong-core-ppi-and-rate-hike-fears-oracle-surges-10
+12-16N5a,甲骨文營收年增 38%、EPS 優於預期、自由現金流大幅負值,對,,0,單季 −244 億美元,https://www.techflowpost.com/en-US/article/36181/
+12-16N7a,華邦電 305.2 億首破 300 億、年增 253%、累計年增逾 200%,對,,0,原文相同,https://money.udn.com/money/story/5710/9920780
+12-16N7b,董事長：2027、2028 年 AI 資料中心需求相對明確,對,,0,原文相同,https://money.udn.com/money/story/5710/9920780
+12-16E2a,"月增 3.95%、年增 253.67%、累計 2,403 億年增 202%；2029 可能是下行關鍵",對,,0,原文相同,https://money.udn.com/money/story/5710/9920780
+12-17E2a,同上,對,,0,原文相同,https://money.udn.com/money/story/5710/9920780
+12-16N8a,"欣興連 9 月創高、買回 3,000 張、197.5 億年增 71%、低於區間仍續買、上調 2027 資本支出",對,,0,原文相同,https://ec.ltn.com.tw/article/breakingnews/5667261
+12-16E3a,同上、美系 GPU/ASIC ABF、AI HDI、光模組、891 億,對,,0,原文相同,https://ec.ltn.com.tw/article/breakingnews/5667261
+12-22E1a,同上、568–971 元、預付設備約 455 億,對,,0,原文相同,https://ec.ltn.com.tw/article/breakingnews/5667261
+12-24N6a,同上,對,,0,原文相同,https://ec.ltn.com.tw/article/breakingnews/5667261
+12-24E1a,同上,對,,0,原文相同,https://ec.ltn.com.tw/article/breakingnews/5667261
+12-17N1a,"漲 1,400.71 點收 38,267、成交約 7,567 億、欣興等 7 檔輝達概念股收漲停、玻璃塑膠數位雲端居前",對,,0,原文相同,https://www.taiwanhot.net/news/1157402/
+12-17N2a,三大法人買超 129.5 億、外資賣超 96.22 億、投信買超 168.78 億、華邦電 2.5 萬張居首,對,,0,原文相同,https://www.storm.mg/article/11191939
+12-17N3a,費半近 6%、ADR 逾 5%、美光近 8%、輝達 3.4%、蘋果合作 85 億美元、近三週最大單日漲幅,對,,0,5.99%、5.04%、7.87%、3.41%,https://news.cnyes.com/news/id/6695090
+12-17N4a,據中方說法川普願擴大對中出口晶片、10 年期約 4.89%、紐約州調查輝達,對,,0,4.894%,https://money.udn.com/money/story/123398/9945086
+12-17N4b,「白宮版本未出」,來源不支持（真偽未明）,來源不支持,1,引用頁沒有提到白宮是否發布,https://money.udn.com/money/story/123398/9945086
+12-17N5a,美光指引營收約 615 億美元、毛利率約 86%、12/17 盤後公布,對,,0,86.25%,https://www.heygotrade.com/en/news/micron-earnings-q1-revenue-guidance-nvidia-10-q/
+12-17N6a,輝達 12/15 收 119 美元、較高點約腰斬、付款期限質疑、甲骨文漲近一成,對,,0,119.22、9.86%,https://www.ctee.com.tw/news/20261216700596-430702
+12-18N1a,"漲 170 點收 38,437、成交破兆",對,,0,1 兆 211.88 億,https://www.cna.com.tw/news/afe/202612180145.aspx
+12-18N1b,"盤中一度漲「逾 900 點」站上 39,000",錯,數字錯,1,"盤中最高 39,409，比前收高 1,142 點；多家標題寫「一度漲逾千點」",https://www.pocket.tw/school/articles/article-mxsnqvlx/
+12-18N1c,營建走強、塑化與金融偏弱,對,,0,原文相同,https://www.cna.com.tw/news/afe/202612180145.aspx
+12-18N1d,機器人與工業電腦族群走強,來源不支持（內容為真）,來源不支持,1,中央社沒有；新頭殼同日有漲停潮報導,https://newtalk.tw/news/view/2026-12-18/1077732
+12-18N2a,外資買超逾 207 億、三大法人約 205 億、華邦電跌停、南亞科聯茂跌近 9%、淨空單連 4 日增至逾 10 萬口,對,,0,"207.71、205.02、104,631 口",https://newtalk.tw/news/view/2026-12-18/1077732
+12-18N3a,美光營收約 636 億、毛利率 86.7%、下季 680 億、季增由 17% 降至 7%、盤後下跌,對,,0,原文相同,https://money.udn.com/money/story/5710/9948048
+12-18N4a,升息半碼、終結連十凍、鬆綁四項房市管制、總裁稱房價再飆漲機率不高,對,,0,原文相同,https://www.cna.com.tw/news/afe/202612170319.aspx
+12-18N5a,費半近 6%、ADR 逾 5%、那斯達克 1.5%、輝達 3.4%,對,,0,5.99%、5.04%、1.48%、3.4%,https://ec.ltn.com.tw/article/breakingnews/5675164
+12-18N6a,12 比 0 升息 1 碼至 4–4.25%、經濟擴張強勁、通膨偏高,對,,0,原文相同,https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
+12-18N6b,期貨市場預期 1 月再升息機率逾八成,來源不支持（內容為真）,來源不支持,1,掛在 Fed 聲明稿下，聲明稿沒有市場機率；自由財經 82.7%,https://ec.ltn.com.tw/article/breakingnews/5675164
+12-18N7a,台灣 50 新增台塑刪京元電；高股息新增台塑化等五檔；12/18 收盤後生效,對,,0,原文相同,https://ec.ltn.com.tw/article/breakingnews/5664386
+12-18N7b,「今日尾盤相關個股成交量明顯放大」,來源不支持（真偽未明）,來源不支持,2,引用的文章是 12/6 發布，不可能寫到 12/18 尾盤,https://ec.ltn.com.tw/article/breakingnews/5664386
+12-18E1a,"5,619 億、月減 4.3%、年增 63.5%、次高、5.05 兆、財測 523–543 億美元、毛利率 65–67%、全年約 44%",對,,0,原文相同,https://ec.ltn.com.tw/article/breakingnews/5668831
+12-18E1b,Q4 達成率已近七成,對,,0,"11,488 億÷財測中值約 16,949 億＝67.8%（自行換算）",https://ec.ltn.com.tw/article/breakingnews/5668831
+12-23E1a,同 12-18E1a,對,,0,原文相同,https://ec.ltn.com.tw/article/breakingnews/5668831
+12-24E2a,同 12-18E1a,對,,0,原文相同,https://ec.ltn.com.tw/article/breakingnews/5668831
+12-18E2a,力積電 83.11 億、年增約 103%、前 11 月 685 億年增 61%、超過去年全年,對,,0,2025 全年 467.3 億,https://www.aiposthub.com/vis-5347-psmc-6770-nov-2026-revenue-8-inch-shortage-20261210/
+12-18E2b,Q3 法說提到代工價季增約 10–15%,對,,0,限未簽年約客戶，平均 8–10%,https://www.aiposthub.com/vis-5347-psmc-6770-nov-2026-revenue-8-inch-shortage-20261210/
+12-21N1a,"漲 1,083 點 2.82% 收 39,521、台積電漲 70 元至 2,195、成交約 7,250 億",對,,0,"7,249.96 億",https://finance.ettoday.net/news/3292378
+12-21MKTa,"大盤評語：成交量縮至約 7,259 億元",錯,數字錯,1,"實際 7,249.96 億；同一天新聞欄自己寫 7,250 億，前後不一",https://news.cnyes.com/news/id/6700552
+12-21MKTb,外資買超 472 億、收復月線,對,,0,472.15 億,https://news.cnyes.com/news/id/6700552
+12-21N2a,外資買華南金中信金兆豐金、力積電 1.2 萬張、賣聯電 1.5 萬張台玻 9 千張、投信買聯電 2.8 萬張,對,,0,原文相同,https://news.cnyes.com/news/id/6700552
+12-21N3a,參院通過三項晶片出口法案、內容、眾院 21 日快速程序需三分之二,對,,0,原文相同,https://money.udn.com/money/story/5599/9952288
+12-21N4a,"南亞科 2027 資本支出上限 3,028 億、較今年 697 億大增逾三倍",對,,0,原文 3.34 倍,https://udn.com/news/story/7252/9952922
+12-21N4b,NAND 現貨兩週跌約 26%、機構仍預期 2027 DRAM 均價上漲、記憶體股盤中走高,對,,0,25.9%；Omdia +40.9%,https://udn.com/news/story/7252/9952922
+12-21N5a,標普 +1.46%、那指 +1.92%、費半 +0.14%、美光跌逾 6%、ADR −0.56%,對,,0,美光 6.22%,https://www.ctee.com.tw/news/20261219700247-430702
+12-21N6a,1 月升息一碼機率約 83%、本週公布 PCE、假期縮短,對,,0,原文 nearly 83%,https://kfgo.com/2026/12/21/wall-st-futures-edge-up-as-chips-megacaps-fuel-year-end-rally-hopes/
+12-21N6b,盤前那斯達克期貨漲約 0.65%、輝達漲約 3%,查不到,,0,該頁已被路透改寫成盤中版，舊數字不在,https://kfgo.com/2026/12/21/wall-st-futures-edge-up-as-chips-megacaps-fuel-year-end-rally-hopes/
+12-21N7a,"外銷訂單估 1,150–1,187 億美元、年增約 58–63%、可望連 22 紅",對,,0,57.6–62.7%,https://ec.ltn.com.tw/article/breakingnews/5678161
+12-21E1a,華邦電 305.2 億、連 12 個月創高、Q3 毛利率 70.6%、EPS 7.58、高雄廠明年 1 月投片,對,,0,原文相同,https://www.ctee.com.tw/news/20261205700176-439901
+12-09E1a,華邦電 Q3 毛利率 70.6%、單季 EPS 7.58,對,,0,引用頁打不開，改以工商時報確認,https://www.ctee.com.tw/news/20261205700176-439901
+12-21E2a,士電 36.3 億、年增 22.56%、累計 367.9 億年增 11.14%、訂單逾 600 億、明年 9 月投產增三成、2028 起貢獻,對,,0,原文相同,https://money.udn.com/money/story/5710/9932672
+12-23R1a,士電訂單能見度看到 2030 年,對,,0,經濟日報 12/10,https://money.udn.com/money/story/5710/9932672
+12-22N1a,"跌 853 點收 38,667、台積電跌 50 元至 2,145、成交約 7,072 億、受美國法案影響",對,,0,"7,071.86 億",https://money.udn.com/money/story/5607/9955424
+12-22N2a,電子零組件跌逾 5%、欣興 586 跌停、台光電跌近 9%、智邦因實體清單別名跌停、數位雲端與資訊服務上漲,對,,0,5.08%、8.99%,https://money.udn.com/money/story/5607/9955480
+12-22N3a,眾院 331 比 0 通過、限制入法、追蹤位置、MATCH 法案、白宮未表態,對,,0,原文相同,https://thenextweb.com/news/house-passes-ai-chip-export-controls-331-0-trump
+12-22N4a,道瓊 +0.45%、標普 +0.66%、那指 +0.52%、費半 −0.67%（盤中 −2.7%）、AMD 美光收低、ADR +0.84%、10 年期 5.04%,對,,0,原文相同,https://www.ctee.com.tw/news/20261222700400-430702
+12-22N5a,核心 PCE 預估 3.2–3.3%、1 月升息機率約 83%、12/23 公布,對,,0,原文相同,https://finance.yahoo.com/economy/policy/articles/pce-inflation-report-prices-may-174311320.html
+12-22N6a,標題「凱基投顧：站回月線後須看量能與買盤續航」,錯,歸因錯,2,"凱基原意偏多（換手順利、有助挑戰 40,000 點）；要看量能的是文中另一家未具名投顧",https://news.cts.com.tw/cna/money/202612/202612223114447.html
+12-22N6b,「反彈吞噬前一週黑 K」,錯,數字錯,1,原文是吞噬「上週五」單日黑 K，不是週 K,https://news.cts.com.tw/cna/money/202612/202612223114447.html
+12-23N1a,"跌 1,396 點 3.61% 收 37,271、成交 7,081 億、下跌 851 家、機電跌逾 4% 最重、八大類股全黑",對,,0,原文相同,https://www.cna.com.tw/news/afe/202612230151.aspx
+12-23N2a,外資買超約 104 億、投信連二賣 77 億、自營商賣 59 億、合計賣超 32 億,對,,0,103.8953、77.1896、58.7452、32.03,https://www.chinatimes.com/realtimenews/20261223003290-260410
+12-23N3a,"國安基金上限 5,000 億提高到 1 兆、須修法、兩日累跌約 5.7%、護盤沒人跟",對,,0,5.69%,https://tw.news.yahoo.com/（鏡週刊 12/23）
+12-23N5a,費半跌 4.57%、輝達信評遭調降,對,,0,原文相同,https://tw.news.yahoo.com/（鏡週刊 12/23）
+12-23N4a,參眾兩院已通過、待總統簽署,來源不支持（內容為真）,來源不支持,1,引用的半島電視台文章寫在眾院表決前，只說參院通過；內容為真（The Next Web）,https://thenextweb.com/news/house-passes-ai-chip-export-controls-331-0-trump
+12-23N4b,要求晶片具位置追蹤、盟友協調設備管制,對,,0,原文相同,https://aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal
+12-23N6a,美股週一連四漲、晶片股落後、美光遭券商下修目標價,對,,0,"Argus 1,500→1,200",https://www.thestandard.com.hk/finance/article/351995/
+12-23N6b,10 年期殖利率盤中再度突破 5%,來源不支持（內容為真）,來源不支持,1,引用頁沒有殖利率；工商時報有 5.042%,https://www.ctee.com.tw/news/20261222700400-430702
+12-23N6c,設備股走弱,來源不支持（真偽未明）,來源不支持,1,引用頁只提費半下滑,https://www.thestandard.com.hk/finance/article/351995/
+12-23N7a,核心 PCE 預估年增 3.3%、月增 0.2%；多數官員預估 2027 升息兩到三次,對,,0,原文相同,https://www.swissinfo.ch/eng/fed-to-look-beyond-moderation-in-preferred-inflation-gauge/92572989
+12-24N2a,經濟部：主要客戶在美國、東南亞客戶占比低、對出口與明年成長影響有限、待總統簽署,對,,0,原文相同,https://www.ettoday.net/news/20261224/3294233.htm
+12-24N1a,"漲 769 點（+2.06%）收 38,040、台積電漲 2.7% 至 2,120",對,,0,多家標題：漲 768 點收 38040、台積電漲 55 元至 2120,https://finance.ettoday.net/news/3294168
+12-24N5a,中國商務部：落實吉隆坡經貿磋商安排的進一步延長,對,,0,SCMP 標題相同；CGTN、Bloomberg 同題,https://scmp.com/economy/global-economy/article/3378449/beijing-confirms-further-extension-us-china-trade-truce
+12-24N5b,休戰延長引用 12/17 的報導（日期有標示）,對,,0,內容正確但過期：同一天早上的晨報已寫「延到 7/10」，晚報沒更新；計入「過期」不計入錯誤,https://scmp.com/economy/global-economy/article/3378449/beijing-confirms-further-extension-us-china-trade-truce
+12-15N5a,"Oracle RPO 約 6,380 億美元、季減、低於預期、單季資本支出約 310 億、合約移除",對,,0,多家標題 $638B、$30.8–31bn、CFO 稱移除合約,https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/
+12-15N6a,美光 12/17 盤後公布第一季財報,對,,0,Gotrade、經濟日報同,https://www.heygotrade.com/en/news/micron-earnings-q1-revenue-guidance-nvidia-10-q/
+12-09E2a,"台積電 10 月營收約 5,869 億、年增近六成",對,,0,"由中央社 10+11 月合計 11,487.97 億減 11 月 5,619.07 億＝5,868.9 億",https://www.cna.com.tw/news/afe/202612100136.aspx
+12-09E2b,前 10 月營收 4.49 兆元,對,,0,"由前 11 月 50,475 億減 11 月推算",https://www.cna.com.tw/news/afe/202612100136.aspx
+12-09E2c,10 月月增 14.7%、前 10 月年增 43.3%,查不到,,0,標題沒有此數字,https://finance.technews.tw/2026/11/10/tsmc-2330-202610-financial-report/
+12-23E2a,"華邦電 11 月約 305 億、月增 4%、年增 254%、首破 300 億、累計 2,403 億",對,,0,同經濟日報 9920780,https://money.udn.com/money/story/5710/9920780
+12-23E2b,董事長表示漲價可能接近高峰、2029 年恐是轉折,查不到,,0,2029 說法有多家報導；「接近高峰」只見 11/7 科技新報標題（漲價已到極限）,https://finance.technews.tw/2026/11/07/memory-price-increases-have-reached-their-limit/
+12-24E3a,同 12-23E2a,對,,0,同上,https://money.udn.com/money/story/5710/9920780
+12-24E3b,同 12-23E2b,查不到,,0,同上,https://finance.technews.tw/2026/11/07/memory-price-increases-have-reached-their-limit/
+12-10C2303,聯電 11 月營收 249.5 億、年增 17.5%、月減約 1%,查不到,,0,標題沒有此數字,https://finance.technews.tw/2026/12/04/umc-2303-202611-financial-report/
+12-10C1711,永光 11 月營收年增 28.6%,查不到,,0,搜尋未能確認,
+12-21R1711,永光現金增資稀釋約 9%、產線 2028 陸續完工,查不到,,0,搜尋未能確認,
+12-10N1a,Fed 12/9 全票升息 1 碼至 4.00–4.25%、主席華許,對,,0,Fed 聲明 12-0,https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
+12-09N4a,黃仁勳 12/3 參議院聽證、費半反彈 3.9%,對,,0,聯合新聞網標題「費半大漲3.9%」、unwire「senate hearing」,https://udn.com/news/story/6811/9919333
+12-09N4b,超微與美光漲逾 5%、輝達小跌,查不到,,0,標題只說資金轉向輝達之外晶片股,https://udn.com/news/story/6811/9919333
+12-10M1a,胡塞飛彈擊中利雅德王國塔 13 傷,對,,0,"多家標題 13 injured, Kingdom Tower",https://www.odt.co.nz/news/world/13-injured-in-attack-on-saudi-kingdom-tower-ewtbss23
+12-10M1b,荷莫茲再傳 LNG 船遇襲,查不到,,0,搜尋未能確認當天的船型,
+12-10M2a,博通季營收 354 億美元、AI 晶片年增 245%,對,,0,標題相同,https://cryptobriefing.com/broadcom-ai-revenue-surges-245-percent/
+12-10M3a,Fed 全票升息一碼、2027 再升兩次,對,,0,Fed 聲明 12-0；Yahoo 至少兩次,https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
+12-11M1a,政院修法回應廢核公投、核安三原則入法,對,,0,中央社同題,https://cna.com.tw/news/aipl/202612100037.aspx
+12-11M2a,輝達遲交 10-Q 出爐、黃仁勳年薪降為 1 美元,對,,0,SiliconANGLE、Zawya 同題,https://siliconangle.com/2026/12/09/nvidias-delayed-10-q-probes-potential-fines-jensen-huangs-pay-cut/
+12-11M3a,"通膨 3.7%、道瓊重挫 1,586 點",對,,0,"49,148.59 對前收換算 1,586.6 點",https://www.tradingkey.com/analysis/stocks/us-stocks/262344655-us-stock-dow-plunges-1500-points-nvidia-cpi-fed-rate-hike-tradingkey
+12-11A1b,外資已連 5 賣（至 12/10）,對,,0,12/11 為連 6,https://newtalk.tw/news/view/2026-12-11/1076560
+12-12M1a,艾森科特組閣過關、納坦雅胡下台,對,,0,多家報導新政府與信任投票,https://jewishinsider.com/2026/12/gadi-eisenkot-yashar-israeli-government-knesset-confirmation-vote/
+12-12M2a,布蘭特重挫 6% 至 84.77、8 月來低點,對,,0,標題 $84.77、lowest since August,https://financefeeds.com/oil-price-today-brent-84-77-saturday-week-ahead-after-6-percent-drop-lowest-since-august-bull-90-bear-79/
+12-12M3a,"台股重挫 2,065 點史上第 6、外資賣 502 億",對,,0,501.88 億,https://newtalk.tw/news/view/2026-12-11/1076560
+12-12A1b,"外資連 6 賣累計約 1,711 億",對,,0,"1,710.87 億",https://tw.stock.yahoo.com/news/（Follow法人 12/11）
+12-13M1a,"川普稱普丁同意新年停火、換俘 3,404 人",對,,0,標題相同,https://katv.com/news/nation-world/trump-vladimir-putin-ukraine-russia-holiday-ceasefire-prisoner-exchange-abu-dhabi-orthodox-christmas-new-years-ceasefire-russia-ukraine-war
+12-13M2a,中油下週油價續凍,對,,0,連續 32 度凍漲,https://ec.ltn.com.tw/article/breakingnews/5677979
+12-13M2b,今年累計吸收約 378 億元,查不到,,0,一週後為 383.2 億，數量級合理，未見 378 標題,https://cna.com.tw/news/afe/202612190152.aspx
+12-13M3a,"塞爾維亞炸藥廠爆炸 11 死逾 1,600 傷",對,,0,標題相同,https://www.ctvnews.ca/world/article/huge-blast-levels-serbian-explosives-factory-killing-at-least-11-and-injuring-over-1600/
+12-13A1a,台股上週跌約一成,對,,0,中央社「台股本週重挫1成」,https://cna.com.tw/news/afe/202612110262.aspx
+12-12A1a,137 檔跌停,查不到,,0,新頭殼與當晚晚報寫 138 檔（含盤別差異？），未找到 137 的標題,https://newtalk.tw/news/view/2026-12-11/1076560
+12-14M1a,習近平抵邁阿密、G20 12/14–15、川習 15 日晚宴,對,,0,SCMP、半島同,https://www.scmp.com/news/china/diplomacy/article/3378280/g20-summit-day-2-highlights-xi-trump-dinner-doral-declaration-minus-brazil-and-more
+12-14M2a,美越協議 G20 場邊簽署,對,,0,中央社 12/15,https://cna.com.tw/news/aopl/202612150011.aspx
+12-14M3a,央行週四理監事會、學者看升息半碼機率高,對,,0,中央社標題相同,https://cna.com.tw/news/afe/202612130032.aspx
+12-14A3a,台指期夜盤漲 779 點,對,,0,自由財經標題相同,https://ec.ltn.com.tw/article/breakingnews/5671348
+12-15M1a,G20 首日川普宣布耶誕停火、美越美印簽協議,對,,0,中央社、半島,https://cna.com.tw/news/aopl/202612150011.aspx
+12-15M2a,甲骨文季營收增 38%、雲端營收增 80%,對,,0,標題相同,https://pulse2.com/oracle-q2-cloud-revenue-jumps-80-to-14-3-billion-as-cloud-infrastructure-surges-146/
+12-15M3a,12/17 台灣、歐洲、英國央行同日決策,對,,0,後續報導證實,https://www.cna.com.tw/news/afe/202612170319.aspx
+12-15A1a,標普重回修正區,對,,0,標題 S&P 500 slides back into correction,https://www.hngn.com/articles/274130/20261214/sp-500-slides-back-correction-bank-stocks-drag.htm
+12-16M1a,G20 閉幕通過多拉宣言、川習晚宴,對,,0,SCMP,https://scmp.com/news/china/diplomacy/article/3378226/g20-adopts-doral-declaration-without-brazil-china-signs-after-us-trade-fight
+12-16M2a,輝達傳暫停對中國出貨 4 款合規 AI 晶片,對,,0,標題相同（路透）,https://scmp.com/tech/tech-war/article/3378176/nvidia-halts-shipments-four-ai-chip-models-china-amid-us-export-scrutiny-sources
+12-16M3a,道瓊重挫 786 點五連跌、台股昨跌 926 點,對,,0,786.04；12/9–12/15 連五日收低,https://www.kucoin.com/news/flash/us-stocks-drop-on-strong-core-ppi-and-rate-hike-fears-oracle-surges-10
+12-17A2a,央行理監事會「多數預期升息半碼」,錯,過度推論,1,當天自由時報標題是「產學界預測兩極」、「金融圈看法分歧」,https://ec.ltn.com.tw/article/paper/1782557
+12-17M1a,川習晚宴無具體協議、川普稱休戰將延長,對,,0,SCMP 與後續延長報導一致,https://scmp.com/news/china/diplomacy/article/3378269/xi-trump-talk-chip-exports-and-taiwan-dinner-our-g20-takeaways
+12-17M2a,蘋果與美光約 85 億美元、美製記憶體,對,,0,多家標題 $8.5B、Virginia,https://siliconangle.com/2026/12/16/apple-agrees-8-5b-deal-with-micron-to-buy-its-american-made-memory-chips/
+12-17M2b,2028 量產,查不到,,0,標題未含年份,
+12-17M3a,波斯灣多艘油輪遇襲、Brent 大漲 3.6%,對,,0,標題 3.62%,https://www.nationthailand.com/news/world/40074723
+12-18X-brent,Brent 12/17 收 87.51、漲 1.54%,錯,數字錯,2,結算價是 89.66、漲 3.48 美元（約 4%）；87.51 是盤中價被當收盤價,https://www.newsquawk.com/headlines/crude-wrap-wti-g7-settles-usd-297-higher-at-usd-8091bbl-brent-g7-settles-usd-348-higher-at-usd-8966bbl
+12-18M1a,盧特尼克參院作證、已核准輝達對中約 12.7 萬顆 H200,對,,0,標題 127K H200,https://stocktwits.com/news-articles/markets/equity/nvidia-received-us-licenses-to-sell-127-k-h200-chips-to-china-highlights-lutnick-says-jensen-huang-should-not-be-indicted/cNdcnx4Ra2q
+12-18M2a,美光季營收 636 億美元創高、盤後反跌,對,,0,經濟日報,https://money.udn.com/money/story/5710/9948048
+12-18M3a,台灣央行升息半碼、英國按兵、歐央升息,對,,0,自由財經同,https://ec.ltn.com.tw/article/breakingnews/5676300
+12-19M1a,立院通過普發 1 萬元先行動支,對,,0,多家標題,https://www.peoplenews.tw/articles/lifestyle/74060
+12-19M2a,美光財報後重挫 6.2%,對,,0,6.22%,https://www.ctee.com.tw/news/20261219700247-430702
+12-19M3a,日銀升息 1 碼至 1.5%、31 年新高、37 年來首度一年三升,對,,0,標題相同,https://news.livedoor.com/article/detail/33091572/
+12-19X-brent,Brent 12/18 收 90.01、漲 0.39%、本週漲 6.18%,對,,0,標題 6.2% in week,https://nationthailand.com/news/world/40074805
+12-16X-brent,Brent 12/15 收 83.24、跌 1.82%,錯,數字錯,1,多家標題 −1.90%（結算約 83.17）；用了非結算價，也讓隔天漲跌幅對不上,https://www.oilmonster.com/article/crude-oil-prices-fall-as-brent-drops-1.90-on-december-15/8909
+12-18A1a,吉布地外海油輪遭擊沉、4 人失蹤（LINE 警示）,錯,數字錯,2,4 人是 12/16 初報；美聯社 12/17 已更新為 7 人失蹤，海事監測另稱船仍漂浮起火,https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/17/a-saudi-linked-oil-tanker-sank-off-djibouti-and-7-people-are-missing
+12-18A1b,高盛上調 12 月 Brent 預測至 105 美元（LINE 警示）,錯,日期錯,2,這是 11/2 前後的舊聞（由 90 上調到 105），12/18 當成新消息推播,https://www.mitrade.com/insights/news/live-news/article-3-2222744-20261102
+12-20M1a,美傳研議對古巴動武、古巴總統會反擊,對,,0,半島、CBS 等,https://aljazeera.com/news/2026/12/19/cubas-leader-warns-of-hell-on-earth-if-attacked-as-tensions-with-us-rise
+12-20M2a,荷莫茲逾 200 起商船遇襲,對,,0,標題 200 ship attacks,https://www.omanobserver.om/ampArticle/1201358
+12-20M2b,石油過境量僅戰前 58%,查不到,,0,標題未含此數,
+12-20M3a,黑海 3 商船遭無人機攻擊、羅馬尼亞指俄,對,,0,多家標題,https://scmp.com/news/world/europe/article/3378728/romania-accuses-russia-over-black-sea-drone-attacks-3-ships
+12-21M1a,NDAA 參院卡關、恐 65 年來首度無法過關,對,,0,多家標題,https://washingtontimes.com/news/2026/dec/20/defense-policy-bill-stalled-65-year-streak
+12-21M2a,參院通過 3 項晶片出口法案、眾院預計 21 日表決,對,,0,經濟日報,https://money.udn.com/money/story/5599/9952288
+12-21M3a,川普稱台灣與中國都製造先進晶片、國際學者憂心,對,,0,自由財經：學者認為應是混淆,https://ec.ltn.com.tw/article/breakingnews/5678726
+12-21A2a,美商務部將台企長頴列實體清單,對,,0,自由財經同題,https://ec.ltn.com.tw/article/breakingnews/5678723
+12-21A3a,克里米亞大橋兩天內二度遇襲,對,,0,Irish Times「second time in days」,https://www.irishtimes.com/world/europe/2026/12/20/ukraine-attacks-crimea-bridge-for-the-second-time-in-days/
+12-22M1a,安理會選波拉德任代理秘書長、待聯大批准,對,,0,中央社標題相同,https://www.cna.com.tw/news/aopl/202612220008.aspx
+12-22M2a,眾院 331 比 0 通過、送川普簽署,對,,0,The Next Web,https://thenextweb.com/news/house-passes-ai-chip-export-controls-331-0-trump
+12-22M3a,"台股大漲 1,083 點收 39,520、外資買超 472 億",對,,0,鉅亨、中央社,https://www.cna.com.tw/news/afe/202612210190.aspx
+12-22A1a,費半逆勢跌約 0.7%,對,,0,−0.67%,https://www.ctee.com.tw/news/20261222700400-430702
+12-23M1a,中國商務部：晶片管制法案若落實將堅決反制,對,,0,中央社同題,https://www.cna.com.tw/news/acn/202612220134.aspx
+12-23M2a,費半重挫 4.6%、輝達跌 4.6%,對,,0,4.57%、4.60%,https://tw.news.yahoo.com/（鏡週刊 12/23）
+12-23M3a,"台股跌 853 點收 38,667、外資轉賣 158 億",對,,0,中央社標題 158 億,https://www.cna.com.tw/news/afe/202612220267.aspx
+12-23A1a,伊朗稱 4 艘油輪起火、本月攻擊 35 艘創紀錄（LINE 紅色警示）,查不到,,0,標題只確認攻擊頻率創紀錄，35 艘與 4 艘未確認,https://www.seatrade-maritime.com/security/four-vessels-struck-off-iraq-and-in-strait-of-hormuz
+12-23A2a,台積電 ADR 盤中跌逾 4%（LINE 警示）,查不到,,0,收盤約跌 3.1%；05:00 已收盤仍報盤中跌幅，且台積電 ADR 欄位留空,https://www.tradingkey.com/zh-hant/news/market-movers/262358079-market-movers-tsm-20261222
+12-17A3a,"台股 12/16 震幅逾 2,000 點收漲 764 點",對,,0,"低 34,847；自由財經「暴力 V 轉」",https://ec.ltn.com.tw/article/breakingnews/5674724
+12-17A3b,外資僅買超 0.56 億,查不到,,0,標題未含此數,
+12-24M1a,美中貿易休戰延長半年至 2027/7/10,對,,0,鉅亨標題「美中貿易休兵延長半年」、首爾經濟日報、Chip Dispatch 網址標題同,https://news.cnyes.com/news/id/6703128
+12-24M2a,"台股重挫 1,396 點收 37,271、台積電跌 80 元",對,,0,中央社,https://www.cna.com.tw/news/afe/202612230151.aspx
+12-24M3a,川普警告晶片法案恐掀貿易戰,對,,0,StockAnalysis 標題同,https://stockanalysis.com/news/trump-chip-export-bill-trade-war-veto/
+12-24M3b,「1/1 前須決定簽否」（LINE 頭條＋警示）,錯,過度推論,3,把自行推算的日期當事實推播。TechTimes 12/22：若法案在週二之後才送達總統，川普不簽也能讓它失效；自由財經也指川普有「一張底牌」,https://www.techtimes.com/articles/332842/20261222/chip-export-bill-passed-331-0-can-die-unsigned-if-donald-trump-gets-it-after-tuesday.htm
+12-24A2a,路透：北京考慮擴大稀土出口管制,對,,0,FXStreet 引路透標題同,https://www.fxstreet.com/news/china-weighs-rare-earth-export-curbs-in-retaliation-for-us-chip-legislation-reuters-202612231008
+12-24A3a,"台股兩日重挫逾 2,200 點、12/25–27 休市",對,,0,"2,249.56 點",https://tw.news.yahoo.com/（鏡週刊 12/23）
+12-10T1a,台積電除息每股 7 元,對,,0,經濟日報標題相同,https://money.udn.com/money/amp/story/5607/9684950
+12-11X-brent,Brent 12/10 收 90.18、漲 0.5%,對,,0,結算 +0.48 至 90.18,https://www.newsquawk.com/headlines/crude-wrap-wti-f7-settles-usd-010-lower-at-usd-8191bbl-brent-g7-settles-usd-048-higher-at-usd-9018bbl
+12-12X-brent,Brent 12/11 收 84.77、跌 6.0%,對,,0,標題同,https://financefeeds.com/oil-price-today-brent-84-77-saturday-week-ahead-after-6-percent-drop-lowest-since-august-bull-90-bear-79/
+12-15X-brent,Brent 12/14 收 84.78、漲 0.01%,對,,0,標題同,https://www.nationthailand.com/news/world/40074640
+12-17X-brent,Brent 12/16 收 86.18、漲 3.62%,對,,0,標題同,https://www.nationthailand.com/news/world/40074723
+12-22X-brent,Brent 12/21 收 90.61、漲 0.66%,對,,0,標題 +0.6%,https://nationthailand.com/news/world/40074861
+12-24X-brent,Brent 12/23 收 90.65、跌 3.46%,對,,0,網址標題同,https://houseofsaud.com/brent-crude-falls-90-65-us-commercial-stocks-december-23-2026/
+12-24N3a,11 月整體 PCE 年增 3.8%,對,,0,FXEmpire 網址標題同,https://www.fxempire.com/forecasts/article/us-pce-inflation-rises-3-8-as-consumer-spending-picks-up-in-november-1654685
+12-24N3b,核心 PCE 年增 3.4%、2023 年來高點,對,,0,TheStreet 標題「highest since 2023」；3.4% 兩份引用一致但未開原文,https://pro.thestreet.com/market-commentary/core-pce-inflation-climbs-to-highest-since-2023-as-real-spending-slips
+12-24N4a,道瓊 +0.65%、那指 +1.1%、輝達 +4.4%、週四提早收盤,對,,0,與晨報、收盤值換算一致（未開原文）,https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html
+12-19A2a,台股記憶體、PCB 族群跌停潮、漲幅回吐近 9 成,對,,0,口袋證券：漲逾千點後回吐 85%,https://www.pocket.tw/school/articles/article-mxsnqvlx/
+12-12A2a,美眾院通過伊朗戰爭權決議,對,,0,半島、NPR 等,https://aljazeera.com/news/2026/12/11/us-house-votes-again-to-end-war-on-iran-with-support-of-four-republicans
+12-16A3a,威廉斯稱明年可能再緊縮,對,,0,多家標題,https://srnnews.com/feds-williams-says-some-further-policy-tightening-likely-in-2027/
+12-15X-sox,費半 12/14 跌 3.07%、台積電 ADR 跌 2.35%,對,,0,自由財經標題同,https://ec.ltn.com.tw/article/breakingnews/5672827
+12-12X-sox,費半 12/11 漲 4.24%、ADR 漲 2.07%,對,,0,自由財經標題同,https://ec.ltn.com.tw/article/breakingnews/5670520
+12-22X-twd,新台幣 12/21 收 33.032,對,,0,中央社標題同,https://www.cna.com.tw/news/afe/202612210227.aspx
+12-16X-twd,新台幣 12/15 收 33.118,對,,0,中央社標題同,https://cna.com.tw/news/afe/202612150264.aspx
+12-18A3a,費半前夜飆 8.65%,對,,0,"10,180.2÷9,369.93＝+8.65%（工商、自由財經收盤換算）",https://www.ctee.com.tw/news/20261219700247-430702
+12-18X-ndx,那斯達克 12/17 漲 4.14%,對,,0,標題同,https://news.mtn.co.kr/article/2026121806492488758
+12-18T4a,Darden、嘉年華 12/18 財報,對,,0,標題同,https://ctol.digital/news/consumer-earnings-carnival-darden-nike-beyond-meat-gucci-december-2026/
+12-20T2a,12/21 高鐵寒假少年優惠開賣,對,,0,中央社標題同,https://cna.com.tw/news/ahel/202612180107.aspx
+12-12X-twd,新台幣 12/11 收 33.096,查不到,,0,新頭殼盤中 33.116；收盤標題未找到,https://newtalk.tw/news/view/2026-12-11/1076560
+12-10N3a,標普跌 1%、那指跌 1.5%（12/7）,對,,0,−1.02%、−1.49%（獨立收盤）,https://www.nationthailand.com/
+12-10N3b,VIX 升至 23 以上,查不到,,0,引用頁擋爬、搜尋未確認,https://aa.com.tr/en/economy/us-stocks-close-lower-on-tesla-spacex-fallout-nvidia-delay/4151203
+12-10MKTa,盤中一度大漲 967 點、外資續賣 83 億,查不到,,0,967 點未確認；83 億正確,https://fnc.ebc.net.tw/fncnews/stock/224522
+12-10N4c,櫃買漲 2.69%,查不到,,0,引用頁打不開,https://fnc.ebc.net.tw/fncnews/stock/224522
+12-10C1802,00981A、00403A「今日獲外資買超居前」,查不到,,0,搜尋未能確認,
+12-17E1a,力積電 83.11 億、月增 3.53%、年增 103.11%、前 11 月 685.44 億年增 61.43%,對,,0,原文相同,https://news.cnyes.com/news/id/6688514
+12-17E1b,代工價格調漲與記憶體需求為主要推力,來源不支持（內容為真）,來源不支持,1,引用的營收速報沒有原因說明；經濟日報有,https://money.udn.com/money/story/5710/9932629
+12-21E3a,台玻 56.83 億創新高、月增 2.1%、年增 57.6%,對,,0,原文相同,https://news.cnyes.com/news/id/6687914
+12-21E3b,法說會指出高階玻纖布供不應求、中國平板玻璃仍虧損,來源不支持（真偽未明）,來源不支持,2,引用的鉅亨午盤文章沒有提到法說會或中國平板玻璃虧損,https://news.cnyes.com/news/id/6687914
+12-22E2a,力積電 83.11 億、連 3 月、685.44 億年增 61.43%、Q4 代工價續升、2027 再調 10–20%,對,,0,原文相同,https://money.udn.com/money/story/5710/9932629
+12-10A1a,胡塞飛彈擊中王國塔、LNG 船再遇襲,對,,0,同頭條,https://www.odt.co.nz/news/world/13-injured-in-attack-on-saudi-kingdom-tower-ewtbss23
+12-10A2a,輝達 10-Q 延長期限台北 06:30、出刊時未見申報,查不到,,0,當天稍晚已申報（SiliconANGLE 12/9）；期限時刻未確認,https://siliconangle.com/2026/12/09/nvidias-delayed-10-q-probes-potential-fines-jensen-huangs-pay-cut/
+12-10T2a,21:30 美國 11 月 CPI,對,,0,12/10 公布,https://www.tradingkey.com/analysis/stocks/us-stocks/262344655-us-stock-dow-plunges-1500-points-nvidia-cpi-fed-rate-hike-tradingkey
+12-10T3a,黃仁勳出席眾院情報委員會閉門聽證,對,,0,隔天頭條與報導一致,https://technews.tw/2026/12/10/nvidia-earnings-risks-jensen-huang-pay-cut-export-probe/
+12-10T4a,上市櫃 11 月營收申報截止,對,,0,每月 10 日,
+12-11A2a,CPI 年增 3.7%、續升息預期升溫,對,,0,1 月升息機率由 67% 升至 80%,https://www.tradingkey.com/analysis/stocks/us-stocks/262344655-us-stock-dow-plunges-1500-points-nvidia-cpi-fed-rate-hike-tradingkey
+12-11A2b,10 年債殖利率一度升至 4.99%,查不到,,0,搜尋未能確認,
+12-11T1a,台股開收盤時間、美股重挫後首個交易日,對,,0,行事曆,
+12-11T3a,北部低溫 17–19 度,查不到,,0,天氣預報未回查,
+12-12T1a,12/14 09:00 開盤,對,,0,行事曆,
+12-12T2a,北部 17–25 度、週日鋒面,查不到,,0,天氣預報未回查,
+12-12T3a,週日中油公布下週油價,對,,0,例行,https://cna.com.tw/news/afe/202612190152.aspx
+12-13A2a,油價跌至 8 月來低點、中油凍漲,對,,0,同頭條,https://financefeeds.com/oil-price-today-brent-84-77-saturday-week-ahead-after-6-percent-drop-lowest-since-august-bull-90-bear-79/
+12-13T1a,週日休市、12/14 開盤,對,,0,行事曆,
+12-13T2a,中南部上看 30 度,查不到,,0,天氣預報未回查,
+12-13T3a,中油 12/14 起不調整（95 無鉛 32.7 元）,對,,0,連續凍漲；單價未回查,https://ec.ltn.com.tw/article/breakingnews/5677979
+12-13T4a,雙子座流星雨 12/14–15 極大,對,,0,每年固定時段,
+12-14A1a,川習晚宴台北 12/16 上午、休戰 1/10 到期,對,,0,SCMP、Bloomberg,https://news.bgov.com/international-trade/bessent-says-us-china-agreed-to-extend-trade-truce-to-jan-10
+12-14A2a,學者看升息半碼機率高、歐央預料升 1 碼,對,,0,中央社；歐央如期升 1 碼,https://cna.com.tw/news/afe/202612130032.aspx
+12-14T1a,開盤、G20 登場,對,,0,行事曆,
+12-14T3a,北部約 17–20 度,查不到,,0,天氣預報未回查,
+12-14T4a,流星雨極大期,對,,0,每年固定時段,
+12-15A2a,12/17 台歐英、12/18 日銀決策,對,,0,後續報導證實,https://ec.ltn.com.tw/article/breakingnews/5676300
+12-15A3a,參議員要求撤銷輝達對中、東南亞許可,對,,0,首爾經濟日報,https://en.sedaily.com/world/2026/12/15/chip-index-tumbles-3-percent-as-nvidia-market-cap-slips
+12-15A3b,盧特尼克 12/17 參院作證,對,,0,多家,https://singjupost.com/full-transcript-of-howard-lutnicks-testimony-at-senate-hearing-dec-17-2026/
+12-15T1a,開盤,對,,0,行事曆,
+12-15T2a,21:30 美國 11 月 PPI,對,,0,12/15 公布,https://www.kucoin.com/news/flash/us-stocks-drop-on-strong-core-ppi-and-rate-hike-fears-oracle-surges-10
+12-15T3a,Fed 副主席鮑曼參院作證,對,,0,Fed 網站 12/15 證詞,https://www.federalreserve.gov/newsevents/testimony/bowman20261215a.htm
+12-15T4a,G20 第二天、川習晚宴,對,,0,SCMP,https://www.scmp.com/news/china/diplomacy/article/3378280/g20-summit-day-2-highlights-xi-trump-dinner-doral-declaration-minus-brazil-and-more
+12-16A1a,"跌 926 點失守 37,000、投信賣超 214 億、道瓊跌 786 點連 5 跌",對,,0,原文相同,https://vocus.cc/article/6b210d7efd897800013da3e9
+12-16A2a,輝達暫停 4 款晶片、股價跌 3.6%,對,,0,−3.56%,https://www.ctee.com.tw/news/20261216700596-430702
+12-16T1a,開盤、川習晚宴,對,,0,行事曆,
+12-16T3a,15:00 英國 CPI、21:30 零售銷售、22:45 PMI,對,,0,例行公布時刻換算,
+12-17A1a,油輪遇襲、Brent 漲 3.6% 至 86.18,對,,0,3.62%,https://www.nationthailand.com/news/world/40074723
+12-17A1b,革命衛隊宣稱荷莫茲進入「新管理階段」,查不到,,0,搜尋未能確認,
+12-17T2a,英國 20:00、歐洲 21:15 決策,對,,0,例行時刻換算,
+12-17T4a,美光、Nike 財報 12/17 盤後,對,,0,Gotrade；ctol,https://www.heygotrade.com/en/news/micron-earnings-q1-revenue-guidance-nvidia-10-q/
+12-18A2a,央行升息半碼、外資賣超 96 億,對,,0,96.22 億,https://www.storm.mg/article/11191939
+12-18A2b,升至 2.125%、新台幣 33.12 逾 3 週新低,查不到,,0,12/15 收 33.118 是「逾半個月新低」；3 週說法未確認,https://cna.com.tw/news/afe/202612150264.aspx
+12-18T1a,日銀決策預期升至 1.5%,對,,0,如期,https://finance.technews.tw/2026/12/18/boj-raises-rate-1-5-percent-31-year-high/
+12-18T3a,密大消費者信心,對,,0,例行,
+12-19A1a,日銀 1.5%、31 年新高,對,,0,同頭條,https://finance.technews.tw/2026/12/18/boj-raises-rate-1-5-percent-31-year-high/
+12-19A1b,10 年債殖利率 4.98%,查不到,,0,搜尋未能確認,
+12-19A3a,Brent 本週漲 6.18% 回到 90 美元,對,,0,獨立收盤 84.77→90.02,https://nationthailand.com/news/world/40074805
+12-19T1a,冷氣團南下、12/21 清晨北部探 10 度,對,,0,TVBS：10 縣市低溫特報探 10 度,https://news.tvbs.com.tw/life/4068142
+12-19T3a,高鐵優惠 12/21 開賣、台股開盤,對,,0,中央社,https://cna.com.tw/news/ahel/202612180107.aspx
+12-20A1a,黑海 3 商船、12/24 停火受考驗,對,,0,同頭條,https://scmp.com/news/world/europe/article/3378728/romania-accuses-russia-over-black-sea-drone-attacks-3-ships
+12-20A2a,荷莫茲逾 200 起,對,,0,同頭條,https://www.omanobserver.om/ampArticle/1201358
+12-20A3a,美方研議對古巴軍事選項,對,,0,CBS、福斯,https://www.cbsnews.com/news/cuba-military-options-pentagon/
+12-20T1a,中部以北低溫 11–13 度,查不到,,0,實際為探 10 度；預報值不判錯,https://news.tvbs.com.tw/life/4068142
+12-20T4a,12/22 公布 11 月外銷訂單,對,,0,中央社 12/22,https://www.cna.com.tw/news/afe/202612220183.aspx
+12-21A1a,參院通過、眾院 21 日表決,對,,0,同頭條,https://money.udn.com/money/story/5599/9952288
+12-21T1a,開盤、LPR、眾院表決、外銷訂單,對,,0,後續報導證實,https://www.cna.com.tw/news/afe/202612220183.aspx
+12-22A2a,伊朗擴大攻擊油輪、青年運動（胡塞）襲沙國設施,對,,0,塔斯、AA；同一組織 12/10 寫「胡塞」、12/22 寫「青年運動」，用語不一致,https://aa.com.tr/en/middle-east/houthis-claim-3-attacks-on-saudi-arabia-amid-escalation/4167493
+12-22A2b,Brent 守在 90 美元上方,對,,0,90.61,https://nationthailand.com/news/world/40074861
+12-22T1a,距 4 萬點約 480 點,對,,0,479 點,
+12-22T2a,外銷訂單公布、消費者信心、艾森科特訪美,對,,0,後續報導證實,https://www.cna.com.tw/news/afe/202612220183.aspx
+12-23A3a,商務部揚言反制、休戰 1/10 到期,對,,0,中央社,https://www.cna.com.tw/news/acn/202612220134.aspx
+12-23T1a,前一日跌破月線、財委會審國安基金、PCE 與 GDP,對,,0,後續報導證實,https://money.udn.com/money/story/5607/9955424
+12-24A1a,警示重複「1/1 前簽署或否決」,錯,過度推論,3,同 12-24M3b,https://www.techtimes.com/articles/332842/20261222/chip-export-bill-passed-331-0-can-die-unsigned-if-donald-trump-gets-it-after-tuesday.htm
+12-24T1a,開休市日、美股提前收盤、冷氣團、縣市長就職,對,,0,行事曆、氣象報導,https://www.cna.com.tw/news/ahel/202612210009.aspx
+12-24T2a,18:00 起國 5 南向車潮,查不到,,0,搜尋未能確認,
+12-22C-etf1,00981A「跌 3.4%」,錯,數字錯,2,data.json 漏了 12/21 那天；實際 −5.25%,
+12-22C-etf2,00981A 5 日線 20.29,錯,數字錯,1,實際 20.67,
+12-22C-etf3,00403A 5 日線 7.58,錯,數字錯,1,實際 7.71,
+12-22C-etf4,0056 月線 46.6,錯,數字錯,1,實際 46.35,
+12-22C-etf5,006208 月線 206.9,錯,數字錯,1,實際 206.59,
+12-22C-etf6,0050 月線 91.9,錯,數字錯,1,實際 91.80,
+12-22C-etf7,009816 月線 13.53,錯,數字錯,1,實際 13.50,
+12-24R2a,台積電「今日量僅約 5 日均量的一半」,錯,數字錯,1,量比 0.46 是對 20 日均量；定義寫錯,
