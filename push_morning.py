@@ -32,7 +32,7 @@ def threshold_alerts(d, prev, cfg):
     twd, was = mk.get("twd", {}).get("close"), pm.get("twd", {}).get("close")
     if twd is not None and twd >= M["twd_weak_level"] and (was is None or was < M["twd_weak_level"]):
         yellow.append(f"新台幣 {twd:.3f}，弱於 {M['twd_weak_level']}")
-    return red, yellow, green
+    return red, yellow, ["、".join(green)] if green else []      # 上漲合成一行，不擠掉要留意的
 
 
 def message(d, prev, cfg):
@@ -76,6 +76,12 @@ def main():
         text = f"World晨報｜{today}\n今天的晨報沒有通過發布前檢查，先不推內容。"
     else:
         text = message(d, older("morning.json", lambda x: x.get("date") >= d["date"]), cfg)
+    try:   # 昨晚的晚報沒推出去：早上補一句，不在半夜吵家人
+        asof = json.load(open("data.json", encoding="utf-8")).get("asOf", "")
+        if state.get("evening") and state["evening"] < asof < today:
+            text += f"\n\n昨晚的戰情室沒有準時更新，{asof[5:].replace('-', '/')} 收盤資料已補上網頁。"
+    except Exception as e:  # noqa: BLE001
+        print("讀不到 data.json：", repr(e)[:80])
     print(text)
     if dry:
         return
