@@ -6,21 +6,23 @@ on:
   workflow_dispatch:        # 手動執行：預設只做連線檢查，不發訊息
     inputs:
       mode:
-        description: "check＝只檢查連線與額度；send＝補推今天的晨報"
+        description: "check＝只檢查連線與額度；send＝補推今天的晨報；none＝今天沒有晨報時說一聲"
         type: choice
-        options: [check, send]
+        options: [check, send, none]
         default: check
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: morning-push
   cancel-in-progress: false
 jobs:
   push:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 60       # 要讀前一期 morning.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -29,8 +31,25 @@ jobs:
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
         run: python check_line.py
+      - name: 發布前關卡（另外抓一份收盤核對；抓不到就只做文字檢查）
+        if: github.event_name == 'push' || inputs.mode == 'send'
+        run: |
+          pip install -q yfinance pandas && timeout 120 python market_truth.py || echo "::warning::抓不到核對用的收盤"
+          python gate.py morning --fix
       - name: LINE 晨報廣播
         if: github.event_name == 'push' || inputs.mode == 'send'
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
         run: python push_morning.py
+      - name: 今天沒有晨報
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'none'
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+        run: python push_morning.py --none "今早沒有準時完成，明天照常"
+      - name: 記下已推播
+        run: |
+          [ -f push_state.json ] || exit 0
+          git config user.name "daily-bot"; git config user.email "daily-bot@users.noreply.github.com"
+          git add push_state.json; git diff --cached --quiet && exit 0
+          git commit -qm "push state"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

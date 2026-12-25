@@ -8,7 +8,10 @@
 
 - 警示門檻都在 `alerts.json`，改數字即可。
 - 試跑不推播：`python push_line.py --dry-run`、`python push_morning.py --dry-run`。
-- 晨報推播前會查本月剩餘額度，低於 `quota.reserve_for_evening` 就不推，額度留給晚間。
+- 額度：晨報發送前先替本月剩下的每一次晚報留足，不夠就停發晨報，並在晚報說明。`quota.morning_weekend` 改 `false`，週末就不推晨報。
+- 燈號：🔴 變糟且幅度大、🟡 要留意、🟢 好轉。同一天只推一次（`push_state.json`），14:30–23:00 以外不推晚報。
+- 發布前關卡 `gate.py`：對不上的數字、舊聞、推算當事實、疑似持股資訊會被拿掉。`python gate.py evening`、`python gate.py morning` 可先試跑。歷史重播：`python audit/replay.py`。
+- 測試：`python test/test_ops.py`。
 
 ### morning.json 格式
 ```json

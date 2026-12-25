@@ -351,6 +351,10 @@ def fetch_code(code, prev_item, tpex, want_eps):
             else:
                 log("warn", f"{what}：Yahoo 失敗，改用證交所歷史資料")
                 series, src = off, ["證交所"]
+    # 個股不能比大盤新：收盤後不久執行時，個股已有今天的價、大盤還沒有，會配成「昨天的大盤＋今天的個股」
+    if MKT_DAYS and series and series[-1][0] > MKT_DAYS[-1]:
+        log("info", f"{what}：大盤資料日是 {MKT_DAYS[-1]}，先不採用個股 {series[-1][0]} 的價格")
+        series = [x for x in series if x[0] <= MKT_DAYS[-1]]
     if not series:
         log("error", f"{what}：所有來源都抓不到，沿用上一筆資料")
         return stale(prev_item)
@@ -506,6 +510,29 @@ def add_scores(stocks, prev, day):
     return cache
 
 
+def keep_previous(prev, as_of, today, event):
+    """遲到的排程、休市日的定時觸發：資料日沒有變，手上那份又是當天收盤後抓的，就不要覆寫。
+    GitHub 排程常晚 5–22 小時才跑，曾把正確的「今日收盤資料」改成「非今日」，還清掉全部量比。
+    推送 run-now.txt 或手動勾選 force 時才強制重抓。"""
+    return event != "push" and prev.get("status") == "close" and prev.get("asOf") == str(as_of) and as_of != today
+
+
+def fix_gaps(stocks, prev, days):
+    """用前一個交易日的收盤回推今天的漲跌幅。接不起來代表來源少一天，漲跌幅改用回推值，五日與均線先不顯示。"""
+    if len(days) < 2 or prev.get("asOf") != str(days[-2]):
+        return
+    for c, d in stocks.items():
+        q = (prev.get("stocks") or {}).get(c) or {}
+        if d.get("stale") or q.get("stale") or not q.get("price") or d.get("chg") is None:
+            continue
+        real = (d["price"] / q["price"] - 1) * 100
+        if abs(real) <= 11 and abs(real - d["chg"]) > 0.06:
+            log("error", f"{c}：漲跌幅 {d['chg']}% 和前一日收盤接不起來，改用 {real:.2f}%，五日與均線先不顯示")
+            d["chg"], d["gap"] = rd(real), True
+            for k in ("ret5", "ma5", "ma20", "ma60", "volr"):
+                d[k] = None
+
+
 def main():
     try:
         prev = json.load(open("data.json", encoding="utf-8"))
@@ -514,6 +541,10 @@ def main():
     prev_stocks = prev.get("stocks", {})
 
     market = fetch_market(prev)
+    if market.get("date") and not market.get("stale") and keep_previous(
+            prev, dt.date.fromisoformat(market["date"]), TODAY, os.environ.get("EVENT", "push")):
+        print("資料日沒有變，保留", prev["asOf"], "收盤後那份，不覆寫")
+        return
     tpex = tpex_today()
     hold, hsrc = holding_codes()
     codes = list(dict.fromkeys(WATCH + list(hold)))
@@ -535,7 +566,8 @@ def main():
     elif as_of == TODAY:
         status, text = "intraday", "盤中，非收盤價"
     else:
-        status, text = "prev", "非今日資料（休市或官方尚未公布）"
+        status, text = "prev", f"最近交易日收盤 {as_of:%m/%d}（今天休市或官方尚未公布）" if as_of else "資料日不明"
+    fix_gaps(stocks, prev, MKT_DAYS)
     old = [c for c, d in stocks.items() if d.get("stale") or (as_of and d.get("date") and d["date"] < str(as_of))]
     if old:
         log("warn", f"以下代碼不是最新收盤：{', '.join(old)}")
