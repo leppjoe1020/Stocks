@@ -1,0 +1,16 @@
+retry 0 https://mopsov.twse.com.tw/mops/web/ajax_t108sb27 <HTTPError 502: 'Bad Gateway'>
+::warning::沒有近期收盤快取，這次不更新填息天數 FileNotFoundError(2, 'No such file or directory')
+ok 2198 檔 20915 筆 未除息 22 對帳 2004 筆，不同 0
+
+real	1m26.659s
+user	0m0.735s
+sys	0m0.084s
+exit 0
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.065s
+
+OK
+除息提醒略過： JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')
+除息提醒略過： FileNotFoundError(2, 'No such file or directory')
+ls: cannot access '.market-cache': No such file or directory
