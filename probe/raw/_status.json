@@ -1,0 +1,392 @@
+{
+ "law_nhi": [
+  200,
+  119920,
+  "text/html; charset=utf-8"
+ ],
+ "law_nhi_supp": [
+  200,
+  49080,
+  "text/html; charset=utf-8"
+ ],
+ "law_tax15": [
+  200,
+  48425,
+  "text/html; charset=utf-8"
+ ],
+ "law_x": [
+  200,
+  43901,
+  "text/html; charset=utf-8"
+ ],
+ "nhi_map": [
+  "ERR",
+  "<HTTPError 403: 'Forbidden'>"
+ ],
+ "nhi_a": [
+  "ERR",
+  "<HTTPError 403: 'Forbidden'>"
+ ],
+ "hol_116": [
+  200,
+  3463,
+  "application/json;charset=UTF-8"
+ ],
+ "hol_115": [
+  200,
+  3463,
+  "application/json;charset=UTF-8"
+ ],
+ "tsmc_div": [
+  "ERR",
+  "<HTTPError 403: 'Forbidden'>"
+ ],
+ "yuanta_0050": [
+  "ERR",
+  "<HTTPError 404: 'Not Found'>"
+ ],
+ "fubon_006208": [
+  200,
+  346,
+  "text/html"
+ ],
+ "etfdiv": [
+  200,
+  2323851,
+  "application/json;charset=UTF-8"
+ ],
+ "twt48u": [
+  200,
+  6260,
+  "application/json;charset=UTF-8"
+ ],
+ "t187ap45": [
+  200,
+  2583995,
+  "application/json"
+ ],
+ "t187ap39_O": [
+  200,
+  5126249,
+  "application/json"
+ ],
+ "tpex_pre": [
+  "ERR",
+  "<HTTPError 525: '<none>'>"
+ ],
+ "tpex_pre2": [
+  200,
+  6379,
+  "application/json;charset=UTF-8"
+ ],
+ "tpex_prepost": [
+  200,
+  12261,
+  "application/json"
+ ],
+ "split": [
+  200,
+  1890,
+  "application/json;charset=UTF-8"
+ ],
+ "par": [
+  200,
+  1485,
+  "application/json;charset=UTF-8"
+ ],
+ "reduction": [
+  200,
+  45828,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2026": [
+  200,
+  296173,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2026": [
+  200,
+  277931,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2025": [
+  200,
+  267698,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2025": [
+  200,
+  254323,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2024": [
+  200,
+  234970,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2024": [
+  200,
+  216061,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2023": [
+  200,
+  214658,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2023": [
+  200,
+  206093,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2022": [
+  200,
+  202115,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2022": [
+  200,
+  202061,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2021": [
+  200,
+  191532,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2021": [
+  200,
+  196417,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2020": [
+  200,
+  174294,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2020": [
+  200,
+  190571,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2019": [
+  200,
+  172570,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2019": [
+  200,
+  220952,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2018": [
+  200,
+  162105,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2018": [
+  200,
+  165856,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2017": [
+  200,
+  154193,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2017": [
+  200,
+  96568,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2016": [
+  200,
+  144938,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2016": [
+  200,
+  91948,
+  "application/json;charset=UTF-8"
+ ],
+ "mops_sii_116": [
+  200,
+  2617,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_otc_116": [
+  200,
+  2617,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_sii_115": [
+  200,
+  634428,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_otc_115": [
+  200,
+  465981,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_sii_114": [
+  200,
+  631914,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_otc_114": [
+  200,
+  484020,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_sii_113": [
+  200,
+  616866,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_otc_113": [
+  200,
+  474387,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_sii_112": [
+  200,
+  620313,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_otc_112": [
+  200,
+  461191,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_sii_111": [
+  200,
+  602149,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_otc_111": [
+  200,
+  438917,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_sii_110": [
+  200,
+  577475,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_otc_110": [
+  200,
+  409107,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_sii_109": [
+  200,
+  532828,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_otc_109": [
+  200,
+  382420,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_sii_108": [
+  200,
+  527835,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_otc_108": [
+  200,
+  374866,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_sii_107": [
+  200,
+  472640,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_otc_107": [
+  200,
+  320886,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_sii_106": [
+  200,
+  450476,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_otc_106": [
+  200,
+  312372,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_sii_105": [
+  200,
+  429253,
+  "text/html; charset=UTF-8"
+ ],
+ "mops_otc_105": [
+  200,
+  299342,
+  "text/html; charset=UTF-8"
+ ],
+ "y_6770": [
+  200,
+  340529,
+  "text/html; charset=utf-8"
+ ],
+ "y_2303": [
+  200,
+  385621,
+  "text/html; charset=utf-8"
+ ],
+ "y_2344": [
+  200,
+  385836,
+  "text/html; charset=utf-8"
+ ],
+ "y_1711": [
+  200,
+  382832,
+  "text/html; charset=utf-8"
+ ],
+ "y_6155": [
+  200,
+  371456,
+  "text/html; charset=utf-8"
+ ],
+ "y_1503": [
+  200,
+  386841,
+  "text/html; charset=utf-8"
+ ],
+ "y_1802": [
+  200,
+  381926,
+  "text/html; charset=utf-8"
+ ],
+ "y_3037": [
+  200,
+  382075,
+  "text/html; charset=utf-8"
+ ],
+ "y_2412": [
+  200,
+  372382,
+  "text/html; charset=utf-8"
+ ],
+ "y_2454": [
+  200,
+  389370,
+  "text/html; charset=utf-8"
+ ],
+ "y_00679B": [
+  200,
+  384282,
+  "text/html; charset=utf-8"
+ ],
+ "y_6488": [
+  200,
+  362365,
+  "text/html; charset=utf-8"
+ ]
+}
