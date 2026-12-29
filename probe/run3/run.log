@@ -1,0 +1,249 @@
+ok 2196 檔 20893 筆，未除息 22 ，對帳 2012 筆，不同 0 ，失敗來源 []
+
+real	1m25.823s
+user	0m1.119s
+sys	0m0.138s
+今晚已經更新過，不重抓
+.........................除息提醒略過： JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')
+除息提醒略過： FileNotFoundError(2, 'No such file or directory')
+ok 3 檔 4 筆，未除息 1 ，對帳 1 筆，不同 0 ，失敗來源 []
+ok 3 檔 4 筆，未除息 1 ，對帳 1 筆，不同 0 ，失敗來源 []
+今晚已經更新過，不重抓
+沒有變化，不寫檔 3 檔 4 筆，未除息 1 ，對帳 1 筆，不同 0 ，失敗來源 []
+ok 3 檔 4 筆，未除息 1 ，對帳 1 筆，不同 0 ，失敗來源 []
+::warning::股利來源 mops 失敗，沿用 2026-12-28T20:45+08:00：ValueError('抓不到')
+ok 3 檔 4 筆，未除息 1 ，對帳 0 筆，不同 0 ，失敗來源 ['mops']
+::warning::股利來源 twse 失敗，沿用 2026-12-29T20:45+08:00：ValueError('抓不到')
+::warning::股利來源 tpex 失敗，沿用 2026-12-29T20:45+08:00：ValueError('抓不到')
+::warning::股利來源 mops 失敗，沿用 2026-12-28T20:45+08:00：ValueError('抓不到')
+::warning::股利來源 etf 失敗，沿用 2026-12-29T20:45+08:00：ValueError('抓不到')
+::warning::股利來源 pre_o 失敗，沿用 2026-12-29T20:45+08:00：ValueError('抓不到')
+::warning::股利來源 pre 失敗，沿用 2026-12-29T20:45+08:00：ValueError('抓不到')
+::warning::股利來源 plan 失敗，沿用 2026-12-29T20:45+08:00：ValueError('抓不到')
+::warning::股利來源 split 失敗，沿用 2026-12-29T20:45+08:00：ValueError('抓不到')
+::warning::股利來源 par 失敗，沿用 2026-12-29T20:45+08:00：ValueError('抓不到')
+::warning::股利來源 reduce 失敗，沿用 2026-12-29T20:45+08:00：ValueError('抓不到')
+::warning::股利來源 holiday 失敗，沿用 2026-12-29T20:45+08:00：ValueError('抓不到')
+...
+----------------------------------------------------------------------
+Ran 28 tests in 0.085s
+
+OK
+::warning::股利來源全部失敗，保留舊檔（網頁超過 5 天沒更新會自己提醒）
+ok 3 檔 7 筆，未除息 1 ，對帳 1 筆，不同 0 ，失敗來源 []
+::warning::沒有近期收盤快取，這次不更新填息天數 FileNotFoundError(2, 'No such file or directory')
+ok 3 檔 4 筆，未除息 1 ，對帳 1 筆，不同 0 ，失敗來源 []
+EEEEEEE.[info] 2330：Yahoo 缺 1 天（2026-12-16～2026-12-16），以官方收盤補上
+[info] 2330：大盤資料日是 2026-12-15，先不採用個股 2026-12-16 的價格
+.EEE.EEEE.......
+======================================================================
+ERROR: test_fix (__main__.Gap.test_fix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 72, in test_fix
+    prev, d = at("data.json", "6cebd65"), at("data.json", "0ffaff6")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 24, in at
+    return json.loads(subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '6cebd65:data.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_no_false_alarm_on_good_days (__main__.Gap.test_no_false_alarm_on_good_days)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 84, in test_no_false_alarm_on_good_days
+    self.assertEqual(gate.check_data(at("data.json", b), at("data.json", a)).blocks(), [], b)
+                                     ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 24, in at
+    return json.loads(subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '6193e54:data.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_bad_day_still_red (__main__.Lamp.test_bad_day_still_red)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 102, in test_bad_day_still_red
+    t = push_line.message(at("data.json", "7a6a8df"), at("data.json", "6193e54"), CFG)   # 12/11 重挫
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 24, in at
+    return json.loads(subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '7a6a8df:data.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_good_day_has_no_red (__main__.Lamp.test_good_day_has_no_red)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 91, in test_good_day_has_no_red
+    t = push_line.message(at("data.json", "285a8be"), at("data.json", "9007357"), CFG)   # 12/17 大漲 3.8%
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 24, in at
+    return json.loads(subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '285a8be:data.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_names (__main__.Lamp.test_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 97, in test_names
+    t = push_line.message(at("data.json", "6cebd65"), at("data.json", "ac44c76"), CFG)   # 12/21
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 24, in at
+    return json.loads(subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '6cebd65:data.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_history_mix_is_caught (__main__.Late.test_history_mix_is_caught)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 58, in test_history_mix_is_caught
+    mixed = at("data.json", "7a34eac")     # 12/16 14:09：大盤 12/15、個股 12/16
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 24, in at
+    return json.loads(subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '7a34eac:data.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_late_run_keeps_close (__main__.Late.test_late_run_keeps_close)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 35, in test_late_run_keeps_close
+    prev = at("data.json", "6e0cc2d")      # 12/23 20:41 的正確資料
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 24, in at
+    return json.loads(subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '6e0cc2d:data.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_new_year (__main__.MonthEnd.test_new_year)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 238, in test_new_year
+    mo = at("morning.json", "0415039")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 24, in at
+    return json.loads(subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '0415039:morning.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_paper_moves_to_new_contract (__main__.MonthEnd.test_paper_moves_to_new_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 250, in test_paper_moves_to_new_contract
+    mo = at("morning.json", c)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 24, in at
+    return json.loads(subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '0415039:morning.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_right_numbers_are_left_alone (__main__.MonthEnd.test_right_numbers_are_left_alone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 213, in test_right_numbers_are_left_alone
+    mo = at("morning.json", c)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 24, in at
+    return json.loads(subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '2f32adf:morning.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_wrong_numbers_still_caught (__main__.MonthEnd.test_wrong_numbers_still_caught)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 222, in test_wrong_numbers_still_caught
+    mo = at("morning.json", c)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 24, in at
+    return json.loads(subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '0415039:morning.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_gate_and_fill (__main__.Morning.test_gate_and_fill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 123, in test_gate_and_fill
+    x = self.m("18")
+        ^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 111, in m
+    return at("morning.json", self.M[d])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 24, in at
+    return json.loads(subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '2f90fe5:morning.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_missing_source_keeps_going (__main__.Morning.test_missing_source_keeps_going)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 135, in test_missing_source_keeps_going
+    self.assertEqual(gate.fill(self.m("24"), None)[1], [])          # 核對來源掛掉：原樣放行，不影響文字檢查
+                               ^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 111, in m
+    return at("morning.json", self.M[d])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 24, in at
+    return json.loads(subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '4e95a89:morning.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_weekend_no_repeat (__main__.Morning.test_weekend_no_repeat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 114, in test_weekend_no_repeat
+    self.assertIn("🟢 費半 +4.24%", push_morning.message(self.m("12"), self.m("11"), CFG))
+                                                         ^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 111, in m
+    return at("morning.json", self.M[d])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Stocks/Stocks/test/test_ops.py", line 24, in at
+    return json.loads(subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '30dc6be:morning.json']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.346s
+
+FAILED (errors=14)
+div ok
+core ok
