@@ -1,13 +1,10 @@
-retry 0 https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap39_O <HTTPError 525: '<none>'>
-retry 1 https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap39_O IncompleteRead(5519 bytes read)
-retry 0 https://www.tpex.org.tw/openapi/v1/tpex_exright_prepost <HTTPError 525: '<none>'>
-ok 2198 檔 20915 筆 未除息 22 對帳 2004 筆，不同 0
+ok 2196 檔 20893 筆，未除息 22 ，對帳 2012 筆，不同 0 ，失敗來源 []
 
-real	3m17.517s
-user	0m0.835s
-sys	0m0.103s
+real	1m42.236s
+user	0m0.811s
+sys	0m0.097s
 total 3424
 drwxr-xr-x 2 runner runner    4096 Dec 23 12:45 .
-drwxr-xr-x 9 runner runner    4096 Dec 29 01:39 ..
+drwxr-xr-x 9 runner runner    4096 Dec 29 02:53 ..
 -rw-r--r-- 1 runner runner 3494824 Dec 28 23:05 hist.json.gz
-三小時內才更新過，不重抓
+今晚已經更新過，不重抓
