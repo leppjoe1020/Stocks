@@ -1,0 +1,111 @@
+{
+ "etfdiv": [
+  200,
+  2323851,
+  "application/json;charset=UTF-8"
+ ],
+ "twt48u": [
+  200,
+  6260,
+  "application/json;charset=UTF-8"
+ ],
+ "t187ap45": [
+  200,
+  2583995,
+  "application/json"
+ ],
+ "t187ap39_O": [
+  200,
+  5126249,
+  "application/json"
+ ],
+ "tpex_pre": [
+  200,
+  11865,
+  "text/html"
+ ],
+ "tpex_pre2": [
+  "ERR",
+  "<HTTPError 525: '<none>'>"
+ ],
+ "tpex_prepost": [
+  200,
+  12261,
+  "application/json"
+ ],
+ "split": [
+  200,
+  1890,
+  "application/json;charset=UTF-8"
+ ],
+ "par": [
+  200,
+  1485,
+  "application/json;charset=UTF-8"
+ ],
+ "reduction": [
+  200,
+  45828,
+  "application/json;charset=UTF-8"
+ ],
+ "y_6770": [
+  200,
+  340232,
+  "text/html; charset=utf-8"
+ ],
+ "y_2303": [
+  200,
+  385316,
+  "text/html; charset=utf-8"
+ ],
+ "y_2344": [
+  200,
+  385508,
+  "text/html; charset=utf-8"
+ ],
+ "y_1711": [
+  200,
+  382537,
+  "text/html; charset=utf-8"
+ ],
+ "y_6155": [
+  200,
+  371150,
+  "text/html; charset=utf-8"
+ ],
+ "y_1503": [
+  200,
+  386576,
+  "text/html; charset=utf-8"
+ ],
+ "y_1802": [
+  200,
+  381632,
+  "text/html; charset=utf-8"
+ ],
+ "y_3037": [
+  200,
+  381783,
+  "text/html; charset=utf-8"
+ ],
+ "y_2412": [
+  200,
+  372114,
+  "text/html; charset=utf-8"
+ ],
+ "y_2454": [
+  200,
+  389091,
+  "text/html; charset=utf-8"
+ ],
+ "y_00679B": [
+  200,
+  383998,
+  "text/html; charset=utf-8"
+ ],
+ "y_6488": [
+  200,
+  362098,
+  "text/html; charset=utf-8"
+ ]
+}
