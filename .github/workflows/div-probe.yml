@@ -6,19 +6,26 @@ on:
 permissions:
   contents: write
 jobs:
-  probe:
+  dry:                     # 用正式的程式在分支上真的跑一次，結果只存在這個分支
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix: {task: [law2]}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with: {ref: dividends, path: app}
+      - uses: actions/checkout@v4
+        with: {ref: dividends-data, path: out}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: timeout 1200 python probe/raw.py ${{ matrix.task }} || true
-      - if: always()
-        run: |
-          git config user.name "div-bot"; git config user.email "daily-bot@users.noreply.github.com"
-          git add -A probe && git commit -qm "raw ${{ matrix.task }}" || exit 0
-          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 6 + 2)); done
+      - uses: actions/cache/restore@v4
+        with:
+          path: app/.market-cache
+          key: market-${{ github.run_id }}
+          restore-keys: market-
+      - run: |
+          cd app && cp dividends.json ../before.json && (time python dividends.py --force) 2>&1 | tee ../run.log; echo "exit ${PIPESTATUS[0]}" >> ../run.log
+          python test/test_div.py >> ../run.log 2>&1 || true
+          mkdir -p ../out/probe/run && cp ../run.log dividends.json dividends-hist.json ../out/probe/run/
+          ls -la .market-cache >> ../out/probe/run/run.log 2>&1 || true
+      - run: |
+          cd out && git config user.name "div-bot" && git config user.email "daily-bot@users.noreply.github.com"
+          git add -A probe && git commit -qm "dry run" && for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 4; done
