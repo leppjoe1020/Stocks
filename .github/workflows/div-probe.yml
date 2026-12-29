@@ -6,26 +6,26 @@ on:
 permissions:
   contents: write
 jobs:
-  dry:                     # 用正式的程式在分支上真的跑一次，結果只存在這個分支
+  dry:                     # 和正式 workflow 相同的步驟與路徑，結果只存在這個分支
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with: {ref: dividends, path: app}
-      - uses: actions/checkout@v4
-        with: {ref: dividends-data, path: out}
+        with: {ref: dividends}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - uses: actions/cache/restore@v4
         with:
-          path: app/.market-cache
+          path: .market-cache
           key: market-${{ github.run_id }}
           restore-keys: market-
       - run: |
-          cd app && cp dividends.json ../before.json && (time python dividends.py --force) 2>&1 | tee ../run.log; echo "exit ${PIPESTATUS[0]}" >> ../run.log
-          python test/test_div.py >> ../run.log 2>&1 || true
-          mkdir -p ../out/probe/run && cp ../run.log dividends.json dividends-hist.json ../out/probe/run/
-          ls -la .market-cache >> ../out/probe/run/run.log 2>&1 || true
+          (time python dividends.py --force) 2>&1 | tee run.log
+          ls -la .market-cache >> run.log 2>&1 || true
+          python dividends.py >> run.log 2>&1
+          mkdir -p /tmp/o && cp run.log dividends.json dividends-hist.json /tmp/o/
+      - uses: actions/checkout@v4
+        with: {ref: dividends-data}
       - run: |
-          cd out && git config user.name "div-bot" && git config user.email "daily-bot@users.noreply.github.com"
-          git add -A probe && git commit -qm "dry run" && for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 4; done
+          git config user.name "div-bot" && git config user.email "daily-bot@users.noreply.github.com"
+          mkdir -p probe/run2 && cp /tmp/o/* probe/run2/ && git add -A probe && git commit -qm "dry run 2" && for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 4; done
