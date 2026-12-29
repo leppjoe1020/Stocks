@@ -1,30 +1,52 @@
 {
-  "date": "2026-12-29",
+  "schema": 2,
+  "date": "2026-12-30",
   "url": "https://claude.ai/artifact/9pKvFhJpWjTqw6XqMpy6ke",
   "big3": [
-    {"tag": "政治", "title": "美軍空襲古巴哈瓦那，古巴宣布斷交、安理會今晚開會"},
-    {"tag": "商業", "title": "台股千點震盪收 37,870 點，美股三大指數小跌"},
-    {"tag": "焦點", "title": "晶片管制新法元旦自動生效，鎖死 Blackwell 輸中"}
+    {
+      "tag": "政治",
+      "title": "安理會為美軍空襲古巴開緊急會議，美方開出解除禁運條件",
+      "src": "https://news.ltn.com.tw/news/world/breakingnews/5687414",
+      "src_date": "2026-12-30",
+      "basis": "報導"
+    },
+    {
+      "tag": "商業",
+      "title": "台股不畏古巴局勢大漲 904 點，收 38,774 點",
+      "src": "https://www.cna.com.tw/news/afe/202612290171.aspx",
+      "src_date": "2026-12-29",
+      "basis": "報導"
+    },
+    {
+      "tag": "焦點",
+      "title": "晶片出口管制法 1 月初生效：中央社寫 1/2、自由時報寫 1/1",
+      "src": "https://www.cna.com.tw/news/afe/202612290033.aspx",
+      "src_date": "2026-12-29",
+      "basis": "報導"
+    }
   ],
   "markets": {
-    "twse": {"close": 37870.34, "chgPct": -0.45, "date": "12/28"},
-    "spx": {"close": 7418.97, "chgPct": -0.16, "date": "12/28"},
-    "ndx": {"close": 25090.63, "chgPct": -0.38, "date": "12/28"},
-    "dji": {"close": 50481.92, "chgPct": -0.11, "date": "12/28"},
-    "sox": {"close": 9825, "chgPct": 0.84, "date": "12/28"},
-    "tsm": {"close": 348.02, "chgPct": -0.03, "date": "12/28"},
-    "brent": {"close": 90.15, "chgPct": -0.72, "date": "12/28"},
-    "twd": {"close": 33.031, "date": "12/28"}
+    "twse": {
+      "close": 38774.44,
+      "chgPct": 2.39,
+      "date": "12/29"
+    },
+    "twd": {
+      "close": 33.025,
+      "date": "12/29"
+    }
   },
   "alerts": [
-    {"level": "red", "text": "美軍 12/28 空襲古巴哈瓦那，古巴宣布斷交，川普警告若報復將擴大攻擊；外交部古巴旅遊警示升紅色"},
-    {"level": "yellow", "text": "晶片出口管制新法將於 1 月初自動生效，中國揚言反制，傳考慮擴大稀土出口管制"},
-    {"level": "yellow", "text": "台股封關前僅剩三個交易日、外資休假量縮，消息面易放大波動"}
+    {
+      "level": "yellow",
+      "text": "元旦連假大陸冷氣團南下，1/2 至 1/4 台南以北、宜蘭低溫約 11–14 度",
+      "src": "https://news.ltn.com.tw/news/life/breakingnews/5687107",
+      "src_date": "2026-12-29",
+      "basis": "報導"
+    }
   ],
   "today": [
     "09:00 台股開盤（12/31 封關）",
-    "22:00 美國 10 月 Case-Shiller 房價指數",
-    "23:00 聯合國安理會古巴緊急會議",
-    "中部以北、東半部局部短暫雨，北台灣留意豪雨特報"
+    "今天各地低溫 16–20 度、高溫 24–28 度，元旦起轉冷"
   ]
 }
