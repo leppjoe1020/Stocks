@@ -121,6 +121,33 @@ label{font-size:13.5px;color:var(--muted);display:block}label input,label select
 .al{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:var(--goldbg);font-size:14.5px}
 .ph{padding:42px 10px;text-align:center;color:var(--muted)}
 
+/* 股利 */
+.dtop{background:var(--bg);padding:14px 0 18px}.dtop .seg{margin-bottom:12px}
+.dnx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:18px 32px;align-items:center}
+.dnx .k{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--muted)}
+.dnx .who{font-weight:700;font-size:18px;line-height:1.4}.dnx .big{margin:0 0 2px}.dnx p{margin:0;font-size:15px;line-height:1.55}
+.dnx .ds{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:6px;font-size:15px}.dnx .ds b{font-family:var(--fn);font-size:18px}
+.dnx .sec{border-left:1px solid var(--line);padding-left:28px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.two div>span:first-child{display:block;font-size:13.5px;color:var(--muted)}.two b{font:700 21px/1.35 var(--fn);font-variant-numeric:tabular-nums}
+.go{border:0;background:none;color:var(--c1);font-weight:700;cursor:pointer;min-height:44px;padding:0;font-size:15px;text-align:left}
+.sts{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.sts.sure{background:color-mix(in srgb,var(--c1) 15%,transparent);color:var(--c1)}.sts.est{background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.dl{margin-top:8px}.dl>div,.dl>details>summary{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:4px 14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
+.dl>div:last-child{border:0}.dl .d{font:700 17px/1.35 var(--fn)}.dl .d small{display:block;font:500 13px/1.4 var(--fb)}.dl .a{text-align:right;font:700 17px/1.35 var(--fn)}.dl .a small{display:block;font:500 13px/1.4 var(--fb)}
+.dl .d{grid-row:1/3}.dl p .sts{margin-right:4px}.dl p{grid-column:2/-1;margin:-2px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
+.cf{display:flex;gap:3px;align-items:flex-end;height:172px;margin-top:16px}
+.cf button{flex:1;border:0;background:none;padding:0;height:100%;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border-radius:8px 8px 6px 6px;color:var(--muted);font:600 12px/1 var(--fn)}
+.cf button>span{padding:8px 0 6px;border-radius:6px}.cf button[aria-pressed=true]>span{background:var(--soft);color:var(--ink);font-weight:800}
+.cf i{display:block;width:62%;max-width:26px;margin:0 auto}.cf i:first-child{border-radius:4px 4px 0 0}
+.cf .s,.lg .s{background:var(--c1)}.cf .e,.lg .e{background:repeating-linear-gradient(135deg,var(--c1) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1.5px var(--c1)}
+.cf .z{height:2px;background:var(--line);border-radius:1px}
+.yr{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}.yr th{font-weight:500;color:var(--muted);font-size:13px;text-align:right;padding:6px 0 6px 10px;vertical-align:bottom}.yr td{text-align:right;padding:9px 0 9px 10px;border-top:1px solid var(--line);font-family:var(--fn);font-variant-numeric:tabular-nums}.yr th:first-child,.yr td:first-child{text-align:left;padding-left:0}.yr small{display:block;font-family:var(--fb);line-height:1.35}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.picks button{border:1px solid var(--line);background:none;border-radius:999px;padding:7px 14px;min-height:42px;cursor:pointer;font-size:14.5px}.picks button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:700}
+.rules{font-size:15px;max-width:80ch}.rules dt{font-weight:700;margin-top:16px}.rules dd{margin:3px 0 0}.rules a{color:var(--c1)}
+.dcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.dcols>div{display:grid;gap:18px}
+.steps{margin:10px 0 16px;padding-left:22px;font-size:15px}.steps li{margin:4px 0}
+.qed{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.qed input{width:120px}
+
 /* 觀察 */
 .w{border-bottom:1px solid var(--line)}.w:last-child{border:0}
 .w summary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 110px 130px;gap:18px;align-items:center;padding:14px 24px}
@@ -145,6 +172,10 @@ footer{color:var(--muted);font-size:13px;padding-bottom:40px}
  .g2,.lead,.hs,.calc,.nw2{grid-template-columns:minmax(0,1fr);gap:14px}.g2{margin-top:14px}.pad{padding:18px}.vh .seg{width:100%}.vh .seg button{flex:1;padding:7px 8px}
  .h .a{padding:18px 18px 0}.k3{padding:12px 18px 16px}.h summary{padding:12px 18px}.kv{padding:2px 18px 0}.say{padding:14px 18px 18px}
  .ed{grid-template-columns:repeat(2,minmax(0,1fr))}.btns.stick{top:64px}
+ .dcols{grid-template-columns:minmax(0,1fr);gap:14px}.dcols>div{display:contents}#dflow{order:1}#dgot{order:2}#dhist{order:3}
+ .dtop{padding:12px 0 14px}.dtop .seg{width:100%;margin-bottom:10px}.dtop .seg button{flex:1;padding:7px 8px}
+ .dnx{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 18px}.dnx .sec{border:0;border-top:1px solid var(--line);padding:12px 0 0}.dnx .big{font-size:36px}
+ .dl>div,.dl>details>summary{grid-template-columns:74px minmax(0,1fr) auto;gap:4px 10px}
  .w summary{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) auto;gap:12px;padding:13px 18px}.w .c4{display:none}.w .in2{padding:0 18px 16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -158,6 +189,7 @@ footer{color:var(--muted);font-size:13px;padding-bottom:40px}
  <button class="ic" id="bMode" type="button" aria-label="切換深淺色"></button>
 </div></div>
 
+<div data-v="today" class="dtop"><div class="in"><div class="seg" data-seg role="group" aria-label="切換成員"></div><div class="card pad dnx" id="dnext"></div></div></div>
 <div data-v="today">
  <div class="hero"><div class="in"><div><div class="fr" id="fresh" role="status" aria-live="polite"></div><div id="mk"></div></div><div class="chart" id="mkchart"></div></div></div>
  <div class="why"><div class="in" id="mkc"></div></div>
@@ -169,6 +201,24 @@ footer{color:var(--muted);font-size:13px;padding-bottom:40px}
   <div class="lead"><div class="card pad" id="asset"></div><div class="card pad" id="todo"></div></div>
   <div id="ev"></div>
   <div class="g2" id="risk"></div>
+ </section>
+
+ <section data-v="div" hidden>
+  <div class="vh"><div><h2>股利</h2><p class="sub" id="dsub"></p></div><div class="seg" data-seg role="group" aria-label="切換成員"></div></div>
+  <div class="dcols"><div><div class="card pad" id="dahead"></div><div class="card pad" id="dgot"></div></div><div><div class="card pad" id="dflow"></div><div class="card pad" id="dhist"></div></div></div>
+  <details class="fold" id="drules"><summary>領股利的規則：哪天要持有、會扣多少、怎麼報稅</summary><div class="card pad rules">
+   <dl style="margin:0">
+    <dt style="margin-top:0">哪一天要持有才領得到？</dt><dd>除息日的<b>前一個交易日</b>收盤時還持有就領得到。除息日當天才買，領不到這一次；除息日當天才賣，還是領得到。因為買進後第二個營業日才交割，除息日當天買的趕不上公司的最後過戶日。<a href="https://investoredu.twse.com.tw/pages/TWSE_InvestmentQA_all.aspx?searchText=%E9%99%A4%E6%81%AF" target="_blank" rel="noopener">證交所投資問答</a></dd>
+    <dt>多久會入帳？</dt><dd>看每檔公告的發放日。2022 年以來上市櫃約 9,000 筆公告，九成在除息後 18 到 35 天，最常見約 4 週。遇到颱風假之類的可能順延。</dd>
+    <dt>零股領得到嗎？</dt><dd>一樣領，每股金額相同，股數乘每股再把不足 1 元的捨去。金額很小時（有公司訂在 30 元以下），不會直接匯，要自己向股務代理領。</dd>
+    <dt>除息當天股價會往下調</dt><dd>配 1 元，開盤參考價就先少約 1 元，所以領到股利不等於多賺。之後漲回除息前的收盤價，叫做填息；不一定會填。</dd>
+    <dt>二代健保補充保費（115 年度，費率自 110 年起）</dt><dd>同一檔、同一次的股利<b>達 2 萬元</b>，就按全額扣 <b>2.11%</b>，單筆最多算到 1,000 萬元；未達 2 萬元不扣。股票股利也要算，按面額不按股價，這裡用每股 10 元估。用資本公積發的現金、ETF 配息裡不屬於股利的部分通常不算，所以這裡只寫「最多扣多少」。
+     <a href="https://www.nhi.gov.tw/ch/cp-4516-74b0f-2613-1.html" target="_blank" rel="noopener">健保署說明</a>、<a href="https://www.nhi.gov.tw/ch/cp-2894-cf988-3150-1.html" target="_blank" rel="noopener">股票股利怎麼算</a>、<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0060001&amp;flno=31" target="_blank" rel="noopener">健保法第 31 條</a></dd>
+    <dt>匯費</dt><dd>多半由股東自己負擔，從股利裡扣，沒有統一的金額，以領息通知書為準。這裡的金額都還沒扣。</dd>
+    <dt>所得稅有兩種算法，報稅時自己選（115 年度所得，全家選同一種）</dt><dd>① <b>合併計稅</b>：股利併入綜合所得，另外可以用股利的 8.5% 抵稅，每一申報戶一年最多抵 8 萬元。② <b>分開計稅</b>：股利單獨按 28% 計稅，不併入其他所得。哪一種划算要看全家的所得，報稅時可以兩種都算算看，這裡不替你選。
+     <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340003&amp;flno=15" target="_blank" rel="noopener">所得稅法第 15 條</a></dd>
+    <dt>殖利率高，不一定比較好</dt><dd>殖利率＝股利 ÷ 股價。股價大跌，殖利率就會自己變高，錢並沒有多發。所以歷史紀錄裡的殖利率都用<b>當時</b>除息前的收盤價算，並寫出變化是來自「發的錢」還是「股價」。</dd>
+   </dl></div></details>
  </section>
 
  <section data-v="hold" hidden>
@@ -207,12 +257,13 @@ footer{color:var(--muted);font-size:13px;padding-bottom:40px}
 </div></main>
 <footer><div class="in">家人間的資訊整理。收盤後資料、非即時報價，試算與評語皆為參考，不構成投資建議。</div></footer>
 <script src="core.js"></script>
+<script src="div.js"></script>
 <script>
 const KEY="zs-war-room-v1";
 const DEF=()=>({tab:0,itab:0,p:[
  {n:"我",h:[]},
  {n:"哥哥",h:[]},{n:"媽媽",h:[]}]});
-let S,editing=false,D=null,W=null,I=null;const XT={look:{},events:[],bench:null,uni:{}};const cur=()=>editing?D:S;
+let S,editing=false,D=null,W=null,I=null;const XT={look:{},events:[],bench:null,uni:{}};let DV=null,DH=null,dvErr=false;const cur=()=>editing?D:S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.p)S=DEF();
 S.itab=S.itab||0;
@@ -288,14 +339,16 @@ const money=x=>`<span class="amt">${f(x)}</span>`,moneyS=x=>`<span class="amt">$
 const word=s=>s>=7?"前段":s>=3?"中段":"後段";
 const svg=(d,c="i")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const IC={today:'<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/>',hold:'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 7.5h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>',watch:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.5 9h6M7.5 12.5h6M7.5 16h4"/>',
+ div:'<circle cx="12" cy="12" r="8.5"/><path d="M14.7 9.4c-.4-.9-1.4-1.5-2.7-1.5-1.6 0-2.7.8-2.7 2s1.1 1.8 2.7 2.1 2.8.9 2.8 2.1-1.2 2-2.8 2c-1.4 0-2.5-.6-2.9-1.5M12 6.5v11"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',off:'<path d="M4 4l16 16M9.5 5.8A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3 3.700M6 7.5A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4-1"/>',
  bell:'<path d="M12 7.5v5.5M12 16.5h.01"/>',ok:'<path d="m6 12.5 4 4 8-9"/>',dot:'<path d="M12 11v5.5M12 7.5h.01"/>'};
 const COLS=["#23708f","#d99a3a","#7a8fc4","#c26d56","#6a9f86","#a579a8","#8c8674","#4aa3b5"];
-const VS=[["today","今天"],["hold","持股"],["calc","試算"],["watch","觀察"],["news","情報"]];
+const VS=[["today","今天"],["div","股利"],["hold","持股"],["calc","試算"],["watch","觀察"],["news","情報"]];
 function view(){return VS.some(v=>"#"+v[0]===location.hash)?location.hash.slice(1):"today"}
 function route(){
  const v=view();document.querySelectorAll("[data-v]").forEach(x=>x.hidden=x.dataset.v!==v);
  $("nav").innerHTML=VS.map(([k,n])=>`<button type="button" data-go="${k}"${k===v?' aria-current="page"':""}>${svg(IC[k])}${n}</button>`).join("");
+ if(v==="div")loadDH();
 }
 $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const k=b.dataset.go;if(view()!==k){history.pushState(null,"","#"+k);route();if(k==="today")renderMk()}scrollTo(0,0)});
 let rw=0;addEventListener("resize",()=>{if(innerWidth!==rw){rw=innerWidth;renderMk()}});
@@ -307,7 +360,7 @@ function chrome(){
  document.querySelectorAll("[data-seg]").forEach(x=>x.innerHTML=S.p.map((p,i)=>`<button type="button" data-t="${i}" aria-pressed="${i===S.tab}">${esc(p.n)}</button>`).join(""));
 }
 $("bMode").onclick=()=>{const r=document.documentElement,m=r.dataset.mode==="dark"?"light":"dark";r.dataset.mode=m;try{localStorage.setItem("zs-mode",m)}catch(e){}chrome()};
-$("bHide").onclick=()=>{S.hide=!S.hide;save();chrome()};
+$("bHide").onclick=()=>{S.hide=!S.hide;save();chrome();renderDiv()};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-seg] [data-t]");if(!b)return;S.tab=+b.dataset.t;save();renderBoard()});
 // 由日報酬還原走勢；缺值視為持平
 const path=(r,last)=>{const o=[last];for(let i=r.length-1;i>=0;i--)o.unshift(o[0]/(1+(r[i]||0)));return o};
@@ -361,7 +414,7 @@ function renderBoard(){
   :`<div class="t"><span class="m ok">${svg(IC.ok)}</span><div><b>沒有碰到任何規則，今天不需要動作</b><p>${p.h.some(h=>h.t!=="etf"&&!Core.has(h.lo))?"個股還沒設檢視價，設了之後到價才會提醒。":"就照原本的計畫走。"}</p></div></div>`;
  renderRisk(A,any);
  editing?renderEdit(p):renderRows(p,A,T);
- renderWI();
+ renderWI();renderDiv();
 }
 function renderRisk(A,any){
  if(!any||!A.inv){$("risk").innerHTML="";return}
@@ -411,6 +464,118 @@ $("rows").addEventListener("change",e=>{
  if(k==="c"){o.c=o.c.toUpperCase();const u=XT.uni[o.c];if(u)o.n=u.name;o.t=/^00/.test(o.c)?"etf":"stock";const y=scrollY;renderEdit(D.p[S.tab]);scrollTo(0,y);$("rows").querySelector(`[data-i="${i}"][data-k="q"]`)?.focus({preventScroll:true})}
 });
 $("rows").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b||!D)return;D.p[S.tab].h.splice(+b.dataset.del,1);renderEdit(D.p[S.tab])});
+
+/* ---------- 股利（計算都在 div.js；股數只在這台裝置上算） ---------- */
+const tdy=()=>+ymd(twNow()).replace(/-/g,""),dvx=()=>Div.withEvents(DV,XT.events,tdy());
+// 分割已生效、這筆還沒按換算的，先標記，div.js 會用換算後的股數
+const pend=p=>({...p,h:p.h.map(h=>{const e=Core.splitOf(h,W,XT.events);return e?{...h,pend:Div.parse(e.from)}:h})});
+const dfull=n=>n?`${Math.floor(n/1e4)}/${Math.floor(n/100)%100}/${n%100}`:"—";
+const dn=(n,w=1)=>{if(!n)return"—";const m=Math.floor(n/100)%100,d=n%100;return`${m}/${d}${w?`（${WD[new Date(Math.floor(n/1e4),m-1,d).getDay()]}）`:""}`};
+const mth=n=>`${Math.floor(n/100)%100} 月`,per=x=>x==null?"—":String(+(+x).toFixed(x>=10?2:x>=1?3:4)); // 只影響顯示，金額用原始數字算
+const STS={done:["sure","已除息，等入帳"],ann:["sure","已公告"],amt:["est","日期已公告，金額照去年"],plan:["est","金額已決議，日期照去年"],est:["est","照去年推估"]};
+const chip=e=>`<span class="sts ${STS[e.st][0]}">${STS[e.st][1]}</span>`;
+const amt=e=>[e.amt?`約 ${money(e.amt)} 元`:"",e.stk?`${money(e.stk)} 股`:""].filter(Boolean).join("＋")||"—";
+const guess=e=>e.st==="est"||e.st==="plan",exw=e=>!e.ratio?"除息":e.cash===0?"除權":"除權息";
+const what=e=>[e.cash>0?`每股 ${per(e.cash)} 元`:"",e.ratio?`每千股配 ${per(e.ratio*1000)} 股`:""].filter(Boolean).join("，");
+let dMon=null,dPick=null,dEdit=null,dAll=false,dOld=false,dhAsk=false,DP=null;
+const nhiNote=e=>e.nhi?`單筆達 2 萬，二代健保最多扣 <span class="amt">${f(e.nhi)}</span> 元`:"";
+function exLine(e){ // 哪天除息、要不要做什麼
+ if(e.st==="done")return`${dn(e.ex)}已${exw(e)}，不用再做什麼`;
+ if(e.late)return`上次是 ${dfull(e.from)} ${exw(e)}，這次比較晚，還沒公告`;
+ if(guess(e))return e.from?`上次是 ${dfull(e.from)} ${exw(e)}，這次的日期還沒公告`:`${exw(e)}日還沒公告`;
+ return`${dn(e.ex)}${exw(e)}，${hold(e)}才領得到${e.via==="y"?"（公司已宣布，日期取自 Yahoo 股市）":""}`;
+}
+const hold=e=>{const d=Div.prevTrading(e.ex,dvx());return d!==tdy()?`${dn(d)}收盤前持有`:twNow().getHours()<14?"今天收盤前持有":"今天收盤時已持有"};
+function renderNext(p){
+ const box=$("dnext"),P=DP;
+ if(!p.h.length&&!(P&&P.wait.length)){box.style.display="block";box.innerHTML=`<div class="who">${esc(p.n)}的股利，從輸入持股開始</div><ol class="steps"><li>按下面的按鈕，輸入股票代號和股數</li><li>這裡就會算出下一筆是哪一檔、哪天入帳、大概多少錢</li></ol><button class="btn pri" type="button" data-edit>輸入持股</button>`;return}
+ box.style.display="";
+ if(!DV){box.innerHTML=`<p class="mu">${dvErr?"讀不到股利資料，請稍後重新整理。":"股利資料載入中…"}</p>`;return}
+ const only=P.other.length&&!P.noData.length&&!P.first&&!P.got.length,tot=v=>only?"—":money(v); // 全部都不在資料範圍：不能寫成 0 元
+ const e=P.first,x=P.second,y=Math.floor(tdy()/1e4),when=(d,g)=>!d?"未定":g?`約 ${mth(d)}`:dn(d);
+ const a=!e?`<div><div class="who">目前沒有下一筆股利</div><p class="mu">${only?"手上的標的沒有收錄股利資料，目前只收普通股與 ETF。":P.noData.length?"手上的標的沒有配息紀錄，可能不配息，或還沒配過。":"過去一年沒有配息，也沒有新的公告。"}</p></div>`
+  :`<div><div class="k">${esc(p.n)}的下一筆股利 ${chip(e)}</div><div class="big">${e.amt?`${money(e.amt)}<small style="font-size:17px;font-weight:700"> 元</small>`:amt(e)}</div><div class="who">${esc(e.n)} <span class="mu n" style="font-size:15px;font-weight:600">${esc(e.c)}</span></div>
+   <div class="ds"><span>入帳 <b>${when(e.payD,guess(e)||e.noPay)}</b></span><span>${exw(e)} <b>${when(e.ex,guess(e))}</b></span></div>
+   ${e.st==="ann"||e.st==="amt"?`<p class="mu">${hold(e)}就領得到</p>`:""}${P.same.length?`<p class="mu">${guess(e)?"差不多同時":"同一天"}還有${P.same.map(z=>`${esc(z.n)} ${amt(z)}`).join("、")}</p>`:""}</div>`;
+ const b=!x?e?`<div class="sec"><p class="mu">${exLine(e)}。</p></div>`:""
+  :`<div class="sec"><div class="k">${guess(x)?"再來大概是":guess(e)?"已經確定的":`下一個${exw(x)}`} ${guess(x)||guess(e)?chip(x):""}</div><div class="who">${esc(x.n)}　${x.st==="done"?`${when(x.payD,x.noPay)}入帳`:`${when(x.ex,guess(x))}${guess(e)?exw(x):""}`}</div><p class="mu">${guess(x)?`${what(x)}，`:x.st==="done"?"":`${hold(x)}才領得到，`}${amt(x)}</p></div>`;
+ const ly=!P.got.length&&P.lastSum>0; // 新年剛開始、還沒有任何一筆入帳：先看去年全年，不要只給一個 0
+ box.innerHTML=a+b+`<div class="sec"><div class="two"><div><span>${ly?`${y-1} 年共入帳約`:`${y} 年已入帳約`}</span><b>${tot(ly?P.lastSum:P.gotSum)}</b></div><div><span>未來 12 個月約</span><b>${tot(P.sum12)}</b></div></div>${[P.noBd.length?`${P.noBd.length} 檔沒填買進日，先當作整年都持有`:"",P.other.length?`不含${P.other.map(c=>esc(uname(c))).join("、")}（沒有收錄）`:""].filter(Boolean).map(z=>`<small style="display:block">${z}</small>`).join("")}<button class="go" type="button" data-div>看每一筆和逐月 ›</button></div>`;
+}
+function renderDiv(){
+ const p=S.p[S.tab],t=tdy();DP=DV?Div.plan(pend(p),dvx(),t):null;renderNext(p);
+ const P=DP,B={a:$("dahead"),f:$("dflow"),g:$("dgot"),h:$("dhist")};
+ $("dsub").innerHTML=DV?`股利資料 ${tlabel(DV.generated)} 更新，來自證交所、櫃買中心與公開資訊觀測站。金額都是扣匯費、稅費之前。`:dvErr?"讀不到股利資料，請稍後重新整理。":"載入中…";
+ $("dsub").parentNode.querySelector(".al")?.remove();
+ if(!DV){Object.values(B).forEach(x=>x.innerHTML='<div class="empty">沒有股利資料，所以不顯示任何數字。</div>');return}
+ const late=["twse","tpex","mops","etf"].filter(k=>!DV.src[k]||(Date.now()-new Date(DV.src[k]))/864e5>5);
+ if(late.length)$("dsub").insertAdjacentHTML("afterend",`<p class="al" style="margin-top:10px">部分來源超過 5 天沒有更新，新公告的除息日可能還沒進來。</p>`);
+ if(!p.h.length&&!P.wait.length&&!P.got.length){
+  B.a.innerHTML=`<h3>${esc(p.n)}還沒有持股</h3><ol class="steps"><li>按「輸入持股」，填代號和股數就好</li><li>填了買進日，才分得出哪幾次領得到</li><li>回到這裡，就有下一筆、逐月和全年的金額</li></ol><button class="btn pri" type="button" data-edit>輸入持股</button>`;
+  B.f.innerHTML=`<h3>先看看配息紀錄也可以</h3><p class="sub">下面可以查任何一檔上市櫃股票或 ETF。</p>`;B.g.style.display="none";
+ }else{
+ B.g.style.display="";
+ // 接下來
+ const at=e=>(e.st==="done"?e.payD:e.ex)||99999999,L=[...P.wait,...P.ahead].sort((a,b)=>at(a)-at(b)),show=dAll?L:L.slice(0,6);
+ B.a.innerHTML=`<h3>接下來的股利</h3>${L.length?`<div class="dl">${show.map(e=>`<div><span class="d">${guess(e)?e.ex?`約 ${mth(e.ex)}`:"未定":dn(e.st==="done"?e.payD:e.ex,0)}<small>${e.st==="done"?"入帳":exw(e)}</small></span><b>${esc(e.n)}</b><span class="a">${amt(e)}</span><p>${chip(e)} ${what(e)}。${e.st==="done"?exLine(e):guess(e)?`${exLine(e)}${e.payD?`，約 ${mth(e.payD)}入帳`:""}`:`${exLine(e)}，${e.noPay?`約 ${mth(e.payD)}`:dn(e.payD)}入帳`}。${nhiNote(e)}</p></div>`).join("")}</div>${L.length>6?`<button class="go" type="button" data-all>${dAll?"收合":`看全部 ${L.length} 筆`}</button>`:""}`:'<p class="empty">沒有已公告的除息，過去一年也沒有配過。</p>'}
+  ${P.noData.length?`<p class="note">沒有配息紀錄：${P.noData.map(c=>esc(uname(c))).join("、")}。可能不配息，或還沒配過。</p>`:""}${P.other.length?`<p class="note">沒有收這些標的的股利資料：${P.other.map(c=>esc(uname(c))).join("、")}。目前只收普通股與 ETF。</p>`:""}`;
+ // 逐月
+ const M=P.months,mx=Math.max(1,...M.map(m=>m.sure+m.est));if(!M.some(m=>m.m===dMon))dMon=(M.find(m=>m.sure+m.est>0)||M[0]).m;
+ const cur=M.find(m=>m.m===dMon),young=DH?P.young.filter(c=>!DH.rows[c]):[]; // 2024 年以前也沒配過，才算剛開始
+ B.f.innerHTML=`<small>未來 12 個月大概領到，照現在的持股</small><div class="big">${money(P.sum12)}<small style="font-size:17px;font-weight:700"> 元</small></div>
+  <div class="lg"><span><i class="s"></i>已公告或已決議<b>${money(P.ann12)}</b></span><span><i class="e"></i>照去年推估<b>${money(P.est12)}</b></span></div>
+  <div class="cf" role="group" aria-label="逐月入帳，點一個月看明細">${M.map(m=>`<button type="button" data-m="${m.m}" aria-pressed="${m.m===dMon}" aria-label="${Math.floor(m.m/100)} 年 ${m.m%100} 月，約 ${S.hide?"（已隱藏）":f(m.sure+m.est)} 元">${m.est?`<i class="e" style="height:${m.est/mx*128}px"></i>`:""}${m.sure?`<i class="s" style="height:${m.sure/mx*128}px"></i>`:""}${m.sure+m.est?"":'<i class="z"></i>'}<span>${m.m%100}</span></button>`).join("")}</div>
+  <div class="impact"><b>${Math.floor(cur.m/100)} 年 ${cur.m%100} 月${cur.sure+cur.est?`，約 ${money(cur.sure+cur.est)} 元`:cur.list.length?"，只有配股":"，沒有"}</b>${cur.list.map(e=>`<div style="display:flex;justify-content:space-between;gap:10px"><span>${esc(e.n)}　<span class="mu">${e.st==="done"||e.st==="ann"?e.noPay?"日期估計":dn(e.payD):"推估"}</span></span><span class="num">${amt(e)}</span></div>`).join("")}</div>
+  <p class="note">推估是把過去一年實際配的往後推一年，公司可能多發、少發或不發。${young.length?`${young.map(c=>esc(uname(c))).join("、")}開始配息還不到一年，推估會偏低。`:""}${P.noDate?`另有 ${money(P.noDate)} 元已決議、日期未定，算在總額裡但沒有畫出來。`:""}${P.other.length?`不含${P.other.map(c=>esc(uname(c))).join("、")}，因為沒有收錄。`:""}</p>`;
+ // 今年已入帳
+ const y=Math.floor(t/1e4);
+ B.g.innerHTML=`<small>${y} 年已入帳，照公告的發放日計算</small><div class="big">${money(P.gotSum)}<small style="font-size:17px;font-weight:700"> 元</small></div>
+  <div class="chg">${P.waitYear?`<span>今年還會入帳 <b>${money(P.waitYear)}</b></span>`:""}<span>${y-1} 年共 <b>${money(P.lastSum)}</b></span></div>
+  ${P.noBd.length?`<p class="al">${P.noBd.map(c=>esc(uname(c))).join("、")}沒填買進日，先當作一直都持有。買進前的那幾次其實領不到，填了會更準。<br><button class="go" type="button" data-edit>去填買進日</button></p>`:""}
+  ${P.locked?`<p class="al">有 ${P.locked} 筆用的是改股數之前的數字，因為已經除息的不會隨加碼或賣出改變。如果只是更正打錯的股數，可以<button class="go" type="button" data-relock style="min-height:0;padding:0 4px">改用現在的股數</button>。</p>`:""}
+  ${P.got.length?`<details class="fold" style="margin-top:8px"${dEdit?" open":""}><summary>看 ${P.got.length} 筆明細，可以改當時的股數</summary><div class="dl">${P.got.map(e=>`<div><span class="d">${e.noPay?`約 ${mth(e.payD)}`:dn(e.payD,0)}<small>${e.noPay?"":"入帳"}</small></span><span><b>${esc(e.n)}</b></span><span class="a">${amt(e)}</span><div style="grid-column:2/-1"><p style="margin:-2px 0 0">${dn(e.ex,0)} 除息，${what(e)}</p>${dEdit===Div.key(e)?`<div class="qed"><input type="number" inputmode="numeric" min="0" id="dq" value="${+e.q.toFixed(2)}" aria-label="除息時的股數"><button class="btn" type="button" data-qok="${esc(Div.key(e))}">存</button>${e.src==="u"||e.src==="a"?`<button class="btn" type="button" data-qx="${esc(Div.key(e))}">還原</button>`:""}</div>`:`<button class="go" type="button" data-q="${esc(Div.key(e))}" style="font-size:14px">當時 <span class="amt">${f(Math.round(e.q))}</span> 股，改</button>`}</div></div>`).join("")}</div></details>`:'<p class="empty">今年還沒有入帳的股利。</p>'}`;
+ }
+ renderDH();
+}
+// 每檔的配息紀錄。2024 年以前的檔案比較大，進到股利頁才讀
+function loadDH(){if(DH||dhAsk===true||view()!=="div")return;dhAsk=true;getJ("dividends-hist.json","no-cache").then(d=>{DH=d&&d.rows?d:null;dhAsk=DH?true:"err";dEdit?renderDH():renderDiv()})}
+function renderDH(){
+ if(!DV)return;
+ const p=S.p[S.tab],mine=[...new Set(p.h.map(h=>h.c))],list=[...new Set([...mine,...WL.map(x=>x[0])])];
+ if(!dPick)dPick=mine[0]||"0050";
+ const box=$("dhist"),keep=document.activeElement&&document.activeElement.id==="dqs"?$("dqs").value:null;
+ const H=Div.history(dPick,dvx(),DH),w=Div.whyYield(H,Math.floor(tdy()/1e4)),yrs=H.years.slice(0,dOld?99:6),mx=x=>Math.abs(x*100)<1?"幾乎一樣":`${x>0?"多":"少"} ${f(Math.abs(x)*100,0)}%`,px=x=>Math.abs(x*100)<1?"幾乎沒變":`${x>0?"漲":"跌"} ${f(Math.abs(x)*100,0)}%`;
+ let why="";
+ if(w){const up=w.dYld>.003,dnn=w.dYld<-.003,h=`${w.a.y} 年殖利率 ${pc(w.a.yld)}，${w.b.y} 年 ${pc(w.b.yld)}。`;
+  why=h+(up&&w.dPx<0&&w.dCash<=.02?`<b>變高是因為股價跌，不是發得比較多</b>：發的錢${mx(w.dCash)}，除息前的股價${px(w.dPx)}。`:`發的錢${mx(w.dCash)}，除息前的股價${px(w.dPx)}${dnn&&w.dCash>0?"，殖利率變低是因為股價漲得更多":""}。`)}
+ const more=[...mine,...(mine.includes(dPick)?[]:[dPick])];
+ box.innerHTML=`<h3>每檔的配息紀錄</h3><div class="cb" style="margin-top:12px"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="dqs" type="search" autocomplete="off" aria-label="查任何一檔的配息紀錄" placeholder="查其他檔，例 2412、中華電"></div>
+  <div class="picks" id="dpk">${more.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===dPick}">${esc(uname(c))}</button>`).join("")}</div>
+  ${yrs.length?`<p class="sub" style="margin-top:10px">${why}${H.times?`有資料的 ${H.times} 次裡，${H.filled} 次後來填息${H.mid?`，一半在 ${H.mid} 個交易日內`:""}。`:""}</p>
+  <table class="yr"><thead><tr><th>除息年度</th><th>現金</th><th>配股</th><th>殖利率<small>用當時股價</small></th></tr></thead><tbody>${yrs.map(y=>`<tr><td>${y.y}<small class="mu">${y.n} 次${y.list.every(e=>e.ex>=tdy())?"，還沒除息":""}</small></td><td>${y.cash?per(y.cash)+" 元":"—"}</td><td>${y.ratio?`千股 ${per(y.ratio*1000)}`:"—"}</td><td>${y.cash&&!y.part?pc(y.yld):"—"}</td></tr>`).join("")}</tbody></table>
+  <details class="fold" style="margin-top:8px" data-k="dh"><summary>每一次：除息、入帳、填息</summary><table class="yr"><thead><tr><th>除息日</th><th>每股</th><th>入帳日</th><th>填息</th></tr></thead><tbody>${yrs.flatMap(y=>y.list).map(e=>`<tr><td>${dfull(e.ex)}</td><td>${[e.cash?per(e.adj):e.cash==null?"待公告":"",e.ratio?`配股 ${per(e.ratio*1000)}`:""].filter(Boolean).join("＋")}${e.k!==1?`<small class="mu">當時 ${per(e.cash)}</small>`:""}</td><td>${e.pay?dfull(e.pay):"沒有資料"}</td><td>${e.ex>=tdy()?"還沒除息":e.fill===-1||!e.before?"沒有資料":e.fill?`${e.fill} 天`:"還沒填"}</td></tr>`).join("")}</tbody></table></details>
+  ${!DH?`<p class="note">${dhAsk==="err"?"更早的紀錄讀不到，請稍後重新整理。":"更早的紀錄載入中…"}</p>`:!dOld&&H.years.length>6?`<button class="go" type="button" data-old>看 2016 年以來的全部</button>`:""}
+  <p class="note">一年的殖利率是每次現金股利除以那次除息前的收盤價，再加總。${H.years.some(y=>y.list.some(e=>e.k!==1))?"分割前的金額已換算成現在的一股。":""}填息天數從除息日算第 1 天，用收盤價判斷。</p>`:`<p class="empty">${esc(uname(dPick))}（${esc(dPick)}）沒有配息紀錄。可能不配息、還沒配過，或是剛上市。</p>`}`;
+ if(keep!=null){$("dqs").value=keep;$("dqs").focus()}
+}
+document.querySelector("main").addEventListener("input",e=>{if(e.target.id!=="dqs")return;const v=e.target.value.trim(),mine=[...new Set(S.p[S.tab].h.map(h=>h.c))];
+ const L=v?search(v)[0][1].slice(0,8):[...mine,...(mine.includes(dPick)?[]:[dPick])];
+ $("dpk").innerHTML=L.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===dPick}">${esc(uname(c))} <span class="n">${v?esc(c):""}</span></button>`).join("")||'<span class="mu">找不到這一檔</span>'});
+const reDiv=fn=>{fn();S.saved=new Date().toLocaleString("zh-TW",{hour12:false});save();renderDiv();push()};
+document.addEventListener("click",e=>{
+ const g=k=>e.target.closest(`[data-${k}]`),p=S.p[S.tab];let b;
+ if(e.target.closest("#dnext,[data-v=div]")&&g("edit")){history.pushState(null,"","#hold");route();if(!editing)ctl.querySelector("[data-a=edit]")?.click();scrollTo(0,0);return}
+ if(b=g("div")){if(!b.matches("button"))return;history.pushState(null,"","#div");route();scrollTo(0,0);return}
+ if(!e.target.closest("[data-v=div]"))return;
+ if(g("all")){dAll=!dAll;renderDiv()}
+ else if(b=e.target.closest(".cf [data-m]")){dMon=+b.dataset.m;renderDiv();document.querySelector(`.cf [data-m="${dMon}"]`)?.focus({preventScroll:true})}
+ else if(b=e.target.closest("#dpk [data-c]")){dPick=b.dataset.c;$("dqs").blur();renderDH()}
+ else if(g("old")){dOld=true;renderDH()}
+ else if(b=g("q")){dEdit=b.dataset.q;renderDiv();$("dq")?.focus()}
+ else if(b=g("qok")){const v=num($("dq").value);if(v==null||v<0)return;const k=b.dataset.qok;dEdit=null;reDiv(()=>{p.dv={...(p.dv||{}),[k]:[v,"u"]};const c=k.split("|")[0];p.dn={...(p.dn||{}),[c]:uname(c)}})}
+ else if(b=g("qx")){const k=b.dataset.qx;dEdit=null;reDiv(()=>{p.dv={...p.dv};delete p.dv[k]})}
+ else if(g("relock")){reDiv(()=>{const h=new Set(p.h.map(x=>x.c));p.dv=Object.fromEntries(Object.entries(p.dv||{}).filter(([k,v])=>v[1]!=="a"||!h.has(k.split("|")[0])))})}
+});
 
 /* ---------- 試算：可搜尋全部上市櫃股票與 ETF ---------- */
 let wc="",wside=1,hits=[],hi=-1;
@@ -525,10 +690,12 @@ ctl.addEventListener("click",e=>{
  const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;
  if(a==="edit"){D=JSON.parse(JSON.stringify({p:S.p}));editing=true}
  else if(a==="add")D.p[S.tab].h.unshift({c:"",n:"",t:"stock",q:1000,cost:null,px:null,a:0});
- else if(a==="save"){D.p.forEach(p=>{p.h=p.h.filter(h=>h.c)});S.p=D.p;S.saved=new Date().toLocaleString("zh-TW",{hour12:false});editing=false;D=null;save();push()}
+ else if(a==="save"){D.p.forEach((p,i)=>{p.h=p.h.filter(h=>h.c);
+  p.h.forEach(h=>{const ev=!S.p[i]?.h.some(o=>o.c===h.c)&&Core.splitOf(h,W,XT.events);if(ev)h.sp=ev.from})}); // 分割生效後才新增的持股，填的就是新股數，不再提醒換算
+  S.p=D.wipe?D.p:D.p.map((p,i)=>S.p[i]&&DV?Div.lock(pend(S.p[i]),p,dvx(),tdy()):p);S.saved=new Date().toLocaleString("zh-TW",{hour12:false});editing=false;D=null;save();push()}
  else if(a==="sync"){const t=prompt("貼上 GitHub 同步金鑰（Fine-grained token）。留空代表清除。");if(t!==null){try{t.trim()?localStorage.setItem(TK,t.trim()):localStorage.removeItem(TK)}catch(e){}pull()}}
  else if(a==="cancel"){editing=false;D=null}
- else if(a==="reset"){if(ctl.dataset.r){ctl.dataset.r="";D.p=DEF().p}else ctl.dataset.r="1"}
+ else if(a==="reset"){if(ctl.dataset.r){ctl.dataset.r="";D.p=DEF().p;D.wipe=true}else ctl.dataset.r="1"}
  if(a!=="reset")ctl.dataset.r="";
  renderBoard();
 });
@@ -555,9 +722,10 @@ async function push(){
 
 /* ---------- 啟動 ---------- */
 const renderAll=()=>{route();renderFresh();renderMk();renderBoard();renderWL();renderIntel();renderLog()};
-const getJ=u=>fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+const getJ=(u,cache="no-store")=>fetch(u,{cache}).then(r=>r.ok?r.json():null).catch(()=>null);
 renderAll();
-Promise.all(["data.json","insights.json","lookthrough.json","events.json","bench.json"].map(getJ)).then(([d,i,l,e,b])=>{W=d;I=i&&i.date?i:null;XT.look=l||{};XT.events=e&&e.events||[];XT.bench=b;renderAll()});
+Promise.all(["data.json","insights.json","lookthrough.json","events.json","bench.json"].map(u=>getJ(u))).then(([d,i,l,e,b])=>{W=d;I=i&&i.date?i:null;XT.look=l||{};XT.events=e&&e.events||[];XT.bench=b;renderAll()});
+getJ("dividends.json","no-cache").then(d=>{DV=d&&d.rows?d:null;dvErr=!DV;renderDiv()});
 getJ("universe.json").then(u=>{XT.uni=Core.parseUni(u);if(!editing)renderBoard()});
 pull();
 setInterval(renderFresh,60000);
