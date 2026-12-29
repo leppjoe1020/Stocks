@@ -1,0 +1,110 @@
+{
+ "ex_2026": [
+  200,
+  296173,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2026": [
+  200,
+  277931,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2025": [
+  200,
+  267698,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2025": [
+  200,
+  254323,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2024": [
+  200,
+  234970,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2024": [
+  "ERR",
+  "TimeoutError('The read operation timed out')"
+ ],
+ "ex_2023": [
+  200,
+  214658,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2023": [
+  200,
+  206093,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2022": [
+  200,
+  202115,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2022": [
+  200,
+  202061,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2021": [
+  200,
+  191532,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2021": [
+  "ERR",
+  "TimeoutError('The read operation timed out')"
+ ],
+ "ex_2020": [
+  200,
+  174294,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2020": [
+  200,
+  190571,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2019": [
+  200,
+  172570,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2019": [
+  200,
+  220952,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2018": [
+  200,
+  162105,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2018": [
+  200,
+  165856,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2017": [
+  200,
+  154193,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2017": [
+  200,
+  96568,
+  "application/json;charset=UTF-8"
+ ],
+ "ex_2016": [
+  200,
+  144938,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2016": [
+  200,
+  91948,
+  "application/json;charset=UTF-8"
+ ]
+}
