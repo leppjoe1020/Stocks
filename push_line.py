@@ -90,9 +90,14 @@ def ex_tomorrow(data, cfg):
         n = lambda x: int(f"{x:%Y%m%d}")  # noqa: E731
         while (d.weekday() >= 5 and n(d) not in v["cal"]["extra"]) or n(d) in v["cal"]["closed"]:
             d += dt.timedelta(1)
+        day = lambda x: dt.date(x // 10000, x // 100 % 100, x % 100)  # noqa: E731
         out = []
         for code in cfg["names"]:
-            for r in v["rows"].get(code, []):
+            listed = v["rows"].get(code, [])
+            # 公司已宣布日期、交易所預告表還沒列出（或那幾晚沒抓到）的也算；交易所有列的，以交易所為準
+            said = [[p[4], p[1], p[2]] for p in (v.get("plan") or {}).get(code, [])
+                    if len(p) > 4 and all(abs((day(r[0]) - day(p[4])).days) > 10 for r in listed)]
+            for r in listed + said:
                 if r[0] == n(d) and (r[1] or r[1] is None or r[2]):
                     what = "、".join(([f"每股 {r[1]:.4f}".rstrip("0").rstrip(".") + " 元"] if r[1] else ["金額待公告"] if r[1] is None else [])
                                     + ([f"每千股配 {r[2] * 1000:g} 股"] if r[2] else []))

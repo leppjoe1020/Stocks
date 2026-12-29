@@ -21,17 +21,39 @@ function countTrading(a,b,V){let k=0;for(let d=a;d<=b;d=add(d,1))if(isTrading(d,
 
 // 分割：a 之後（不含）到 b（含）為止，1 股變成幾股
 const splitK=(c,a,b,V)=>((V&&V.splits&&V.splits[c])||[]).reduce((k,s)=>a<s[0]&&s[0]<=b?k*s[1]:k,1);
-const rows=(c,V)=>((V&&V.rows&&V.rows[c])||[]).map(r=>({c,ex:r[0],cash:r[1],ratio:r[2]||0,pay:r[3],before:r[4],fill:r[5],flag:r[6],per:r[7]||null}));
+/* 一檔的除息紀錄：交易所與公告的（V.rows），加上公司先宣布日期、交易所還沒列出的（V.plan 裡有日期的，via:"y"）。
+   兩邊是同一筆時只留交易所那筆，缺的金額、發放日、期間用公司說的補上，不會變成兩筆。open＝還沒有日期的決議。 */
+function book(c,V){
+  const R=((V&&V.rows&&V.rows[c])||[]).map(r=>({c,ex:r[0],cash:r[1],ratio:r[2]||0,pay:r[3],before:r[4],fill:r[5],flag:r[6],per:r[7]||null})),open=[];
+  ((V&&V.plan&&V.plan[c])||[]).forEach(q=>{
+    let cash=q[1]||0,ratio=q[2]||0;
+    if(!cash&&!ratio){open.push(q);return} // 決議不配發：future() 要靠它拿掉推估
+    const amt=r=>q[1]>0?r.cash!=null&&Math.abs(r.cash-q[1])<.006:Math.abs(r.ratio-q[2])<1e-6;
+    for(const r of R){
+      if(!(cash||ratio))break;
+      if(!(r.per===q[3]||(q[4]?Math.abs(gap(r.ex,q[4]))<=10:!r.per&&r.ex>q[0]&&amt(r))))continue;
+      if(r.cash==null&&q[1]>0)r.cash=q[1];
+      if(r.cash>0){cash=0;r.pay=r.pay||q[5]||null}
+      if(r.ratio>0)ratio=0;
+      r.per=r.per||q[3];
+    }
+    if(!(cash||ratio))return;
+    if(q[4])R.push({c,ex:q[4],cash,ratio,pay:cash?q[5]||null:null,before:null,fill:null,flag:0,per:q[3],dec:q[0],via:"y"});
+    else open.push([q[0],cash,ratio,q[3]]);
+  });
+  return{R:R.sort((a,b)=>b.ex-a.ex),open};
+}
+const rows=(c,V)=>book(c,V).R;
 
 /* 一檔未來一年會發生的除息：已公告的照公告；還沒公告的，把過去一年實際發生的往後推一年。
    推估日期只用來排月份，畫面上寫「約 X 月」。 */
 function future(c,V,today){
-  const all=rows(c,V),pays=r=>r.cash==null||r.cash>0||r.ratio>0,stk=r=>r.cash===0; // 現金歸現金、純配股歸配股
+  const{R:all,open}=book(c,V),pays=r=>r.cash==null||r.cash>0||r.ratio>0,stk=r=>r.cash===0; // 現金歸現金、純配股歸配股
   const ann=all.filter(r=>r.ex>=today).sort((a,b)=>a.ex-b.ex).map(r=>({...r,st:r.cash==null?"amt":"ann"}));
   const done=all.filter(r=>r.ex<today&&pays(r)).sort((a,b)=>a.ex-b.ex),last=done.length?done[done.length-1].ex:0;
   // 一年配幾次：看最近一次往前 300 天。win＝日期差多少天內算「同一次」；late＝過了去年的日期還沒公告，再等幾天
   const n=done.filter(r=>r.ex>add(last,-300)).length,[win,late]=n>=9?[16,10]:n>=5?[30,15]:n>=3?[46,30]:n===2?[85,60]:[125,60];
-  const past=last?done.filter(r=>r.ex>=add(today,-365-late)):[],real=done.concat(ann),used=new Set(),est=[];
+  const past=last?done.filter(r=>r.ex>=add(today,-365-late)):[],real=done.concat(ann),used=new Set();let est=[];
   past.forEach(p=>{
     const k=splitK(c,p.ex,today,V),ex=nextYear(p.ex);
     let a=null,bd=win+1; // 已經發生的也拿來配對：今年提早除息的，不能再把去年那筆往後推一次
@@ -42,16 +64,17 @@ function future(c,V,today){
     const over=ex<today,at=over?add(today,7):ex;
     est.push({c,ex:at,cash:p.cash/k,ratio:p.ratio,pay:null,payEst:p.pay?add(at,gap(p.ex,p.pay)):null,before:null,fill:null,flag:0,st:"est",late:over,from:p.ex,per:p.per?p.per+100:null});
   });
+  // 這一期已經公告或發過了（日期和去年差太多，上面沒配到）：不再推估一次。去年同一期分兩次發的除外
+  est=est.filter(e=>!(e.per&&real.some(r=>r.per===e.per&&stk(r)===stk(e))&&all.filter(r=>r.per===e.per-100&&stk(r)===stk(e)).length<2));
   // 董事會已決議、還沒正式公告除息日的：找「去年同一期」那筆推估來取代；決議不配發，就拿掉那一筆
   const drop=new Set();
-  ((V&&V.plan&&V.plan[c])||[]).slice().sort((a,b)=>a[3]-b[3]).forEach(q=>{
+  open.sort((a,b)=>a[3]-b[3]).forEach(q=>{
     const pays=q[1]>0||q[2]>0;let m=est.filter(e=>e.per===q[3]&&e.st==="est");
     if(pays&&!m.length)m=est.filter(e=>!e.per&&e.st==="est").slice(0,1); // 去年那筆沒寫所屬期間：當作同一系列，不要多算一筆
     if(!pays){m.forEach(e=>drop.add(e));return}
     m.slice(1).forEach(e=>drop.add(e)); // 去年同一期的現金與配股分兩天除權息，今年還不知道，先合成一筆
     const e=m[0]||{c,ex:null,pay:null,payEst:null,before:null,fill:null,flag:0,per:q[3]};if(!m[0])est.push(e);
     e.cash=q[1]||0;e.ratio=q[2]||0;e.dec=q[0];e.st="plan";
-    if(q[4]>today){e.ex=q[4];e.pay=q[5]||null;e.st="ann";e.via="y"}
   });
   return ann.concat(est.filter(e=>!drop.has(e))).sort((a,b)=>(a.ex||99999999)-(b.ex||99999999));
 }
@@ -105,7 +128,7 @@ function plan(p,V,today){
       if(year(x.payD)===Y){if(x.payD<today){out.got.push(x);out.gotSum+=m.amt||0}else out.waitYear+=m.amt||0}
     });
     if(!h)return;
-    if(all.length&&all[all.length-1].ex>add(today,-365))out.young.push(c); // 第一次配息到現在不到一年，往後推一年會少算
+    if(all.length&&!all[all.length-1].via&&all[all.length-1].ex>add(today,-365))out.young.push(c); // 第一次配息到現在不到一年，往後推一年會少算
     const q=hs.filter(x=>x.c===c).reduce((s,x)=>s+qNow(x,V,today),0);
     future(c,V,today).filter(e=>e.ex!==today).forEach(e=>{
       const k=e.ex&&e.st!=="est"&&e.st!=="plan"?splitK(c,today,e.ex,V):1;
@@ -152,7 +175,7 @@ function lock(old,next,V,today){
 
 /* 一檔的逐年統計。殖利率＝每次現金股利 ÷ 那次除息前一天收盤，再加總；不用現在的股價倒推 */
 function history(c,V,H){
-  const all=rows(c,V).concat(rows(c,H)).filter(e=>e.cash>0||e.ratio>0),Y={};
+  const all=rows(c,V).concat(rows(c,H)).filter(e=>!e.via&&(e.cash>0||e.ratio>0)),Y={};
   const last=V&&V.asOf||99999999;
   all.forEach(e=>{
     const y=Y[year(e.ex)]=Y[year(e.ex)]||{y:year(e.ex),cash:0,ratio:0,yld:0,n:0,part:false,list:[]},k=splitK(c,e.ex,99999999,V);

@@ -115,4 +115,18 @@ A.strictEqual(D.lock(so,{h:[{c:"5904",n:"寶",q:1000}]},S,T).dv,undefined);A.str
 A.deepStrictEqual(D.lock({h:[{c:"5904",n:"寶",q:1000}]},{h:[{c:"5904",n:"寶",q:1500}]},S,T).dv,{"5904|20260722":[100,"a"]});
 // 特別股、REITs 不在資料範圍，要說「沒有收」，不能說成「沒有配息紀錄」
 r=ev({h:[{c:"2881A",q:1000},{c:"01004T",q:1000},{c:"9999",q:1}]});A.deepStrictEqual([r.other,r.noData],[["2881A","01004T"],["9999"]]);
+// 同一筆同時在交易所預告表和董事會決議裡（公司公告那晚沒抓到就會這樣）：只能算一次，缺的金額與發放日用公司說的補上
+const tw=(row,q)=>({...V,rows:{...V.rows,"2330":(row?[row]:[]).concat(V.rows["2330"])},plan:{"2330":[q||[20261110,9,0,202609,20270311,20270408]]}});
+const nine=(v,t)=>{const x=D.plan({h:[{c:"2330",n:"台",q:200}]},v,t);return[x.ahead.concat(x.wait).filter(e=>e.cash===9&&e.payD<20280101).map(e=>[e.ex,e.st,e.payD,e.amt]),x.sum12]};
+const one=nine(tw(null),20270301);A.deepStrictEqual(one[0],[[20270311,"ann",20270408,1800]]);
+[[20270311,9,0,null,null,null,0],[20270311,null,0,null,null,null,1],[20270311,9,0,20270408,null,null,0,202609]].forEach(r=>A.deepStrictEqual(nine(tw(r),20270301),one,JSON.stringify(r)));
+A.deepStrictEqual(nine(tw([20270312,9,0,null,null,null,0]),20270301)[0],[[20270312,"ann",20270408,1800]]);                       // 日期不同時，以交易所為準
+[20270311,20270312].forEach(t=>[null,[20270311,9,0,null,2300,null,0]].forEach(r=>A.deepStrictEqual(nine(tw(r),t)[0],[[20270311,"done",20270408,1800]],t+" "+r))); // 除息日當天與隔天：變成等入帳，不會消失
+A.deepStrictEqual(nine(tw([20270311,9,0,20270408,null,null,0],[20261110,9,0,202609]),20270301),one);                               // 決議還沒有日期，預告表先列出
+A.deepStrictEqual(D.plan({h:[{c:"2330",q:200}]},tw([20261220,7,0,null,null,null,0]),20261221).ahead[0].ex,20270311);               // 上一季的不能拿來抵這一季
+A.strictEqual(D.history("2330",tw(null),null).years.some(y=>y.y===2027),false);                                                  // 還沒除息、交易所沒列的，不進歷年表
+// 去年的股利拖到年底才發、今年的已經發了：不能再推估一次。同一年度本來就分兩次發的要留著
+const lt=r=>D.plan({h:[{c:"5555",q:1000}]},{rows:{"5555":r}},T).ahead.map(e=>e.ex);
+A.deepStrictEqual(lt([[20260901,3.2,0,20260923,182,null,0,202512],[20251203,1.3,0,20251226,59,1,0,202412]]),[20270901]);
+A.deepStrictEqual(lt([[20260901,1,0,20260923,50,null,0,202512],[20260115,1,0,20260210,50,1,0,202412],[20250901,1,0,20250923,50,1,0,202412]]),[20270115,20270901]);
 console.log("div ok");

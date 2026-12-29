@@ -291,6 +291,20 @@ class Line(unittest.TestCase):
         self.assertNotIn("聯發科", t)
         self.assertNotIn("2454", push_line.ex_tomorrow(self.data, self.on))   # 就算持股裡有，也不會因此出現在提醒
 
+    def test_company_date_not_listed_by_exchange_yet(self):
+        """公司已宣布除息日、交易所預告表還沒列出（或那幾晚沒抓到）：照樣提醒；兩邊都有只寫一次，日期不同以交易所為準。"""
+        said, line = {"2330": [[20261110, 9.0, 0.0, 202609, 20270311, 20270408], [20270210, 9.5, 0.0, 202612]]}, "\n3/11 除息（今天收盤時已持有的就領得到）\n・台積電（2330） 每股 9 元\n"
+
+        def at(day, rows):
+            Path("dividends.json").write_text(json.dumps({"cal": {"closed": [], "extra": []}, "rows": {"2330": rows}, "plan": said}), encoding="utf-8")
+            return push_line.ex_tomorrow({**self.data, "asOf": day}, self.on)
+        self.assertEqual(at("2027-03-10", []), line)
+        self.assertEqual(at("2027-03-10", [[20270311, 9, 0, 20270408, None, None, 0, 202609]]), line)
+        self.assertEqual(at("2027-03-09", []) + at("2027-03-11", []), "")
+        moved = [[20270315, 9, 0, 20270412, None, None, 0, 202609]]
+        self.assertEqual(at("2027-03-10", moved), "")
+        self.assertIn("3/15 除息", at("2027-03-12", moved))
+
     def test_never_breaks_the_evening_push(self):
         Path("dividends.json").write_text("{壞掉", encoding="utf-8")
         self.assertEqual(push_line.message(self.data, None, self.on), push_line.message(self.data, None, CFG))
