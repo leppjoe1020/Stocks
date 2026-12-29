@@ -5,20 +5,20 @@ on:
     paths: [probe/go.txt]
 permissions:
   contents: write
-concurrency:
-  group: div-probe
-  cancel-in-progress: false
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: {task: [misc, ex, mops, law]}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: python probe/raw.py
+      - run: timeout 1200 python probe/raw.py ${{ matrix.task }} || true
       - if: always()
         run: |
           git config user.name "div-bot"; git config user.email "daily-bot@users.noreply.github.com"
-          git add -A probe && git commit -qm "probe result" || exit 0
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 4; done
+          git add -A probe && git commit -qm "raw ${{ matrix.task }}" || exit 0
+          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 6 + 2)); done
