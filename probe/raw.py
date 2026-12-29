@@ -49,3 +49,6 @@ if W == "fix":
     for y in (2021, 2024):
         for h, a, b in (("a", "01%2F01", "06%2F30"), ("b", "07%2F01", "12%2F31")):
             go(f"otcex_{y}{h}", O + f"bulletin/exDailyQ?startDate={y}%2F{a}&endDate={y}%2F{b}&response=json", gap=5.0)
+if W == "law2":
+    for x in list(range(28, 48)):
+        go(f"l{x}", f"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L00600{x}", gap=2.0)
