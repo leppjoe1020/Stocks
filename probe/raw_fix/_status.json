@@ -1,0 +1,22 @@
+{
+ "otcex_2021a": [
+  200,
+  53259,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2021b": [
+  200,
+  143660,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2024a": [
+  200,
+  78508,
+  "application/json;charset=UTF-8"
+ ],
+ "otcex_2024b": [
+  200,
+  138054,
+  "application/json;charset=UTF-8"
+ ]
+}
