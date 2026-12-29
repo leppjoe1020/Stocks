@@ -1,0 +1,76 @@
+{
+ "law_nhi": [
+  200,
+  119919,
+  "text/html; charset=utf-8"
+ ],
+ "law_nhi_supp": [
+  200,
+  49079,
+  "text/html; charset=utf-8"
+ ],
+ "law_tax15": [
+  200,
+  48424,
+  "text/html; charset=utf-8"
+ ],
+ "law_x": [
+  200,
+  43900,
+  "text/html; charset=utf-8"
+ ],
+ "nhi_map": [
+  "ERR",
+  "<HTTPError 403: 'Forbidden'>"
+ ],
+ "nhi_a": [
+  "ERR",
+  "<HTTPError 403: 'Forbidden'>"
+ ],
+ "hol_116": [
+  200,
+  3463,
+  "application/json;charset=UTF-8"
+ ],
+ "hol_115": [
+  200,
+  3463,
+  "application/json;charset=UTF-8"
+ ],
+ "tsmc_div": [
+  "ERR",
+  "<HTTPError 403: 'Forbidden'>"
+ ],
+ "yuanta_0050": [
+  "ERR",
+  "<HTTPError 404: 'Not Found'>"
+ ],
+ "fubon_006208": [
+  200,
+  346,
+  "text/html"
+ ],
+ "tsmc_pr": [
+  "ERR",
+  "<HTTPError 403: 'Forbidden'>"
+ ],
+ "pts": [
+  200,
+  252743,
+  "text/html; charset=utf-8"
+ ],
+ "udn_supp": [
+  "ERR",
+  "<HTTPError 404: 'Not Found'>"
+ ],
+ "etax": [
+  200,
+  43878,
+  "text/html;charset=UTF-8"
+ ],
+ "taxpdf": [
+  200,
+  299737,
+  "application/pdf"
+ ]
+}
