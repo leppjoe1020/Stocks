@@ -302,27 +302,36 @@ def check_data(data, prev):
 NAME = {"twse": "台股加權", "spx": "S&P 500", "ndx": "Nasdaq", "dji": "Dow", "sox": "費半", "tsm": "台積電ADR", "brent": "Brent", "twd": "新台幣"}
 
 
-def md(s, year):
+def md(s, ref):
+    """「12/31」補上年份：取離 ref 最近的那一年，元旦前後才不會差一年。"""
     a, b = map(int, s.split("/"))
-    return dt.date(year, a, b)
+    d = dt.date(ref.year, a, b)
+    return d if abs((d - ref).days) < 180 else d.replace(year=d.year + (1 if d < ref else -1))
+
+
+def rolling(d):
+    """布蘭特近月合約月底到期，Yahoo 會比媒體早幾天跳到下個月，一差就是兩三美元（12/24 起的那幾天就是）。"""
+    return ((d.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - d).days <= 8
 
 
 def check_morning(mo, prev=None, truth=None, now=None):
     """prev：前一期 morning.json。truth：market_truth.py 另外抓的收盤 {key: {close, chgPct, date}}，沒有就跳過。"""
     rep = Report()
-    year = int(mo["date"][:4])
+    today = dt.date.fromisoformat(mo["date"])
     mk, pm = mo.get("markets", {}), (prev or {}).get("markets", {})
     for k, lab in NAME.items():
         x = mk.get(k)
         if not x:
             rep.add("warn", "缺市場欄位", f"markets.{k}", f"{lab} 沒有數字，門檻警示不會觸發")
             continue
-        t = (truth or {}).get(k)
-        same = bool(t) and md(x["date"], year) == dt.date.fromisoformat(t["date"])
-        if same and (abs(x["close"] / t["close"] - 1) > 0.0006 or (x.get("chgPct") is not None and abs(x["chgPct"] - t["chgPct"]) > 0.06)):
-            rep.add("block", "與收盤資料不符", f"markets.{k}",
+        t, p = (truth or {}).get(k), pm.get(k)
+        same = bool(t) and md(x["date"], today) == dt.date.fromisoformat(t["date"])
+        # 新台幣：報紙用台北匯市收盤、Yahoo 是全天報價，差幾分錢是正常的，差超過 0.5% 才算寫錯
+        if same and (abs(x["close"] / t["close"] - 1) > (0.005 if k == "twd" else 0.0006) or (k != "twd" and x.get("chgPct") is not None and abs(x["chgPct"] - t["chgPct"]) > 0.06)):
+            roll = k == "brent" and rolling(md(x["date"], today)) and p and (      # 換月那幾天：接得上前一期就不動
+                p == x if p.get("date") == x.get("date") else x.get("chgPct") is not None and abs(p["close"] * (1 + x["chgPct"] / 100) / x["close"] - 1) <= 0.0004)
+            rep.add("warn" if roll else "block", "期貨換月，不更正" if roll else "與收盤資料不符", f"markets.{k}",
                     f"{lab} 寫 {x['close']}（{x.get('chgPct')}%），另一來源 {t['close']}（{t['chgPct']}%）")
-        p = pm.get(k)
         if same:          # 已經有獨立收盤價可比，不必再靠前一期推算
             continue
         if p and p.get("date") != x.get("date") and x.get("chgPct") is not None and days(mo["date"], prev["date"]) <= 4:
@@ -380,7 +389,7 @@ def strip(doc, rep):
 
 
 def fill(mo, truth, data=None):
-    """市場數字以另外抓的收盤為準：漏填的補上、不符的換掉。加權指數用官方的 data.json。新台幣口徑不同，不動。"""
+    """市場數字以另外抓的收盤為準：漏填的補上、不符的換掉。加權指數用官方的 data.json。新台幣口徑不同，不動；布蘭特換月那幾天也不動。"""
     mo, done = json.loads(json.dumps(mo)), []
     ref = {k: v for k, v in (truth or {}).items() if k != "twd"}
     if data and data.get("market", {}).get("date"):
@@ -390,10 +399,12 @@ def fill(mo, truth, data=None):
         if t["date"] >= mo["date"] or k not in NAME:
             continue
         d = dt.date.fromisoformat(t["date"])
+        if k == "brent" and rolling(d):
+            continue
         x = mo.setdefault("markets", {}).get(k)
-        if x and md(x["date"], d.year) > d:
+        if x and md(x["date"], d) > d:
             continue      # 另一來源比較舊，不拿來覆蓋
-        if not x or md(x["date"], d.year) < d or abs(x["close"] / t["close"] - 1) > 0.0006 or abs((x.get("chgPct") or 0) - t["chgPct"]) > 0.06:
+        if not x or md(x["date"], d) < d or abs(x["close"] / t["close"] - 1) > 0.0006 or abs((x.get("chgPct") or 0) - t["chgPct"]) > 0.06:
             mo["markets"][k] = {"close": round(t["close"], 2), "chgPct": t["chgPct"], "date": f"{d.month}/{d.day}"}
             done.append(f"{NAME[k]}：{x['close'] if x else '漏填'} → {t['close']:,.2f}（{t['chgPct']:+}%）")
     return mo, done

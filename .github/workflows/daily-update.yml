@@ -64,4 +64,5 @@ jobs:
           [ -f push_state.json ] || exit 0
           git add push_state.json; git diff --cached --quiet && exit 0
           git commit -qm "push state"
+          git checkout -q -- .      # 關卡在這台機器上改過的檔案丟掉，不然下一行會因為「有未提交的變更」而失敗
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

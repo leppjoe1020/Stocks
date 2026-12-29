@@ -4,6 +4,8 @@ import datetime as dt
 import json
 import subprocess
 import sys
+import tempfile
+import textwrap
 import unittest
 from pathlib import Path
 
@@ -199,6 +201,74 @@ class Schema2(unittest.TestCase):
              "alerts": [{"text": "高盛 11/2 報告上調預測", "src": "u", "src_date": "2026-11-02", "basis": "報導"}, {"text": "1/1 是期限", "src": "u", "src_date": "2026-12-18", "basis": "推算"}, {"text": "沒有出處"}]}
         b = {(x["where"], x["rule"]) for x in gate.check_morning(m).blocks()}
         self.assertEqual({w for w, _ in b}, {"alerts.0", "alerts.1", "alerts.2"})
+
+
+class MonthEnd(unittest.TestCase):
+    """12/28、12/29 的真實晨報：布蘭特近月合約換月，Yahoo 已經跳到 3 月合約，媒體報的還是 2 月"""
+    REAL = [("2f32adf", "9fceaea", {"brent": {"date": "2026-12-24", "close": 87.94, "chgPct": -2.99}}),
+            ("0415039", "2f32adf", {"brent": {"date": "2026-12-28", "close": 88.05, "chgPct": -3.03}, "twd": {"date": "2026-12-28", "close": 33.057, "chgPct": 0.01}})]
+
+    def test_right_numbers_are_left_alone(self):
+        for c, p, truth in self.REAL:
+            mo = at("morning.json", c)
+            rep = gate.check_morning(mo, at("morning.json", p), truth)
+            self.assertEqual([x["msg"] for x in rep.blocks()], [], c)
+            doc, done = gate.fill(gate.strip(mo, rep)[0], truth)
+            self.assertEqual((doc["markets"], done), (mo["markets"], []), c)
+
+    def test_wrong_numbers_still_caught(self):
+        c, p, truth = self.REAL[1]
+        for k, bad in (("brent", {"close": 93.4, "chgPct": 1.1, "date": "12/28"}), ("brent", {"close": 90.15, "chgPct": 2.4, "date": "12/28"}), ("twd", {"close": 32.33, "date": "12/28"})):
+            mo = at("morning.json", c)
+            mo["markets"][k] = bad
+            rep = gate.check_morning(mo, at("morning.json", p), truth)
+            self.assertEqual([x["where"] for x in rep.blocks()], ["markets." + k], bad)
+            self.assertNotIn(k, gate.fill(gate.strip(mo, rep)[0], truth)[0]["markets"])      # 拿掉就好，不拿別的合約來補
+
+    def test_window(self):
+        D = dt.date
+        self.assertEqual([gate.rolling(d) for d in (D(2026, 12, 17), D(2026, 12, 23), D(2026, 12, 24), D(2026, 12, 31), D(2027, 1, 4), D(2027, 2, 19), D(2027, 2, 26))], [False, False, True, True, False, False, True])
+
+    def test_new_year(self):
+        D = dt.date
+        for s, ref, want in (("12/31", D(2027, 1, 1), D(2026, 12, 31)), ("12/31", D(2027, 1, 4), D(2026, 12, 31)), ("1/4", D(2027, 1, 5), D(2027, 1, 4)), ("12/31", D(2026, 12, 31), D(2026, 12, 31)),
+                             ("1/4", D(2026, 12, 31), D(2027, 1, 4)), ("12/28", D(2026, 12, 29), D(2026, 12, 28)), ("6/30", D(2027, 7, 1), D(2027, 6, 30)), ("7/1", D(2027, 6, 30), D(2027, 7, 1))):
+            self.assertEqual(gate.md(s, ref), want, (s, ref))
+        # 元旦那期：市場日期是去年 12/31，布蘭特剛好換成 3 月合約，兩邊一致就不該擋
+        mo = at("morning.json", "0415039")
+        prev = json.loads(json.dumps(mo))
+        prev["date"], prev["markets"]["brent"] = "2026-12-31", {"close": 90.3, "chgPct": 0.2, "date": "12/30"}
+        mo["date"], mo["markets"] = "2027-01-01", {"brent": {"close": 87.6, "chgPct": -0.44, "date": "12/31"}, "spx": {"close": 7400.0, "chgPct": 0.1, "date": "12/31"}}
+        truth = {"brent": {"date": "2026-12-31", "close": 87.61, "chgPct": -0.43}, "spx": {"date": "2026-12-31", "close": 7450.0, "chgPct": 0.78}}
+        self.assertEqual([x["where"] for x in gate.check_morning(mo, prev, truth).blocks() if x["where"].startswith("markets")], ["markets.spx"])
+        # 1/5 那期漏改、還停在去年的數字：要換成新的
+        mo["date"] = "2027-01-05"
+        self.assertEqual(gate.fill(mo, {"spx": {"date": "2027-01-04", "close": 7460.0, "chgPct": 0.1}})[0]["markets"]["spx"]["date"], "1/4")
+
+    def test_paper_moves_to_new_contract(self):
+        c, p, _ = self.REAL[1]
+        mo = at("morning.json", c)
+        mo["date"], mo["markets"]["brent"] = "2026-12-30", {"close": 87.6, "chgPct": -0.44, "date": "12/29"}      # 改報 3 月合約
+        rep = gate.check_morning(mo, at("morning.json", c), {"brent": {"date": "2026-12-29", "close": 87.61, "chgPct": -0.43}})
+        self.assertEqual([x for x in rep.blocks() if x["where"] == "markets.brent"], [])
+
+
+class Record(unittest.TestCase):
+    """關卡改過檔案的早上，「已推播」也要記得進去（12/28、12/29 沒記到）"""
+
+    def test_push_is_recorded(self):
+        for wf in ("morning-push", "daily-update"):
+            y = (ROOT / f".github/workflows/{wf}.yml").read_text(encoding="utf-8")
+            step = textwrap.dedent(y.split("- name: 記下已推播", 1)[1].split("run: |\n", 1)[1].split("\n      - ", 1)[0])
+            with tempfile.TemporaryDirectory() as t:
+                run = lambda c, d=t: subprocess.run(["bash", "-e", "-c", c], cwd=d, capture_output=True, text=True)
+                run("git init -q --bare r.git; git clone -q r.git a; cd a; git config user.name x; git config user.email x@x; for f in morning data push_state; do echo 1 > $f.json; done; git add .; git commit -qm i; git push -q -u origin HEAD")
+                a = Path(t) / "a"
+                for f in ("morning", "data", "push_state"):
+                    (a / f"{f}.json").write_text("2")
+                run(step.replace("sleep 5", "sleep 0"), a)
+                self.assertEqual(run("git --git-dir r.git show HEAD:push_state.json").stdout, "2", wf)
+                self.assertEqual(run("git --git-dir r.git show HEAD:morning.json").stdout, "1\n", wf)      # 只記推播，不順手改別的
 
 
 if __name__ == "__main__":
