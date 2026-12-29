@@ -78,6 +78,31 @@ def alerts(data, prev, cfg):
     return [f"🔴 {t}" for t in red] + [f"🟡 {t}" for t in yellow] + [f"🟢 {t}" for t in green]
 
 
+def ex_tomorrow(data, cfg):
+    """下一個交易日除息的標的。預設關閉（alerts.json 的 dividend_reminder.enabled）。
+    只看 alerts.json 裡那份公開的固定名單，不看任何人的持股；讀不到資料就不寫，不影響晚報。"""
+    try:
+        if not (cfg.get("dividend_reminder") or {}).get("enabled"):
+            return ""
+        with open("dividends.json", encoding="utf-8") as f:
+            v = json.load(f)
+        d = dt.date.fromisoformat(data["asOf"]) + dt.timedelta(1)
+        n = lambda x: int(f"{x:%Y%m%d}")  # noqa: E731
+        while (d.weekday() >= 5 and n(d) not in v["cal"]["extra"]) or n(d) in v["cal"]["closed"]:
+            d += dt.timedelta(1)
+        out = []
+        for code in cfg["names"]:
+            for r in v["rows"].get(code, []):
+                if r[0] == n(d) and (r[1] or r[1] is None or r[2]):
+                    what = "、".join(([f"每股 {r[1]:.4f}".rstrip("0").rstrip(".") + " 元"] if r[1] else ["金額待公告"] if r[1] is None else [])
+                                    + ([f"每千股配 {r[2] * 1000:g} 股"] if r[2] else []))
+                    out.append(f"・{tag(cfg, code)} {what}")
+        return f"\n{d.month}/{d.day} 除息（今天收盤時已持有的就領得到）\n" + "\n".join(out) + "\n" if out else ""
+    except Exception as e:  # noqa: BLE001
+        print("除息提醒略過：", repr(e)[:120])
+        return ""
+
+
 def message(data, prev, cfg, url="", note=""):
     m = data["market"]
     state = "空頭" if m["idx"] < m["ma60"] and m["dir"] == "down" else "多頭" if m["idx"] > m["ma60"] and m["dir"] == "up" else "盤整"
@@ -86,6 +111,7 @@ def message(data, prev, cfg, url="", note=""):
     text = (f"掌聲股利戰情室｜{data['asOf']} 收盤\n大盤：{state}\n加權 {m['idx']:,.2f}（{fmt_pct(m.get('chg'))}）\n"
             f"MA60 {m['ma60']:,.2f}，乖離 {m['bias']:+.2f}%，MA60{'下彎' if m['dir'] == 'down' else '上彎'}\n")
     text += "\n警示\n" + "\n".join(lines[:top]) + (f"\n…另有 {more} 則，詳見網頁" if more > 0 else "") + "\n" if lines else "\n警示：今日無觸發\n"
+    text += ex_tomorrow(data, cfg)
     if note:
         text += f"\n{note}\n"
     return text + f"\n持股健檢、觀察名單與今日新聞：{url}"
