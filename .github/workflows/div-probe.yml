@@ -6,26 +6,16 @@ on:
 permissions:
   contents: write
 jobs:
-  dry:                     # 和正式 workflow 相同的步驟與路徑，結果只存在這個分支
+  headers:                 # 正式站的 JSON 有沒有壓縮、能不能用 ETag 重複利用
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-        with: {ref: dividends}
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - uses: actions/cache/restore@v4
-        with:
-          path: .market-cache
-          key: market-${{ github.run_id }}
-          restore-keys: market-
       - run: |
-          (time python dividends.py --force) 2>&1 | tee run.log
-          ls -la .market-cache >> run.log 2>&1 || true
-          python dividends.py >> run.log 2>&1
-          mkdir -p /tmp/o && cp run.log dividends.json dividends-hist.json /tmp/o/
-      - uses: actions/checkout@v4
-        with: {ref: dividends-data}
-      - run: |
-          git config user.name "div-bot" && git config user.email "daily-bot@users.noreply.github.com"
-          mkdir -p probe/run2 && cp /tmp/o/* probe/run2/ && git add -A probe && git commit -qm "dry run 2" && for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 4; done
+          mkdir -p probe/hdr
+          U=https://leppjoe1020.github.io/Stocks/universe.json
+          { curl -sD - -o a.gz -H 'Accept-Encoding: gzip' -w 'bytes=%{size_download} time=%{time_total}\n' $U
+            E=$(curl -sI -H 'Accept-Encoding: gzip' $U | tr -d '\r' | sed -n 's/^etag: //Ip'); echo "etag=$E"
+            curl -s -o /dev/null -H 'Accept-Encoding: gzip' -H "If-None-Match: $E" -w 'again: http=%{http_code} bytes=%{size_download}\n' $U; } > probe/hdr/out.txt 2>&1
+          rm -f a.gz; git config user.name "div-bot"; git config user.email "daily-bot@users.noreply.github.com"
+          git add probe/hdr && git commit -qm "pages headers" && git pull --rebase -q && git push -q
