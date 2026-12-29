@@ -45,3 +45,7 @@ if W == "mops":
     for y in range(116, 104, -1):
         for k in ("sii", "otc"):
             go(f"mops_{k}_{y}", M + "ajax_t108sb27", urllib.parse.urlencode(dict(encodeURIComponent=1, step=1, firstin=1, off=1, TYPEK=k, year=str(y), month="", b_date="", e_date="", type="")).encode(), F, 5.0)
+if W == "fix":
+    for y in (2021, 2024):
+        for h, a, b in (("a", "01%2F01", "06%2F30"), ("b", "07%2F01", "12%2F31")):
+            go(f"otcex_{y}{h}", O + f"bulletin/exDailyQ?startDate={y}%2F{a}&endDate={y}%2F{b}&response=json", gap=5.0)
