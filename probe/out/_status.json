@@ -1,0 +1,163 @@
+{
+ "mops_sii_115": [
+  200,
+  634428,
+  "text/html; charset=UTF-8",
+  2.2
+ ],
+ "mops_otc_115_07": [
+  200,
+  91003,
+  "text/html; charset=UTF-8",
+  1.8
+ ],
+ "mops_sii_116": [
+  200,
+  2617,
+  "text/html; charset=UTF-8",
+  1.7
+ ],
+ "mops_new_27": [
+  200,
+  65,
+  "text/html;charset=UTF-8",
+  3.1
+ ],
+ "mops_new_19": [
+  200,
+  1455,
+  "application/json;charset=UTF-8",
+  0.5
+ ],
+ "etfdiv_0050": [
+  200,
+  17535,
+  "application/json;charset=UTF-8",
+  71.5
+ ],
+ "etfdiv_all": [
+  200,
+  1312329,
+  "application/json;charset=UTF-8",
+  2.7
+ ],
+ "etfdiv_page": [
+  200,
+  1887965,
+  "text/html;charset=utf-8",
+  1.9
+ ],
+ "etfdiv_csv": [
+  200,
+  3214571,
+  "text/html;charset=utf-8",
+  2.6
+ ],
+ "twt48u": [
+  200,
+  6260,
+  "application/json;charset=UTF-8",
+  0.7
+ ],
+ "oa_twt48u": [
+  200,
+  4773,
+  "application/json",
+  1.0
+ ],
+ "oa_t187ap45": [
+  200,
+  2583995,
+  "application/json",
+  1.8
+ ],
+ "oa_swagger": [
+  200,
+  309984,
+  "application/json",
+  1.5
+ ],
+ "tpex_swagger": [
+  200,
+  476923,
+  "application/json",
+  22.6
+ ],
+ "tpex_prepost": [
+  "ERR",
+  "<HTTPError 525: '<none>'>",
+  11.1
+ ],
+ "tpex_prepost2": [
+  200,
+  11865,
+  "text/html",
+  4.6
+ ],
+ "split": [
+  200,
+  1890,
+  "application/json;charset=UTF-8",
+  1.6
+ ],
+ "sitca": [
+  200,
+  534,
+  "text/html",
+  1.4
+ ],
+ "ystock_0050": [
+  200,
+  389940,
+  "text/html; charset=utf-8",
+  1.5
+ ],
+ "ystock_0056": [
+  200,
+  352624,
+  "text/html; charset=utf-8",
+  1.4
+ ],
+ "ystock_00981A": [
+  200,
+  303711,
+  "text/html; charset=utf-8",
+  0.7
+ ],
+ "ystock_00403A": [
+  200,
+  291560,
+  "text/html; charset=utf-8",
+  0.7
+ ],
+ "ystock_009816": [
+  200,
+  291726,
+  "text/html; charset=utf-8",
+  0.9
+ ],
+ "ystock_006208": [
+  200,
+  366269,
+  "text/html; charset=utf-8",
+  0.7
+ ],
+ "ystock_2330": [
+  200,
+  448036,
+  "text/html; charset=utf-8",
+  1.1
+ ],
+ "etf_info_0056": [
+  200,
+  33165,
+  "text/html;charset=utf-8",
+  53.5
+ ],
+ "tpex_etf": [
+  200,
+  4986,
+  "text/html",
+  1.7
+ ]
+}

@@ -1,0 +1,2762 @@
+
+
+
+<html>
+<head>
+	<title>公開資訊觀測站</title>
+	
+	
+	<link href="css/css2.css" rel="stylesheet" type="text/css" Media="Screen"/> 
+	
+	<script type="text/javascript" src="js/mops2.js"></script>
+	
+	
+	
+</head>
+
+<body>
+
+
+<div id="div01" >
+<br><span class='reportName'>公司股利分派公告資料彙總表</span>
+<form action='/mops/web/ajax_t108sb27' method='post' onsubmit='return false;' name='fm'>
+<input type='hidden' name='firstin' value='true'>
+<input type='hidden' name='step' value='10'>
+<input type='hidden' name='filename' value='t108sb27_20261229_085851110.csv'>
+<table class='noBorder' align='center' width='100%'><tr><td align='left'><button style='background-color:transparent;border:0;cursor:pointer;text-decoration:underline;' onclick="action='/server-java/t105sb02';submit();"><img src='images/bu_03.gif' hspace='3' ></button></td></tr></table>
+</form>
+<適用停止過戶期間規定之公司>
+<table class='hasBorder'>
+<tr class='tblHead'><th rowspan='2'>公司代號</th><th rowspan='2'>公司名稱</th><th rowspan='2'>股利所屬期間</th><th rowspan='2'>權利分派基準日</th><th colspan='3'>股票股利</th><th colspan='5'>現金股利</th><th rowspan='2'>現金增資總股數(股)</th><th rowspan='2'>現金增資認股比率(%)</th><th rowspan='2'>現金增資認購價(元/股)</th><th rowspan='2'>參加分派總股數</th><th rowspan='2'>公告日期</th><th rowspan='2'>公告時間</th><th rowspan='2'>普通股每股面額</th></tr><tr class='tblHead'><th>盈餘轉增資配股(元/股)</th><th>法定盈餘公積、資本公積轉增資配股(元/股)</th><th>除權交易日</th><th>盈餘分配之股東現金股利(元/股)</th><th>法定盈餘公積、資本公積發放之現金(元/股)</th><th>特別股配發現金股利(元/股)</th><th>除息交易日</th><th>現金股利發放日</th></tr>
+<tr class='even'>
+<td align='center'>1240</td><td align='center'>茂生農經</td><td align='center'>114年</td>
+<td align='center'>115/07/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>3</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/15</td>
+<td align='center'>115/08/12</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         44,232,373</td>
+<td align='center'>115/07/01</td>
+<td align='center'>09:02:04</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>1785</td><td align='center'>光洋科</td><td align='center'>114年</td>
+<td align='center'>115/07/22</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2.000099</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/16</td>
+<td align='center'>115/08/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        595,950,743</td>
+<td align='center'>115/07/01</td>
+<td align='center'>16:55:30</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>2073</td><td align='center'>雄順</td><td align='center'>資本公積配發現金</td>
+<td align='center'>115/08/01</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.3</td>
+<td align='right'></td>
+<td align='center'>115/07/24</td>
+<td align='center'>115/08/20</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         27,500,000</td>
+<td align='center'>115/07/10</td>
+<td align='center'>14:39:40</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>2596</td><td align='center'>綠意</td><td align='center'>114年</td>
+<td align='center'>115/08/05</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/30</td>
+<td align='center'>115/08/26</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        100,000,000</td>
+<td align='center'>115/07/15</td>
+<td align='center'>09:41:49</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>2640</td><td align='center'>大車隊</td><td align='center'>114年</td>
+<td align='center'>115/07/26</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>8</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/20</td>
+<td align='center'>115/08/07</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         59,264,956</td>
+<td align='center'>115/07/09</td>
+<td align='center'>09:30:53</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>2948</td><td align='center'>寶陞</td><td align='center'>114年</td>
+<td align='center'>115/08/16</td>
+<td align='right'>0.3225806452</td>
+<td>&nbsp;</td>
+<td align='center'>115/08/10</td>
+<td align='right'>1.92865032</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/10</td>
+<td align='center'>115/08/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         31,000,000</td>
+<td align='center'>115/07/27</td>
+<td align='center'>23:10:08</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>2949</td><td align='center'>欣新網</td><td align='center'>114年</td>
+<td align='center'>115/08/06</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2.03099616</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/30</td>
+<td align='center'>115/08/27</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         29,681,100</td>
+<td align='center'>115/07/14</td>
+<td align='center'>08:08:59</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3081</td><td align='center'>聯亞</td><td align='center'>114年</td>
+<td align='center'>115/07/21</td>
+<td align='right'>1</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/15</td>
+<td align='right'>3</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/15</td>
+<td align='center'>115/08/19</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         92,517,277</td>
+<td align='center'>115/07/01</td>
+<td align='center'>16:42:25</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3083</td><td align='center'>網龍</td><td align='center'>114年</td>
+<td align='center'>115/07/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.33</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/17</td>
+<td align='center'>115/08/19</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         86,486,858</td>
+<td align='center'>115/07/03</td>
+<td align='center'>16:24:43</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3088</td><td align='center'>艾訊</td><td align='center'>114年</td>
+<td align='center'>115/07/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2.93044459</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/23</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        111,071,218</td>
+<td align='center'>115/07/08</td>
+<td align='center'>14:13:28</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3131</td><td align='center'>弘塑</td><td align='center'>114年</td>
+<td align='center'>115/08/04</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>46.08446132</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/29</td>
+<td align='center'>115/08/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         28,803,550</td>
+<td align='center'>115/07/14</td>
+<td align='center'>23:18:23</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3152</td><td align='center'>璟德</td><td align='center'>114年</td>
+<td align='center'>115/08/12</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>7.11102372</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/06</td>
+<td align='center'>115/09/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         39,016,200</td>
+<td align='center'>115/07/22</td>
+<td align='center'>17:51:43</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3163</td><td align='center'>波若威</td><td align='center'>114年</td>
+<td align='center'>115/08/03</td>
+<td align='right'>1.75</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/28</td>
+<td align='right'>1.75</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/28</td>
+<td align='center'>115/08/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         80,540,741</td>
+<td align='center'>115/07/14</td>
+<td align='center'>16:20:17</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3206</td><td align='center'>志豐</td><td align='center'>114年</td>
+<td align='center'>115/07/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/23</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         58,916,621</td>
+<td align='center'>115/07/08</td>
+<td align='center'>11:42:38</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3219</td><td align='center'>倚強科</td><td align='center'>114年</td>
+<td align='center'>115/07/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.359535</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/23</td>
+<td align='center'>115/08/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         71,774,040</td>
+<td align='center'>115/07/09</td>
+<td align='center'>17:34:55</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='tblHead'><th rowspan='2'>公司代號</th><th rowspan='2'>公司名稱</th><th rowspan='2'>股利所屬期間</th><th rowspan='2'>權利分派基準日</th><th colspan='3'>股票股利</th><th colspan='5'>現金股利</th><th rowspan='2'>現金增資總股數(股)</th><th rowspan='2'>現金增資認股比率(%)</th><th rowspan='2'>現金增資認購價(元/股)</th><th rowspan='2'>參加分派總股數</th><th rowspan='2'>公告日期</th><th rowspan='2'>公告時間</th><th rowspan='2'>普通股每股面額</th></tr><tr class='tblHead'><th>盈餘轉增資配股(元/股)</th><th>法定盈餘公積、資本公積轉增資配股(元/股)</th><th>除權交易日</th><th>盈餘分配之股東現金股利(元/股)</th><th>法定盈餘公積、資本公積發放之現金(元/股)</th><th>特別股配發現金股利(元/股)</th><th>除息交易日</th><th>現金股利發放日</th></tr>
+<tr class='odd'>
+<td align='center'>3227</td><td align='center'>原相</td><td align='center'>114年</td>
+<td align='center'>115/07/19</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>10.00700533</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/13</td>
+<td align='center'>115/08/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        151,912,842</td>
+<td align='center'>115/07/06</td>
+<td align='center'>19:20:56</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3232</td><td align='center'>昱捷</td><td align='center'>114年</td>
+<td align='center'>115/08/19</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.3</td>
+<td align='right'>0.2</td>
+<td align='right'></td>
+<td align='center'>115/08/13</td>
+<td align='center'>115/09/15</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         46,567,865</td>
+<td align='center'>115/07/31</td>
+<td align='center'>09:24:25</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3285</td><td align='center'>微端</td><td align='center'>114年</td>
+<td align='center'>115/08/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/27</td>
+<td align='center'>115/08/20</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         42,735,324</td>
+<td align='center'>115/07/08</td>
+<td align='center'>11:26:13</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3289</td><td align='center'>宜特</td><td align='center'>114年第4季</td>
+<td align='center'>115/08/11</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.1984133</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/05</td>
+<td align='center'>115/08/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         86,746,371</td>
+<td align='center'>115/07/22</td>
+<td align='center'>13:58:09</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3306</td><td align='center'>鼎天</td><td align='center'>114年</td>
+<td align='center'>115/08/09</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.7</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/03</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         50,607,702</td>
+<td align='center'>115/07/21</td>
+<td align='center'>19:34:56</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3332</td><td align='center'>幸康</td><td align='center'>114年</td>
+<td align='center'>115/08/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/04</td>
+<td align='center'>115/08/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         48,104,246</td>
+<td align='center'>115/07/17</td>
+<td align='center'>14:17:23</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3379</td><td align='center'>彬台</td><td align='center'>114年</td>
+<td align='center'>115/08/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.2</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/27</td>
+<td align='center'>115/08/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         38,041,748</td>
+<td align='center'>115/07/13</td>
+<td align='center'>16:48:10</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3390</td><td align='center'>旭軟</td><td align='center'>114年</td>
+<td align='center'>115/08/17</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.19906365</td>
+<td align='right'></td>
+<td align='center'>115/08/11</td>
+<td align='center'>115/08/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         79,329,659</td>
+<td align='center'>115/07/27</td>
+<td align='center'>17:53:36</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3444</td><td align='center'>利機</td><td align='center'>114年</td>
+<td align='center'>115/07/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.8</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/23</td>
+<td align='center'>115/08/27</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         44,996,877</td>
+<td align='center'>115/07/13</td>
+<td align='center'>15:27:49</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3465</td><td align='center'>進泰電子</td><td align='center'>不適用</td>
+<td align='center'>115/07/20</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/14</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>          7,000,000</td>
+<td align='right'>15.85061385</td>
+<td align='right'>         30.00</td>
+<td align='center'>         35,329,862</td>
+<td align='center'>115/07/07</td>
+<td align='center'>17:54:47</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3483</td><td align='center'>力致</td><td align='center'>114年</td>
+<td align='center'>115/08/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>3</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/04</td>
+<td align='center'>115/09/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         98,049,257</td>
+<td align='center'>115/07/20</td>
+<td align='center'>15:53:33</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3491</td><td align='center'>昇達科</td><td align='center'>114年</td>
+<td align='center'>115/07/30</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>6</td>
+<td align='right'>0.8</td>
+<td align='right'></td>
+<td align='center'>115/07/23</td>
+<td align='center'>115/08/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         68,805,125</td>
+<td align='center'>115/07/09</td>
+<td align='center'>17:41:12</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3516</td><td align='center'>亞帝歐</td><td align='center'>114年</td>
+<td align='center'>115/08/14</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.2</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/06</td>
+<td align='center'>115/09/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         59,560,874</td>
+<td align='center'>115/07/13</td>
+<td align='center'>14:33:07</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3527</td><td align='center'>聚積</td><td align='center'>114年</td>
+<td align='center'>115/08/04</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/29</td>
+<td align='center'>115/08/26</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         44,445,125</td>
+<td align='center'>115/07/08</td>
+<td align='center'>14:10:43</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3537</td><td align='center'>堡達</td><td align='center'>114年</td>
+<td align='center'>115/08/04</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/29</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         56,242,979</td>
+<td align='center'>115/07/03</td>
+<td align='center'>10:25:01</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='tblHead'><th rowspan='2'>公司代號</th><th rowspan='2'>公司名稱</th><th rowspan='2'>股利所屬期間</th><th rowspan='2'>權利分派基準日</th><th colspan='3'>股票股利</th><th colspan='5'>現金股利</th><th rowspan='2'>現金增資總股數(股)</th><th rowspan='2'>現金增資認股比率(%)</th><th rowspan='2'>現金增資認購價(元/股)</th><th rowspan='2'>參加分派總股數</th><th rowspan='2'>公告日期</th><th rowspan='2'>公告時間</th><th rowspan='2'>普通股每股面額</th></tr><tr class='tblHead'><th>盈餘轉增資配股(元/股)</th><th>法定盈餘公積、資本公積轉增資配股(元/股)</th><th>除權交易日</th><th>盈餘分配之股東現金股利(元/股)</th><th>法定盈餘公積、資本公積發放之現金(元/股)</th><th>特別股配發現金股利(元/股)</th><th>除息交易日</th><th>現金股利發放日</th></tr>
+<tr class='even'>
+<td align='center'>3540</td><td align='center'>曜越</td><td align='center'>114年</td>
+<td align='center'>115/08/04</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.25737554</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/29</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         84,458,548</td>
+<td align='center'>115/07/13</td>
+<td align='center'>18:04:06</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3548</td><td align='center'>兆利</td><td align='center'>114年</td>
+<td align='center'>115/08/03</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/28</td>
+<td align='center'>115/08/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         67,744,175</td>
+<td align='center'>115/07/13</td>
+<td align='center'>16:51:19</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3551</td><td align='center'>世禾</td><td align='center'>114年</td>
+<td align='center'>115/07/24</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2.4</td>
+<td align='right'>2.4</td>
+<td align='right'></td>
+<td align='center'>115/07/16</td>
+<td align='center'>115/08/14</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         61,736,890</td>
+<td align='center'>115/07/01</td>
+<td align='center'>16:59:48</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3552</td><td align='center'>同致</td><td align='center'>114年</td>
+<td align='center'>115/08/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/27</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         97,918,334</td>
+<td align='center'>115/07/13</td>
+<td align='center'>11:43:57</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3587</td><td align='center'>閎康</td><td align='center'>114年</td>
+<td align='center'>115/08/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>4.20831878</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/27</td>
+<td align='center'>115/08/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         71,684,696</td>
+<td align='center'>115/07/13</td>
+<td align='center'>11:56:24</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3611</td><td align='center'>鼎翰</td><td align='center'>114年</td>
+<td align='center'>115/07/26</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>10</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/20</td>
+<td align='center'>115/08/14</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         47,554,634</td>
+<td align='center'>115/07/03</td>
+<td align='center'>14:25:32</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3615</td><td align='center'>安可</td><td align='center'>114年</td>
+<td align='center'>115/07/24</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.7</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/16</td>
+<td align='center'>115/08/14</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         68,466,976</td>
+<td align='center'>115/07/01</td>
+<td align='center'>18:17:56</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3687</td><td align='center'>歐買尬</td><td align='center'>114年</td>
+<td align='center'>115/07/24</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2.00283945</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/16</td>
+<td align='center'>115/08/18</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         30,124,059</td>
+<td align='center'>115/07/01</td>
+<td align='center'>15:23:45</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>3689</td><td align='center'>湧德</td><td align='center'>114年</td>
+<td align='center'>115/08/09</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>3.64839886</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/03</td>
+<td align='center'>115/08/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         89,508,815</td>
+<td align='center'>115/07/17</td>
+<td align='center'>18:21:45</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>3709</td><td align='center'>鑫聯大投控</td><td align='center'>114年</td>
+<td align='center'>115/08/16</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2.15652134</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/10</td>
+<td align='center'>115/09/03</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        145,569,450</td>
+<td align='center'>115/07/24</td>
+<td align='center'>17:35:33</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>4107</td><td align='center'>邦特</td><td align='center'>114年</td>
+<td align='center'>115/08/03</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>5.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/28</td>
+<td align='center'>115/08/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         69,298,336</td>
+<td align='center'>115/07/08</td>
+<td align='center'>17:33:11</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>4114</td><td align='center'>健喬</td><td align='center'>114年</td>
+<td align='center'>115/07/25</td>
+<td align='right'>0.64876482</td>
+<td align='right'>0.14971496</td>
+<td align='center'>115/07/17</td>
+<td align='right'>0.8483847</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/17</td>
+<td align='center'>115/08/20</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        504,133,636</td>
+<td align='center'>115/07/03</td>
+<td align='center'>16:22:30</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>4120</td><td align='center'>友華</td><td align='center'>114年</td>
+<td align='center'>115/07/26</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>4</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/20</td>
+<td align='center'>115/08/06</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         86,747,119</td>
+<td align='center'>115/07/07</td>
+<td align='center'>09:36:24</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>4123</td><td align='center'>晟德</td><td align='center'>114年</td>
+<td align='center'>115/08/23</td>
+<td align='right'>0.4990554083</td>
+<td>&nbsp;</td>
+<td align='center'>115/08/17</td>
+<td align='right'>1.74669389</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/17</td>
+<td align='center'>115/09/11</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        759,637,234</td>
+<td align='center'>115/07/31</td>
+<td align='center'>15:02:21</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>4129</td><td align='center'>聯合</td><td align='center'>114年</td>
+<td align='center'>115/07/29</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>4.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/23</td>
+<td align='center'>115/08/20</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         96,437,650</td>
+<td align='center'>115/07/08</td>
+<td align='center'>17:43:46</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='tblHead'><th rowspan='2'>公司代號</th><th rowspan='2'>公司名稱</th><th rowspan='2'>股利所屬期間</th><th rowspan='2'>權利分派基準日</th><th colspan='3'>股票股利</th><th colspan='5'>現金股利</th><th rowspan='2'>現金增資總股數(股)</th><th rowspan='2'>現金增資認股比率(%)</th><th rowspan='2'>現金增資認購價(元/股)</th><th rowspan='2'>參加分派總股數</th><th rowspan='2'>公告日期</th><th rowspan='2'>公告時間</th><th rowspan='2'>普通股每股面額</th></tr><tr class='tblHead'><th>盈餘轉增資配股(元/股)</th><th>法定盈餘公積、資本公積轉增資配股(元/股)</th><th>除權交易日</th><th>盈餘分配之股東現金股利(元/股)</th><th>法定盈餘公積、資本公積發放之現金(元/股)</th><th>特別股配發現金股利(元/股)</th><th>除息交易日</th><th>現金股利發放日</th></tr>
+<tr class='odd'>
+<td align='center'>4167</td><td align='center'>松瑞藥</td><td align='center'>114年</td>
+<td align='center'>115/08/03</td>
+<td align='right'>0.68</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/28</td>
+<td align='right'>0.80456341</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/28</td>
+<td align='center'>115/08/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        310,444,107</td>
+<td align='center'>115/07/14</td>
+<td align='center'>16:25:22</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>4401</td><td align='center'>東隆興</td><td align='center'>114年</td>
+<td align='center'>115/08/06</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.6</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/30</td>
+<td align='center'>115/08/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        122,692,012</td>
+<td align='center'>115/07/16</td>
+<td align='center'>21:18:32</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>4413</td><td align='center'>飛寶企業</td><td align='center'>114年</td>
+<td align='center'>115/07/22</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.3</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/16</td>
+<td align='center'>115/08/12</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         31,314,689</td>
+<td align='center'>115/07/01</td>
+<td align='center'>18:43:47</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>4432</td><td align='center'>銘旺實</td><td align='center'>114年</td>
+<td align='center'>115/08/23</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.4</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/17</td>
+<td align='center'>115/09/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         50,589,000</td>
+<td align='center'>115/07/06</td>
+<td align='center'>14:17:07</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>4506</td><td align='center'>崇友</td><td align='center'>114年</td>
+<td align='center'>115/07/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>5.3</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/22</td>
+<td align='center'>115/08/12</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        177,012,000</td>
+<td align='center'>115/07/08</td>
+<td align='center'>09:37:21</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>4549</td><td align='center'>桓達</td><td align='center'>114年</td>
+<td align='center'>115/08/04</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>3</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/29</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         57,002,445</td>
+<td align='center'>115/07/14</td>
+<td align='center'>10:37:02</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>4561</td><td align='center'>健椿</td><td align='center'>114年</td>
+<td align='center'>115/08/01</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.2</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/24</td>
+<td align='center'>115/08/19</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         58,521,619</td>
+<td align='center'>115/07/09</td>
+<td align='center'>15:43:33</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>4565</td><td align='center'>宏偉</td><td align='center'>114年</td>
+<td align='center'>115/08/09</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>6</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/03</td>
+<td align='center'>115/08/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         61,740,000</td>
+<td align='center'>115/07/22</td>
+<td align='center'>16:39:03</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>4568</td><td align='center'>科際精密</td><td align='center'>114年</td>
+<td align='center'>115/07/22</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.98027127</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/16</td>
+<td align='center'>115/08/07</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         31,933,125</td>
+<td align='center'>115/07/01</td>
+<td align='center'>17:43:39</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>4580</td><td align='center'>捷流閥業</td><td align='center'>114年</td>
+<td align='center'>115/08/17</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>4</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/11</td>
+<td align='center'>115/09/03</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         46,803,109</td>
+<td align='center'>115/07/16</td>
+<td align='center'>16:12:55</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>4584</td><td align='center'>君帆</td><td align='center'>114年</td>
+<td align='center'>115/08/07</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/30</td>
+<td align='center'>115/08/20</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         30,002,400</td>
+<td align='center'>115/07/13</td>
+<td align='center'>17:04:42</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>4744</td><td align='center'>皇將</td><td align='center'>114年</td>
+<td align='center'>115/08/17</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/11</td>
+<td align='center'>115/09/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         55,471,450</td>
+<td align='center'>115/07/27</td>
+<td align='center'>18:26:45</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>4767</td><td align='center'>誠泰科技</td><td align='center'>114年</td>
+<td align='center'>115/08/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.1</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/27</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         31,415,000</td>
+<td align='center'>115/07/09</td>
+<td align='center'>09:12:47</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>4905</td><td align='center'>台聯電</td><td align='center'>114年</td>
+<td align='center'>115/09/06</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/31</td>
+<td align='center'>115/09/24</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         29,260,044</td>
+<td align='center'>115/07/30</td>
+<td align='center'>11:48:13</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>4911</td><td align='center'>德英</td><td align='center'>114年</td>
+<td align='center'>115/08/03</td>
+<td align='right'>0.79999993</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/28</td>
+<td align='right'>1.1660682</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/28</td>
+<td align='center'>115/08/20</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         63,719,568</td>
+<td align='center'>115/07/07</td>
+<td align='center'>08:57:45</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='tblHead'><th rowspan='2'>公司代號</th><th rowspan='2'>公司名稱</th><th rowspan='2'>股利所屬期間</th><th rowspan='2'>權利分派基準日</th><th colspan='3'>股票股利</th><th colspan='5'>現金股利</th><th rowspan='2'>現金增資總股數(股)</th><th rowspan='2'>現金增資認股比率(%)</th><th rowspan='2'>現金增資認購價(元/股)</th><th rowspan='2'>參加分派總股數</th><th rowspan='2'>公告日期</th><th rowspan='2'>公告時間</th><th rowspan='2'>普通股每股面額</th></tr><tr class='tblHead'><th>盈餘轉增資配股(元/股)</th><th>法定盈餘公積、資本公積轉增資配股(元/股)</th><th>除權交易日</th><th>盈餘分配之股東現金股利(元/股)</th><th>法定盈餘公積、資本公積發放之現金(元/股)</th><th>特別股配發現金股利(元/股)</th><th>除息交易日</th><th>現金股利發放日</th></tr>
+<tr class='even'>
+<td align='center'>4933</td><td align='center'>友輝</td><td align='center'>114年</td>
+<td align='center'>115/07/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2.88744052</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/23</td>
+<td align='center'>115/08/24</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         82,662,675</td>
+<td align='center'>115/07/09</td>
+<td align='center'>17:46:36</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>4971</td><td align='center'>IET-KY</td><td align='center'>114年</td>
+<td align='center'>115/08/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.84741153</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/27</td>
+<td align='center'>115/10/27</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         47,185,743</td>
+<td align='center'>115/07/15</td>
+<td align='center'>17:24:17</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>5014</td><td align='center'>建錩</td><td align='center'>114年</td>
+<td align='center'>115/08/09</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/03</td>
+<td align='center'>115/08/24</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        183,265,054</td>
+<td align='center'>115/07/17</td>
+<td align='center'>17:27:43</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>5263</td><td align='center'>智崴</td><td align='center'>不適用</td>
+<td align='center'>115/08/01</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/24</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>          5,000,000</td>
+<td align='right'>5.638814929</td>
+<td align='right'>         85.80</td>
+<td align='center'>         70,936,891</td>
+<td align='center'>115/07/17</td>
+<td align='center'>18:28:31</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>5386</td><td align='center'>青雲</td><td align='center'>114年</td>
+<td align='center'>115/07/26</td>
+<td align='right'>5</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/20</td>
+<td align='right'>1.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/20</td>
+<td align='center'>115/08/14</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         36,080,881</td>
+<td align='center'>115/07/07</td>
+<td align='center'>09:33:48</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>5410</td><td align='center'>國眾</td><td align='center'>114年</td>
+<td align='center'>115/08/05</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2.07469706</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/30</td>
+<td align='center'>115/08/26</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         93,368,623</td>
+<td align='center'>115/07/14</td>
+<td align='center'>09:31:59</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>5439</td><td align='center'>高技</td><td align='center'>114年</td>
+<td align='center'>115/07/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>7.19992263</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/22</td>
+<td align='center'>115/08/14</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         92,976,751</td>
+<td align='center'>115/07/06</td>
+<td align='center'>18:18:54</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>5450</td><td align='center'>南良</td><td align='center'>114年</td>
+<td align='center'>115/08/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.25</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/04</td>
+<td align='center'>115/09/04</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        122,403,239</td>
+<td align='center'>115/07/17</td>
+<td align='center'>09:21:11</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>5457</td><td align='center'>宣德</td><td align='center'>114年</td>
+<td align='center'>115/08/05</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.50020312</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/30</td>
+<td align='center'>115/08/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        196,428,800</td>
+<td align='center'>115/07/13</td>
+<td align='center'>18:18:45</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>5488</td><td align='center'>松普</td><td align='center'>114年</td>
+<td align='center'>115/08/01</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.06</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/24</td>
+<td align='center'>115/08/20</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         91,586,124</td>
+<td align='center'>115/07/13</td>
+<td align='center'>16:27:54</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>5548</td><td align='center'>安倉</td><td align='center'>114年</td>
+<td align='center'>115/07/27</td>
+<td align='right'>0.6425025913</td>
+<td align='right'>0.2471164864</td>
+<td align='center'>115/07/21</td>
+<td align='right'>0.98846548</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/21</td>
+<td align='center'>115/08/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         58,520,013</td>
+<td align='center'>115/07/07</td>
+<td align='center'>11:49:34</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6016</td><td align='center'>康和證</td><td align='center'>114年</td>
+<td align='center'>115/08/02</td>
+<td align='right'>1.25</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/27</td>
+<td align='right'>0.155</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/27</td>
+<td align='center'>115/08/20</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        686,595,508</td>
+<td align='center'>115/07/13</td>
+<td align='center'>15:50:34</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6023</td><td align='center'>元大期貨</td><td align='center'>不適用</td>
+<td align='center'>115/08/18</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>115/08/12</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>         80,000,000</td>
+<td align='right'>17.392593101</td>
+<td>&nbsp;</td>
+<td align='center'>        367,972,732</td>
+<td align='center'>115/07/28</td>
+<td align='center'>18:17:14</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6122</td><td align='center'>擎邦</td><td align='center'>114年</td>
+<td align='center'>115/08/09</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>3.4</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/03</td>
+<td align='center'>115/08/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         76,533,632</td>
+<td align='center'>115/07/01</td>
+<td align='center'>10:17:08</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='tblHead'><th rowspan='2'>公司代號</th><th rowspan='2'>公司名稱</th><th rowspan='2'>股利所屬期間</th><th rowspan='2'>權利分派基準日</th><th colspan='3'>股票股利</th><th colspan='5'>現金股利</th><th rowspan='2'>現金增資總股數(股)</th><th rowspan='2'>現金增資認股比率(%)</th><th rowspan='2'>現金增資認購價(元/股)</th><th rowspan='2'>參加分派總股數</th><th rowspan='2'>公告日期</th><th rowspan='2'>公告時間</th><th rowspan='2'>普通股每股面額</th></tr><tr class='tblHead'><th>盈餘轉增資配股(元/股)</th><th>法定盈餘公積、資本公積轉增資配股(元/股)</th><th>除權交易日</th><th>盈餘分配之股東現金股利(元/股)</th><th>法定盈餘公積、資本公積發放之現金(元/股)</th><th>特別股配發現金股利(元/股)</th><th>除息交易日</th><th>現金股利發放日</th></tr>
+<tr class='odd'>
+<td align='center'>6125</td><td align='center'>廣運</td><td align='center'>114年</td>
+<td align='center'>115/08/12</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.1</td>
+<td align='right'>0.4</td>
+<td align='right'></td>
+<td align='center'>115/08/06</td>
+<td align='center'>115/08/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        259,011,150</td>
+<td align='center'>115/07/22</td>
+<td align='center'>13:54:52</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6134</td><td align='center'>萬旭</td><td align='center'>114年</td>
+<td align='center'>115/08/11</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.1</td>
+<td align='right'>0.1</td>
+<td align='right'></td>
+<td align='center'>115/08/05</td>
+<td align='center'>115/08/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         81,882,117</td>
+<td align='center'>115/07/21</td>
+<td align='center'>16:28:49</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6138</td><td align='center'>茂達</td><td align='center'>114年</td>
+<td align='center'>115/08/08</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>10.15178723</td>
+<td align='right'>0.7962186</td>
+<td align='right'></td>
+<td align='center'>115/07/31</td>
+<td align='center'>115/08/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         75,633,500</td>
+<td align='center'>115/07/16</td>
+<td align='center'>21:19:23</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6150</td><td align='center'>撼訊</td><td align='center'>114年</td>
+<td align='center'>115/07/22</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.6</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/16</td>
+<td align='center'>115/08/07</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         48,345,985</td>
+<td align='center'>115/07/01</td>
+<td align='center'>16:13:56</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6161</td><td align='center'>捷波</td><td align='center'>114年</td>
+<td align='center'>115/07/24</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2.2</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/16</td>
+<td align='center'>115/08/14</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         56,237,477</td>
+<td align='center'>115/07/01</td>
+<td align='center'>18:50:40</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6175</td><td align='center'>立敦</td><td align='center'>114年</td>
+<td align='center'>115/08/03</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/28</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        150,121,812</td>
+<td align='center'>115/07/15</td>
+<td align='center'>09:13:29</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6179</td><td align='center'>亞通</td><td align='center'>114年</td>
+<td align='center'>115/08/22</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.5</td>
+<td align='right'></td>
+<td align='center'>115/08/14</td>
+<td align='center'>115/09/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        177,324,650</td>
+<td align='center'>115/07/31</td>
+<td align='center'>14:54:20</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6180</td><td align='center'>橘子</td><td align='center'>114年</td>
+<td align='center'>115/08/05</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.02524353</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/30</td>
+<td align='center'>115/08/19</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        171,172,573</td>
+<td align='center'>115/07/16</td>
+<td align='center'>18:08:50</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6187</td><td align='center'>萬潤</td><td align='center'>114年</td>
+<td align='center'>115/08/09</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>11.66059068</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/03</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         97,336,407</td>
+<td align='center'>115/07/22</td>
+<td align='center'>14:22:55</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6203</td><td align='center'>海韻電</td><td align='center'>114年</td>
+<td align='center'>115/08/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>4</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/04</td>
+<td align='center'>115/09/04</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         82,401,370</td>
+<td align='center'>115/07/17</td>
+<td align='center'>11:55:54</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6207</td><td align='center'>雷科</td><td align='center'>114年</td>
+<td align='center'>115/07/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.60275886</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/17</td>
+<td align='center'>115/08/13</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         92,534,411</td>
+<td align='center'>115/07/02</td>
+<td align='center'>16:32:47</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6244</td><td align='center'>茂迪</td><td align='center'>114年</td>
+<td align='center'>115/07/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.14</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/22</td>
+<td align='center'>115/08/19</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        387,041,875</td>
+<td align='center'>115/07/07</td>
+<td align='center'>16:44:00</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6259</td><td align='center'>百徽</td><td align='center'>114年後半年度</td>
+<td align='center'>115/08/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.34875249</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/27</td>
+<td align='center'>115/08/20</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         28,056,146</td>
+<td align='center'>115/07/09</td>
+<td align='center'>18:38:16</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='tblHead'><th rowspan='2'>公司代號</th><th rowspan='2'>公司名稱</th><th rowspan='2'>股利所屬期間</th><th rowspan='2'>權利分派基準日</th><th colspan='3'>股票股利</th><th colspan='5'>現金股利</th><th rowspan='2'>現金增資總股數(股)</th><th rowspan='2'>現金增資認股比率(%)</th><th rowspan='2'>現金增資認購價(元/股)</th><th rowspan='2'>參加分派總股數</th><th rowspan='2'>公告日期</th><th rowspan='2'>公告時間</th><th rowspan='2'>普通股每股面額</th></tr><tr class='tblHead'><th>盈餘轉增資配股(元/股)</th><th>法定盈餘公積、資本公積轉增資配股(元/股)</th><th>除權交易日</th><th>盈餘分配之股東現金股利(元/股)</th><th>法定盈餘公積、資本公積發放之現金(元/股)</th><th>特別股配發現金股利(元/股)</th><th>除息交易日</th><th>現金股利發放日</th></tr>
+<tr class='even'>
+<td align='center'>6275</td><td align='center'>元山</td><td align='center'>114年</td>
+<td align='center'>115/07/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.39440955</td>
+<td align='right'>0.59760409</td>
+<td align='right'></td>
+<td align='center'>115/07/22</td>
+<td align='center'>115/08/17</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         80,344,567</td>
+<td align='center'>115/07/06</td>
+<td align='center'>18:04:28</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6290</td><td align='center'>良維</td><td align='center'>114年</td>
+<td align='center'>115/07/29</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>6.192344</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/23</td>
+<td align='center'>115/08/19</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        169,652,410</td>
+<td align='center'>115/07/07</td>
+<td align='center'>18:05:28</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6411</td><td align='center'>晶焱</td><td align='center'>114年</td>
+<td align='center'>115/08/04</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2.21608</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/29</td>
+<td align='center'>115/08/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         98,017,029</td>
+<td align='center'>115/07/15</td>
+<td align='center'>17:20:18</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6417</td><td align='center'>韋僑</td><td align='center'>114年</td>
+<td align='center'>115/08/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2.4</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/04</td>
+<td align='center'>115/09/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         42,274,000</td>
+<td align='center'>115/07/20</td>
+<td align='center'>15:49:01</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6435</td><td align='center'>大中</td><td align='center'>114年</td>
+<td align='center'>115/08/01</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>7.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/24</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         37,461,300</td>
+<td align='center'>115/07/09</td>
+<td align='center'>10:09:41</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6469</td><td align='center'>大樹</td><td align='center'>114年</td>
+<td align='center'>115/08/10</td>
+<td align='right'>0.5995515</td>
+<td>&nbsp;</td>
+<td align='center'>115/08/04</td>
+<td align='right'>3.15763797</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/04</td>
+<td align='center'>115/08/26</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        150,104,702</td>
+<td align='center'>115/07/20</td>
+<td align='center'>16:03:01</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6470</td><td align='center'>宇智</td><td align='center'>114年</td>
+<td align='center'>115/08/08</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/31</td>
+<td align='center'>115/08/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         37,694,100</td>
+<td align='center'>115/07/15</td>
+<td align='center'>09:47:12</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6485</td><td align='center'>點序</td><td align='center'>114年</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.47825482</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/13</td>
+<td align='center'>115/08/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         47,366,493</td>
+<td align='center'>115/07/20</td>
+<td align='center'>09:57:37</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6492</td><td align='center'>生華科</td><td align='center'>不適用</td>
+<td align='center'>115/08/03</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>         25,000,000</td>
+<td align='right'>22.425139838</td>
+<td align='right'>         37.00</td>
+<td align='center'>         89,185,620</td>
+<td align='center'>115/07/22</td>
+<td align='center'>15:12:21</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6506</td><td align='center'>雙邦</td><td align='center'>114年</td>
+<td align='center'>115/07/29</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/23</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         82,360,826</td>
+<td align='center'>115/07/07</td>
+<td align='center'>18:54:50</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6508</td><td align='center'>惠光</td><td align='center'>114年</td>
+<td align='center'>115/07/22</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/16</td>
+<td align='center'>115/08/06</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         86,538,864</td>
+<td align='center'>115/07/01</td>
+<td align='center'>18:06:36</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6509</td><td align='center'>聚和</td><td align='center'>114年</td>
+<td align='center'>115/08/05</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.39368235</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/30</td>
+<td align='center'>115/08/26</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        197,434,268</td>
+<td align='center'>115/07/15</td>
+<td align='center'>17:16:45</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6517</td><td align='center'>保勝光學</td><td align='center'>114年</td>
+<td align='center'>115/08/03</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/28</td>
+<td align='center'>115/08/24</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         30,579,053</td>
+<td align='center'>115/07/10</td>
+<td align='center'>14:41:22</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6604</td><td align='center'>儒億</td><td align='center'>114年</td>
+<td align='center'>115/08/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.3</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/27</td>
+<td align='center'>115/08/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         43,731,039</td>
+<td align='center'>115/07/07</td>
+<td align='center'>14:59:31</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='tblHead'><th rowspan='2'>公司代號</th><th rowspan='2'>公司名稱</th><th rowspan='2'>股利所屬期間</th><th rowspan='2'>權利分派基準日</th><th colspan='3'>股票股利</th><th colspan='5'>現金股利</th><th rowspan='2'>現金增資總股數(股)</th><th rowspan='2'>現金增資認股比率(%)</th><th rowspan='2'>現金增資認購價(元/股)</th><th rowspan='2'>參加分派總股數</th><th rowspan='2'>公告日期</th><th rowspan='2'>公告時間</th><th rowspan='2'>普通股每股面額</th></tr><tr class='tblHead'><th>盈餘轉增資配股(元/股)</th><th>法定盈餘公積、資本公積轉增資配股(元/股)</th><th>除權交易日</th><th>盈餘分配之股東現金股利(元/股)</th><th>法定盈餘公積、資本公積發放之現金(元/股)</th><th>特別股配發現金股利(元/股)</th><th>除息交易日</th><th>現金股利發放日</th></tr>
+<tr class='odd'>
+<td align='center'>6643</td><td align='center'>M31</td><td align='center'>114年</td>
+<td align='center'>115/08/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.19167362</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/27</td>
+<td align='center'>115/08/26</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         42,083,160</td>
+<td align='center'>115/07/07</td>
+<td align='center'>16:46:22</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6662</td><td align='center'>樂斯科</td><td align='center'>114年</td>
+<td align='center'>115/08/15</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.55</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/07</td>
+<td align='center'>115/09/07</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         25,612,400</td>
+<td align='center'>115/07/23</td>
+<td align='center'>15:51:32</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6664</td><td align='center'>群翊</td><td align='center'>114年</td>
+<td align='center'>115/08/03</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>10.14249808</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/28</td>
+<td align='center'>115/08/20</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         61,151,307</td>
+<td align='center'>115/07/13</td>
+<td align='center'>11:15:30</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6680</td><td align='center'>鑫創電子</td><td align='center'>114年</td>
+<td align='center'>115/08/16</td>
+<td>&nbsp;</td>
+<td align='right'>0.2994116691</td>
+<td align='center'>115/08/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         23,954,210</td>
+<td align='center'>115/07/24</td>
+<td align='center'>17:31:22</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6703</td><td align='center'>軒郁</td><td align='center'>114年</td>
+<td align='center'>115/07/22</td>
+<td align='right'>1</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/16</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         32,733,827</td>
+<td align='center'>115/07/01</td>
+<td align='center'>16:51:44</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6725</td><td align='center'>矽科宏晟</td><td align='center'>114年</td>
+<td align='center'>115/08/11</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>7</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/05</td>
+<td align='center'>115/09/01</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         37,130,000</td>
+<td align='center'>115/07/21</td>
+<td align='center'>14:00:26</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6727</td><td align='center'>亞泰金屬</td><td align='center'>114年</td>
+<td align='center'>115/07/24</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>4.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/16</td>
+<td align='center'>115/08/07</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         26,884,177</td>
+<td align='center'>115/07/01</td>
+<td align='center'>16:16:14</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6728</td><td align='center'>上洋</td><td align='center'>114年</td>
+<td align='center'>115/08/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>6.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/04</td>
+<td align='center'>115/08/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         30,120,000</td>
+<td align='center'>115/07/17</td>
+<td align='center'>18:25:59</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6735</td><td align='center'>美達科技</td><td align='center'>114年</td>
+<td align='center'>115/07/27</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.7</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/21</td>
+<td align='center'>115/08/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         46,182,292</td>
+<td align='center'>115/07/08</td>
+<td align='center'>18:35:03</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6870</td><td align='center'>騰雲*</td><td align='center'>114年</td>
+<td align='center'>115/07/27</td>
+<td align='right'>0.9881642651</td>
+<td align='right'>0.9881642651</td>
+<td align='center'>115/07/21</td>
+<td align='right'>3.21161109</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/21</td>
+<td align='center'>115/08/14</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         23,654,974</td>
+<td align='center'>115/07/06</td>
+<td align='center'>14:17:19</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6877</td><td align='center'>鏵友益</td><td align='center'>114年</td>
+<td align='center'>115/07/26</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/20</td>
+<td align='center'>115/08/13</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         46,967,122</td>
+<td align='center'>115/07/07</td>
+<td align='center'>11:52:37</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>6967</td><td align='center'>汎瑋材料</td><td align='center'>不適用</td>
+<td align='center'>115/07/27</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>          5,500,000</td>
+<td align='right'>16.902636348</td>
+<td align='right'>         55.00</td>
+<td align='center'>         24,404,477</td>
+<td align='center'>115/07/14</td>
+<td align='center'>11:55:28</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>6997</td><td align='center'>博弘</td><td align='center'>114年</td>
+<td align='center'>115/08/11</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>4.6</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/05</td>
+<td align='center'>115/09/03</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         22,100,500</td>
+<td align='center'>115/07/10</td>
+<td align='center'>14:43:42</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>7708</td><td align='center'>全家餐飲</td><td align='center'>114年</td>
+<td align='center'>115/08/07</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>5.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/30</td>
+<td align='center'>115/09/04</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         25,500,000</td>
+<td align='center'>115/07/14</td>
+<td align='center'>17:34:47</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='tblHead'><th rowspan='2'>公司代號</th><th rowspan='2'>公司名稱</th><th rowspan='2'>股利所屬期間</th><th rowspan='2'>權利分派基準日</th><th colspan='3'>股票股利</th><th colspan='5'>現金股利</th><th rowspan='2'>現金增資總股數(股)</th><th rowspan='2'>現金增資認股比率(%)</th><th rowspan='2'>現金增資認購價(元/股)</th><th rowspan='2'>參加分派總股數</th><th rowspan='2'>公告日期</th><th rowspan='2'>公告時間</th><th rowspan='2'>普通股每股面額</th></tr><tr class='tblHead'><th>盈餘轉增資配股(元/股)</th><th>法定盈餘公積、資本公積轉增資配股(元/股)</th><th>除權交易日</th><th>盈餘分配之股東現金股利(元/股)</th><th>法定盈餘公積、資本公積發放之現金(元/股)</th><th>特別股配發現金股利(元/股)</th><th>除息交易日</th><th>現金股利發放日</th></tr>
+<tr class='even'>
+<td align='center'>7712</td><td align='center'>博盛半導體</td><td align='center'>114年</td>
+<td align='center'>115/08/19</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>4</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/13</td>
+<td align='center'>115/08/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         32,561,873</td>
+<td align='center'>115/07/29</td>
+<td align='center'>17:22:10</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>7717</td><td align='center'>萊德光電-KY</td><td align='center'>114年</td>
+<td align='center'>115/07/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>3.29284754</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/15</td>
+<td align='center'>115/10/12</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         24,831,518</td>
+<td align='center'>115/07/01</td>
+<td align='center'>09:09:01</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>7743</td><td align='center'>金利食安</td><td align='center'>114年</td>
+<td align='center'>115/08/16</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/10</td>
+<td align='center'>115/08/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         36,483,338</td>
+<td align='center'>115/07/28</td>
+<td align='center'>09:09:13</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>7753</td><td align='center'>星亞</td><td align='center'>114年</td>
+<td align='center'>115/08/04</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.5</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/29</td>
+<td align='center'>115/08/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         25,000,000</td>
+<td align='center'>115/07/13</td>
+<td align='center'>17:22:20</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>7762</td><td align='center'>吉晟生</td><td align='center'>114年</td>
+<td align='center'>115/07/26</td>
+<td align='right'>0.15</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/20</td>
+<td align='right'>0.25</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/20</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         57,232,841</td>
+<td align='center'>115/07/01</td>
+<td align='center'>18:19:41</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>7770</td><td align='center'>君曜</td><td align='center'>114年</td>
+<td align='center'>115/07/20</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/14</td>
+<td align='center'>115/08/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         30,062,053</td>
+<td align='center'>115/07/01</td>
+<td align='center'>08:58:57</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>7806</td><td align='center'>精華生醫</td><td align='center'>114年</td>
+<td align='center'>115/08/02</td>
+<td align='right'>0.5</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/27</td>
+<td align='right'>1</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/27</td>
+<td align='center'>115/08/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         27,860,000</td>
+<td align='center'>115/07/15</td>
+<td align='center'>15:55:57</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>7810</td><td align='center'>捷創科技</td><td align='center'>114年</td>
+<td align='center'>115/08/07</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>4.5</td>
+<td align='right'>0.5</td>
+<td align='right'></td>
+<td align='center'>115/07/30</td>
+<td align='center'>115/08/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         20,250,000</td>
+<td align='center'>115/07/15</td>
+<td align='center'>16:50:26</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>7825</td><td align='center'>和亞智慧</td><td align='center'>114年</td>
+<td align='center'>115/07/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.4</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/17</td>
+<td align='center'>115/07/31</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         23,114,500</td>
+<td align='center'>115/07/02</td>
+<td align='center'>17:47:10</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>7869</td><td align='center'>宏于電機</td><td align='center'>114年</td>
+<td align='center'>115/08/05</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>7</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/30</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         27,241,000</td>
+<td align='center'>115/07/07</td>
+<td align='center'>19:07:30</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>7889</td><td align='center'>騰勢</td><td align='center'>114年</td>
+<td align='center'>115/08/08</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>3</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/31</td>
+<td align='center'>115/08/20</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         20,781,271</td>
+<td align='center'>115/07/17</td>
+<td align='center'>15:22:42</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>8048</td><td align='center'>德勝</td><td align='center'>114年</td>
+<td align='center'>115/07/31</td>
+<td align='right'>0.3</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/23</td>
+<td align='right'>2</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/23</td>
+<td align='center'>115/08/24</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         57,705,752</td>
+<td align='center'>115/07/08</td>
+<td align='center'>18:59:54</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>8050</td><td align='center'>廣積</td><td align='center'>114年</td>
+<td align='center'>115/08/01</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.42848716</td>
+<td align='right'>0.7191694</td>
+<td align='right'></td>
+<td align='center'>115/07/24</td>
+<td align='center'>115/08/14</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        202,204,891</td>
+<td align='center'>115/07/09</td>
+<td align='center'>09:10:03</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>8054</td><td align='center'>安國</td><td align='center'>不適用</td>
+<td align='center'>115/08/07</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>115/07/30</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>          2,500,000</td>
+<td align='right'>1.772671374</td>
+<td align='right'>         77.00</td>
+<td align='center'>        105,772,566</td>
+<td align='center'>115/07/23</td>
+<td align='center'>16:36:21</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='tblHead'><th rowspan='2'>公司代號</th><th rowspan='2'>公司名稱</th><th rowspan='2'>股利所屬期間</th><th rowspan='2'>權利分派基準日</th><th colspan='3'>股票股利</th><th colspan='5'>現金股利</th><th rowspan='2'>現金增資總股數(股)</th><th rowspan='2'>現金增資認股比率(%)</th><th rowspan='2'>現金增資認購價(元/股)</th><th rowspan='2'>參加分派總股數</th><th rowspan='2'>公告日期</th><th rowspan='2'>公告時間</th><th rowspan='2'>普通股每股面額</th></tr><tr class='tblHead'><th>盈餘轉增資配股(元/股)</th><th>法定盈餘公積、資本公積轉增資配股(元/股)</th><th>除權交易日</th><th>盈餘分配之股東現金股利(元/股)</th><th>法定盈餘公積、資本公積發放之現金(元/股)</th><th>特別股配發現金股利(元/股)</th><th>除息交易日</th><th>現金股利發放日</th></tr>
+<tr class='odd'>
+<td align='center'>8069</td><td align='center'>元太</td><td align='center'>114年</td>
+<td align='center'>115/07/26</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>5.88820682</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/20</td>
+<td align='center'>115/08/21</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>      1,154,678,380</td>
+<td align='center'>115/07/03</td>
+<td align='center'>15:56:36</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>8099</td><td align='center'>大世科</td><td align='center'>114年</td>
+<td align='center'>115/09/13</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2.1</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/09/07</td>
+<td align='center'>115/09/30</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        100,072,800</td>
+<td align='center'>115/07/17</td>
+<td align='center'>14:42:32</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>8354</td><td align='center'>冠好</td><td align='center'>114年</td>
+<td align='center'>115/08/11</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.11</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/05</td>
+<td align='center'>115/09/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         78,532,263</td>
+<td align='center'>115/07/20</td>
+<td align='center'>18:15:44</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>8358</td><td align='center'>金居</td><td align='center'>114年</td>
+<td align='center'>115/07/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/17</td>
+<td align='center'>115/08/20</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        252,491,000</td>
+<td align='center'>115/07/02</td>
+<td align='center'>16:59:05</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>8390</td><td align='center'>金益鼎</td><td align='center'>114年</td>
+<td align='center'>115/07/25</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>3.5</td>
+<td align='right'>0.3</td>
+<td align='right'></td>
+<td align='center'>115/07/17</td>
+<td align='center'>115/08/14</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         96,116,128</td>
+<td align='center'>115/07/02</td>
+<td align='center'>17:23:33</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>8421</td><td align='center'>旭源</td><td align='center'>不適用</td>
+<td align='center'>115/08/16</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>115/08/10</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>          9,000,000</td>
+<td align='right'>13.44609628</td>
+<td>&nbsp;</td>
+<td align='center'>         53,547,140</td>
+<td align='center'>115/07/28</td>
+<td align='center'>18:33:01</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>8905</td><td align='center'>裕國</td><td align='center'>114年</td>
+<td align='center'>115/08/08</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.71</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/07/31</td>
+<td align='center'>115/08/28</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        119,440,000</td>
+<td align='center'>115/07/16</td>
+<td align='center'>12:00:34</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>8916</td><td align='center'>光隆</td><td align='center'>114年</td>
+<td align='center'>115/08/18</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>2.52832034</td>
+<td align='right'>0.50566407</td>
+<td align='right'></td>
+<td align='center'>115/08/12</td>
+<td align='center'>115/09/02</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        148,600,146</td>
+<td align='center'>115/07/28</td>
+<td align='center'>11:38:25</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='odd'>
+<td align='center'>8927</td><td align='center'>北基</td><td align='center'>114年</td>
+<td align='center'>115/08/16</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>0.10208272</td>
+<td align='right'>0.20416543</td>
+<td align='right'></td>
+<td align='center'>115/08/10</td>
+<td align='center'>115/09/04</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>        419,068,367</td>
+<td align='center'>115/07/24</td>
+<td align='center'>17:42:43</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+<tr class='even'>
+<td align='center'>9960</td><td align='center'>邁達康</td><td align='center'>114年</td>
+<td align='center'>115/08/14</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='right'>1.55036921</td>
+<td>&nbsp;</td>
+<td align='right'></td>
+<td align='center'>115/08/06</td>
+<td align='center'>115/09/07</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align='center'>         33,584,500</td>
+<td align='center'>115/07/28</td>
+<td align='center'>11:11:33</td>
+<td align='center'>新台幣10.0000元</td>
+</tr>
+</table>
+<br>
+<不適用停止過戶期間規定之公司>
+<table class='hasBorder'>
+</table>
+<form action='/mops/web/ajax_t108sb27' method='post' onsubmit='return false;' name='fm1'>
+<input type='hidden' name='firstin' value='true'>
+<input type='hidden' name='step' value='10'>
+<input type='hidden' name='filename' value='t108sb27_20261229_085851110.csv'>
+<table class='noBorder' align='center' width='100%'><tr><td align='left'><button style='background-color:transparent;border:0;cursor:pointer;text-decoration:underline;' onclick="action='/server-java/t105sb02';submit();"><img src='images/bu_03.gif' hspace='3' ></button></td></tr></table>
+</form>
+
+</div>
+
+
+</body>
+
+
+
+<script>
+	try {
+		if(!document.querySelector('#table01')){
+			var table01 = document.createElement("div");
+			table01.id = "table01"; 
+			document.body.appendChild(table01);
+			if(document.querySelector("#div01")){
+				table01.appendChild(div01);
+			};
+		};
+
+		if (document.autoForm!=null && document.autoForm!=undefined && document.autoForm.run.value==''){
+			ajax1(document.autoForm,'div01');
+			document.querySelector('form[name=autoForm]').remove();
+		};
+
+		if (document.autoForm1!=null && document.autoForm1!=undefined && document.autoForm1.run.value==''){
+			ajax1(document.autoForm1,'div01');
+			document.querySelector('form[name=autoForm1]').remove();
+		};
+
+		if (document.autoRunScript!=null && document.autoRunScript!=undefined && document.autoRunScript.run!=null && document.autoRunScript.run.value!=''){
+			let s = document.autoRunScript.run.value;
+			let script = document.createElement("script");
+
+			script.innerText = s;
+			document.body.appendChild(script);
+			document.querySelector('form[name=autoRunScript] > input[name=run]').remove();
+		};
+
+		if (document.autoRunScript1!=null && document.autoRunScript1!=undefined){
+			if (document.autoRunScript1.count!=null && document.autoRunScript1.count!=undefined && document.autoRunScript1.count.value!=''){
+				var count = parseInt(document.autoRunScript1.count.value);
+				for (var i=0;i<count;i++){
+					var run = eval("document.autoRunScript1.run"+i);
+					if (run!=null && run!=undefined && run.value!=''){
+						var s = run.value;
+
+						var script = document.createElement("script");
+						script.textContent = s;
+						document.querySelector("body").appendChild(script);
+
+						run.remove();
+					};
+				};
+			}else if (document.autoRunScript1.run!=null && document.autoRunScript1.run!=undefined && document.autoRunScript1.run.value!=''){
+				var s = document.autoRunScript1.run.value;
+				s = htmlEncode(s);
+				var script = document.createElement("script");
+				script.textContent = s;
+				document.querySelector("body").appendChild(script);
+
+				document.querySelector('form[name=autoRunScript1] > input[name=run]').remove();
+			};
+		};
+	} catch (error) {
+		console.error("Script Error:", error);
+	};
+</script>
+
+
+
+</html>
