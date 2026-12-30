@@ -1,52 +1,21 @@
 {
   "schema": 2,
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "url": "https://claude.ai/artifact/9pKvFhJpWjTqw6XqMpy6ke",
   "big3": [
-    {
-      "tag": "政治",
-      "title": "安理會為美軍空襲古巴開緊急會議，美方開出解除禁運條件",
-      "src": "https://news.ltn.com.tw/news/world/breakingnews/5687414",
-      "src_date": "2026-12-30",
-      "basis": "報導"
-    },
-    {
-      "tag": "商業",
-      "title": "台股不畏古巴局勢大漲 904 點，收 38,774 點",
-      "src": "https://www.cna.com.tw/news/afe/202612290171.aspx",
-      "src_date": "2026-12-29",
-      "basis": "報導"
-    },
-    {
-      "tag": "焦點",
-      "title": "晶片出口管制法 1 月初生效：中央社寫 1/2、自由時報寫 1/1",
-      "src": "https://www.cna.com.tw/news/afe/202612290033.aspx",
-      "src_date": "2026-12-29",
-      "basis": "報導"
-    }
+    {"tag": "政治", "title": "美空襲古巴遭國際譴責，英法罕見與華府立場分歧", "src": "https://www.cna.com.tw/news/aopl/202612300037.aspx", "src_date": "2026-12-30", "basis": "報導"},
+    {"tag": "商業", "title": "台股漲 301 點收 39,075 點，外資賣超 164 億元", "src": "https://www.cna.com.tw/news/afe/202612300121.aspx", "src_date": "2026-12-30", "basis": "報導"},
+    {"tag": "焦點", "title": "今晚跨年，北市警百處路口 16 時提前到崗", "src": "https://www.cna.com.tw/news/aloc/202612300175.aspx", "src_date": "2026-12-30", "basis": "報導"}
   ],
   "markets": {
-    "twse": {
-      "close": 38774.44,
-      "chgPct": 2.39,
-      "date": "12/29"
-    },
-    "twd": {
-      "close": 33.025,
-      "date": "12/29"
-    }
+    "twse": {"close": 39075.91, "chgPct": 0.78, "date": "12/30"},
+    "brent": {"close": 87.03, "chgPct": -2.6, "date": "12/30"},
+    "twd": {"close": 33.05, "date": "12/30"}
   },
-  "alerts": [
-    {
-      "level": "yellow",
-      "text": "元旦連假大陸冷氣團南下，1/2 至 1/4 台南以北、宜蘭低溫約 11–14 度",
-      "src": "https://news.ltn.com.tw/news/life/breakingnews/5687107",
-      "src_date": "2026-12-29",
-      "basis": "報導"
-    }
-  ],
+  "alerts": [],
   "today": [
-    "09:00 台股開盤（12/31 封關）",
-    "今天各地低溫 16–20 度、高溫 24–28 度，元旦起轉冷"
+    "09:00 台股開盤",
+    "19:00 台北跨年晚會（到 1/1 凌晨 1 時），貓空 18:00 起單向管制",
+    "元旦連假 1/1–1/3，冷氣團南下、高山清晨可能低於零度"
   ]
 }
