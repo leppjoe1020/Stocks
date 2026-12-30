@@ -30,6 +30,10 @@
     "twd_weak_level": 33.3,
     "max_lines": 6
   },
+  "dividend_reminder": {
+    "_說明": "改成 true，晚報會在除息前一個交易日多一段提醒。只列下面 names 這份固定名單裡的標的，和誰持有無關。",
+    "enabled": false
+  },
   "quota": {
     "_說明": "輕用量每月 200 則，廣播每位好友算 1 則。晨報發送前會先替本月剩下的每一次晚報留足額度，不夠就停發晨報，並在晚報告訴大家。morning_weekend 改成 false，週末就不推晨報（網頁照常更新）。",
     "morning_enabled": true,

@@ -47,4 +47,8 @@
 - `events.json`：分割等事件。006208 的正式比例與日期公告後，改 `ratio`、`from` 並把 `est` 改成 false。
 - `lookthrough.json`：ETF 裡台積電的權重，每季更新一次。
 - 現金、上限、檢視價、目標價、買進理由都存在私有 `holdings.json`，公開 repo 不會有。
+- `dividends.py`／`dividends.json`／`dividends-hist.json`：公開的股利資料（除息日、發放日、金額、填息天數），全市場都收，看不出誰持有什麼。由 `dividends.yml` 接在 universe 之後更新，不碰 LINE、不用金鑰；每晚第一次成功後就不重抓，內容沒變不會多一個 commit。欄位與來源寫在 `dividends.py` 開頭；歷史重建 `research/div/build_history.py`。
+- `div.js`：股利計算（下一筆、逐月、已入帳、殖利率拆解），純函式。改股數或刪持股時，已除息的那幾筆會把當時股數記在私有 `holdings.json` 的 `dv`；退回舊版網頁也會原樣保留這個欄位。
+- 晚報的除息前提醒預設關閉：`alerts.json` 的 `dividend_reminder.enabled`。
+- 股利的測試：`node test/div.test.js`、`python test/test_div.py`、`python test/page_div.py`（要 playwright 與 Chrome；人名與股數都是編的）。
 - `universe.py`／`universe.json`：全部上市、上櫃股票與 ETF（搜尋、試算用），由 `universe.yml` 在 daily-update 之後更新；失敗不影響戰情室與 LINE。
