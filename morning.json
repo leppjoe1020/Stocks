@@ -1,21 +1,70 @@
 {
   "schema": 2,
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "url": "https://claude.ai/artifact/9pKvFhJpWjTqw6XqMpy6ke",
   "big3": [
-    {"tag": "政治", "title": "美空襲古巴遭國際譴責，英法罕見與華府立場分歧", "src": "https://www.cna.com.tw/news/aopl/202612300037.aspx", "src_date": "2026-12-30", "basis": "報導"},
-    {"tag": "商業", "title": "台股漲 301 點收 39,075 點，外資賣超 164 億元", "src": "https://www.cna.com.tw/news/afe/202612300121.aspx", "src_date": "2026-12-30", "basis": "報導"},
-    {"tag": "焦點", "title": "今晚跨年，北市警百處路口 16 時提前到崗", "src": "https://www.cna.com.tw/news/aloc/202612300175.aspx", "src_date": "2026-12-30", "basis": "報導"}
+    {
+      "tag": "政治",
+      "title": "習近平新年賀辭：中國經濟「頂壓前行」，對台重提統一",
+      "src": "https://cna.com.tw/news/acn/202612310294.aspx",
+      "src_date": "2026-12-31",
+      "basis": "報導"
+    },
+    {
+      "tag": "商業",
+      "title": "台股封關收 38,835 點，全年大漲 34%",
+      "src": "https://www.cna.com.tw/news/afe/202612310151.aspx",
+      "src_date": "2026-12-31",
+      "basis": "報導"
+    },
+    {
+      "tag": "焦點",
+      "title": "冷空氣報到，元旦北部白天約 13–15 度",
+      "src": "https://www.cna.com.tw/news/ahel/202612310258.aspx",
+      "src_date": "2026-12-31",
+      "basis": "報導"
+    }
   ],
   "markets": {
-    "twse": {"close": 39075.91, "chgPct": 0.78, "date": "12/30"},
-    "brent": {"close": 87.03, "chgPct": -2.6, "date": "12/30"},
-    "twd": {"close": 33.05, "date": "12/30"}
+    "twse": {
+      "close": 38835.27,
+      "chgPct": -0.62,
+      "date": "12/31"
+    },
+    "spx": {
+      "close": 7265.61,
+      "chgPct": -0.9,
+      "date": "12/31"
+    },
+    "ndx": {
+      "close": 24493.17,
+      "chgPct": -0.96,
+      "date": "12/31"
+    },
+    "dji": {
+      "close": 49520.78,
+      "chgPct": -0.88,
+      "date": "12/31"
+    },
+    "sox": {
+      "close": 9339.92,
+      "chgPct": -1.6,
+      "date": "12/31"
+    },
+    "tsm": {
+      "close": 339.09,
+      "chgPct": -0.67,
+      "date": "12/31"
+    },
+    "twd": {
+      "close": 33.088,
+      "date": "12/31"
+    }
   },
   "alerts": [],
   "today": [
-    "09:00 台股開盤",
-    "19:00 台北跨年晚會（到 1/1 凌晨 1 時），貓空 18:00 起單向管制",
-    "元旦連假 1/1–1/3，冷氣團南下、高山清晨可能低於零度"
+    "元旦休市：台股、美股今天不開盤，台股 1/4（一）09:00 開盤",
+    "元旦北部、宜蘭白天約 13–15 度，越晚越冷",
+    "1/2 清晨中部以北低溫約 11–13 度，高山 1/2–1/3 有降雪機率"
   ]
 }
