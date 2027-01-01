@@ -1,27 +1,27 @@
 {
   "schema": 2,
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "url": "https://claude.ai/artifact/9pKvFhJpWjTqw6XqMpy6ke",
   "big3": [
     {
       "tag": "政治",
-      "title": "習近平新年賀辭：中國經濟「頂壓前行」，對台重提統一",
-      "src": "https://cna.com.tw/news/acn/202612310294.aspx",
-      "src_date": "2026-12-31",
+      "title": "賴總統元旦談話：提六大方向，「以實力守護和平」",
+      "src": "https://udn.com/news/story/6656/9974499",
+      "src_date": "2027-01-01",
       "basis": "報導"
     },
     {
       "tag": "商業",
-      "title": "台股封關收 38,835 點，全年大漲 34%",
-      "src": "https://www.cna.com.tw/news/afe/202612310151.aspx",
-      "src_date": "2026-12-31",
+      "title": "賴總統：台灣製造晶片和中國製造不能混為一談",
+      "src": "https://udn.com/news/story/6656/9974499",
+      "src_date": "2027-01-01",
       "basis": "報導"
     },
     {
       "tag": "焦點",
-      "title": "冷空氣報到，元旦北部白天約 13–15 度",
-      "src": "https://www.cna.com.tw/news/ahel/202612310258.aspx",
-      "src_date": "2026-12-31",
+      "title": "強烈大陸冷氣團，氣象署發低溫特報",
+      "src": "https://www.cna.com.tw/news/ahel/202701010176.aspx",
+      "src_date": "2027-01-01",
       "basis": "報導"
     }
   ],
@@ -61,10 +61,18 @@
       "date": "12/31"
     }
   },
-  "alerts": [],
+  "alerts": [
+    {
+      "level": "yellow",
+      "text": "氣象署發布低溫特報：新竹以北及宜蘭局部 1/2 清晨可能約 10 度或以下",
+      "src": "https://www.cna.com.tw/news/ahel/202701010176.aspx",
+      "src_date": "2027-01-01",
+      "basis": "報導"
+    }
+  ],
   "today": [
-    "元旦休市：台股、美股今天不開盤，台股 1/4（一）09:00 開盤",
-    "元旦北部、宜蘭白天約 13–15 度，越晚越冷",
-    "1/2 清晨中部以北低溫約 11–13 度，高山 1/2–1/3 有降雪機率"
+    "1/2 清晨最冷，新竹以北及宜蘭局部可能約 10 度或以下（氣象署低溫特報）",
+    "1/2–1/3 白天北部、東北部高溫只有約 14–16 度",
+    "台股 1/4（一）09:00 開盤"
   ]
 }
